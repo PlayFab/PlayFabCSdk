@@ -1452,7 +1452,7 @@ PF_API PFAccountManagementClientUpdateUserTitleDisplayNameGetResult(
 
 #if HC_PLATFORM == HC_PLATFORM_GDK || HC_PLATFORM == HC_PLATFORM_LINUX || HC_PLATFORM == HC_PLATFORM_MAC
 /// <summary>
-/// Bans users by PlayFab ID with optional IP address for the provided game.
+/// Bans users by PlayFab ID for the provided game.
 /// </summary>
 /// <param name="titleEntityHandle">PFEntityHandle for a title Entity obtained using PFAuthenticationGetEntityWithSecretKeyAsync.</param>
 /// <param name="request">Populated request object.</param>
@@ -1460,9 +1460,9 @@ PF_API PFAccountManagementClientUpdateUserTitleDisplayNameGetResult(
 /// <returns>Result code for this API operation.</returns>
 /// <remarks>
 /// This API is available on Windows, Linux, and macOS.
-/// The existence of each user will not be verified. When banning by IP, multiple players may be affected,
-/// so use this feature with caution. Returns information about the new bans. See also ServerGetUserBansAsync,
-/// ServerRevokeAllBansForUserAsync, ServerRevokeBansAsync, ServerUpdateBansAsync.
+/// The existence of each user will not be verified. Creating player-bound IP bans is deprecated; use
+/// the Admin CreateIPBan API to create a title-level IP ban. Returns information about the new bans.
+/// See also ServerGetUserBansAsync, ServerRevokeAllBansForUserAsync, ServerRevokeBansAsync, ServerUpdateBansAsync.
 ///
 /// When the asynchronous task is complete, call <see cref="PFAccountManagementServerBanUsersGetResultSize"/>
 /// and <see cref="PFAccountManagementServerBanUsersGetResult"/> to get the result.
@@ -1479,9 +1479,9 @@ PF_API PFAccountManagementServerBanUsersAsync(
 /// <param name="async">XAsyncBlock for the async operation.</param>
 /// <param name="bufferSize">The buffer size in bytes required for the result.</param>
 /// <returns>
-/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_USERIS_NOT_VALID
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_INVALID_REQUEST,
+/// E_PF_USERIS_NOT_VALID or any of the global PlayFab Service errors. See doc page "Handling PlayFab
+/// Errors" for more details on error handling.
 /// </returns>
 PF_API PFAccountManagementServerBanUsersGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -1497,9 +1497,9 @@ PF_API PFAccountManagementServerBanUsersGetResultSize(
 /// <param name="result">Pointer to the result object.</param>
 /// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
 /// <returns>
-/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_USERIS_NOT_VALID
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_INVALID_REQUEST,
+/// E_PF_USERIS_NOT_VALID or any of the global PlayFab Service errors. See doc page "Handling PlayFab
+/// Errors" for more details on error handling.
 /// </returns>
 /// <remarks>
 /// result is a pointer within buffer and does not need to be freed separately.
@@ -3080,9 +3080,11 @@ PF_API PFAccountManagementServerUpdateAvatarUrlAsync(
 /// <returns>Result code for this API operation.</returns>
 /// <remarks>
 /// This API is available on Windows, Linux, and macOS.
-/// For each ban, only updates the values that are set. Leave any value to null for no change. If a ban
-/// could not be found, the rest are still applied. Returns information about applied updates only. See
-/// also ServerBanUsersAsync, ServerGetUserBansAsync, ServerRevokeAllBansForUserAsync, ServerRevokeBansAsync.
+/// For each ban, only updates the values that are set. Leave any value null for no change. An IP address
+/// can only be changed on a legacy player ban that already has one; use the Admin UpdateIPBan API for
+/// title-level IP bans. If a ban could not be found, the rest are still applied. Returns information
+/// about applied updates only. See also ServerBanUsersAsync, ServerGetUserBansAsync, ServerRevokeAllBansForUserAsync,
+/// ServerRevokeBansAsync.
 ///
 /// When the asynchronous task is complete, call <see cref="PFAccountManagementServerUpdateBansGetResultSize"/>
 /// and <see cref="PFAccountManagementServerUpdateBansGetResult"/> to get the result.
@@ -3099,8 +3101,9 @@ PF_API PFAccountManagementServerUpdateBansAsync(
 /// <param name="async">XAsyncBlock for the async operation.</param>
 /// <param name="bufferSize">The buffer size in bytes required for the result.</param>
 /// <returns>
-/// Result code for this API operation. If the service call is unsuccessful, the result will be one of
-/// global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error handling.
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_INVALID_REQUEST
+/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
+/// on error handling.
 /// </returns>
 PF_API PFAccountManagementServerUpdateBansGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -3116,8 +3119,9 @@ PF_API PFAccountManagementServerUpdateBansGetResultSize(
 /// <param name="result">Pointer to the result object.</param>
 /// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
 /// <returns>
-/// Result code for this API operation. If the service call is unsuccessful, the result will be one of
-/// global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error handling.
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_INVALID_REQUEST
+/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
+/// on error handling.
 /// </returns>
 /// <remarks>
 /// result is a pointer within buffer and does not need to be freed separately.

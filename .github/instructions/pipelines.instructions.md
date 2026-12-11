@@ -17,6 +17,7 @@ applyTo: "Pipelines/**/*.yml,Pipelines/**/*.yaml"
 | `PlayFab.C.PullRequest.yml` | PR validation |
 | `PlayFab.C-Official.yml` | Official builds |
 | `PlayFab.C.Github.Release.yml` | GitHub release automation |
+| `PlayFab.C.Nightly.yml` | Nightly full test suite on the release platforms (shares `Tasks/release-build-jobs.yml` and `Tasks/release-variables.yml` with the release pipeline) |
 | `PlayFab.C.GameSaveTests.yml` | Game save test runs |
 
 ## Conventions

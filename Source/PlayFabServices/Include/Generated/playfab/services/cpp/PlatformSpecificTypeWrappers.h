@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificAndroidDevicePushNotificationRegistrationRequestWrapper& operator=(PFPlatformSpecificAndroidDevicePushNotificationRegistrationRequestWrapper src) 
+    PFPlatformSpecificAndroidDevicePushNotificationRegistrationRequestWrapper& operator=(PFPlatformSpecificAndroidDevicePushNotificationRegistrationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -140,7 +140,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificRefreshPSNAuthTokenRequestWrapper& operator=(PFPlatformSpecificRefreshPSNAuthTokenRequestWrapper src) 
+    PFPlatformSpecificRefreshPSNAuthTokenRequestWrapper& operator=(PFPlatformSpecificRefreshPSNAuthTokenRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -235,7 +235,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificRegisterForIOSPushNotificationRequestWrapper& operator=(PFPlatformSpecificRegisterForIOSPushNotificationRequestWrapper src) 
+    PFPlatformSpecificRegisterForIOSPushNotificationRequestWrapper& operator=(PFPlatformSpecificRegisterForIOSPushNotificationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -329,7 +329,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificAwardSteamAchievementItemWrapper& operator=(PFPlatformSpecificAwardSteamAchievementItemWrapper src) 
+    PFPlatformSpecificAwardSteamAchievementItemWrapper& operator=(PFPlatformSpecificAwardSteamAchievementItemWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -418,7 +418,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificAwardSteamAchievementRequestWrapper& operator=(PFPlatformSpecificAwardSteamAchievementRequestWrapper src) 
+    PFPlatformSpecificAwardSteamAchievementRequestWrapper& operator=(PFPlatformSpecificAwardSteamAchievementRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -484,7 +484,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlatformSpecificAwardSteamAchievementResultWrapper& operator=(PFPlatformSpecificAwardSteamAchievementResultWrapper src) 
+    PFPlatformSpecificAwardSteamAchievementResultWrapper& operator=(PFPlatformSpecificAwardSteamAchievementResultWrapper src)
     {
         swap(*this, src);
         return *this;

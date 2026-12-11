@@ -47,7 +47,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsClientAddFriendRequestWrapper& operator=(PFFriendsClientAddFriendRequestWrapper src) 
+    PFFriendsClientAddFriendRequestWrapper& operator=(PFFriendsClientAddFriendRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -197,7 +197,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsClientGetFriendsListRequestWrapper& operator=(PFFriendsClientGetFriendsListRequestWrapper src) 
+    PFFriendsClientGetFriendsListRequestWrapper& operator=(PFFriendsClientGetFriendsListRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -346,7 +346,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsFriendInfoWrapper& operator=(PFFriendsFriendInfoWrapper src) 
+    PFFriendsFriendInfoWrapper& operator=(PFFriendsFriendInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -538,7 +538,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsGetFriendsListResultWrapper& operator=(PFFriendsGetFriendsListResultWrapper src) 
+    PFFriendsGetFriendsListResultWrapper& operator=(PFFriendsGetFriendsListResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -604,7 +604,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsClientRemoveFriendRequestWrapper& operator=(PFFriendsClientRemoveFriendRequestWrapper src) 
+    PFFriendsClientRemoveFriendRequestWrapper& operator=(PFFriendsClientRemoveFriendRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -670,7 +670,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsClientSetFriendTagsRequestWrapper& operator=(PFFriendsClientSetFriendTagsRequestWrapper src) 
+    PFFriendsClientSetFriendTagsRequestWrapper& operator=(PFFriendsClientSetFriendTagsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -754,7 +754,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsServerAddFriendRequestWrapper& operator=(PFFriendsServerAddFriendRequestWrapper src) 
+    PFFriendsServerAddFriendRequestWrapper& operator=(PFFriendsServerAddFriendRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -880,7 +880,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsServerGetFriendsListRequestWrapper& operator=(PFFriendsServerGetFriendsListRequestWrapper src) 
+    PFFriendsServerGetFriendsListRequestWrapper& operator=(PFFriendsServerGetFriendsListRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1017,7 +1017,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsServerRemoveFriendRequestWrapper& operator=(PFFriendsServerRemoveFriendRequestWrapper src) 
+    PFFriendsServerRemoveFriendRequestWrapper& operator=(PFFriendsServerRemoveFriendRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1098,7 +1098,7 @@ public:
         swap(*this, src);
     }
 
-    PFFriendsServerSetFriendTagsRequestWrapper& operator=(PFFriendsServerSetFriendTagsRequestWrapper src) 
+    PFFriendsServerSetFriendTagsRequestWrapper& operator=(PFFriendsServerSetFriendTagsRequestWrapper src)
     {
         swap(*this, src);
         return *this;

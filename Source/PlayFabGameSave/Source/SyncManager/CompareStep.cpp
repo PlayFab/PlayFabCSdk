@@ -248,10 +248,46 @@ HRESULT CompareStep::CompareWithCloud(
         case CompareStage::ReadLocalManifest:
         {
             TRACE_INFORMATION("[GAME SAVE] CompareStep::ReadLocalManifest - begin InitWithLocalFilesAndFolders");
+
+            // An upload runs in a session whose AddUser (or last upload) left this device's sync
+            // state in memory. Keep a copy before the rescan replaces it: if the title deleted
+            // localstate.json together with its saves (a "reset" on platforms that keep it inside
+            // the save folder), that copy is the only record of which files were synced, and
+            // without it the deletions never reach the cloud.
+            SharedPtr<FileFolderSet> sessionSyncState;
+            if (!downloading)
+            {
+                bool sessionHasSyncedFiles = std::any_of(
+                    localFileFolderSet->GetFiles().begin(),
+                    localFileFolderSet->GetFiles().end(),
+                    [](const FileDetail& file) { return file.hasLastSync; });
+                if (sessionHasSyncedFiles)
+                {
+                    sessionSyncState = MakeShared<FileFolderSet>(*localFileFolderSet);
+                }
+            }
+
             String shortSaveDescription;
             bool descriptionDirty = false;
             bool localStateFound = false;
             HRESULT initHr = localFileFolderSet->InitWithLocalFilesAndFolders(saveFolder, &shortSaveDescription, &descriptionDirty, &localStateFound);
+            if (SUCCEEDED(initHr) && !localStateFound && sessionSyncState != nullptr)
+            {
+                size_t syncedFiles = static_cast<size_t>(std::count_if(
+                    sessionSyncState->GetFiles().begin(),
+                    sessionSyncState->GetFiles().end(),
+                    [](const FileDetail& file) { return file.hasLastSync; }));
+                TRACE_WARNING("[GAME SAVE] CompareStep: localstate.json is gone but this session synced %zu file(s); restoring the session's sync state so deleted files upload as deletions", syncedFiles);
+                // A failed write fails the upload: going on would compare without baselines and
+                // report success while the deletions stay local.
+                HRESULT restoreHr = LocalStateManifest::WriteLocalManifest(saveFolder, sessionSyncState, m_loadedShortSaveDescription, m_loadedDescriptionDirty);
+                if (FAILED(restoreHr))
+                {
+                    TRACE_ERROR("[GAME SAVE] CompareStep: failed to restore localstate.json hr=0x%08X - failing the upload", static_cast<uint32_t>(restoreHr));
+                    return restoreHr;
+                }
+                initHr = localFileFolderSet->InitWithLocalFilesAndFolders(saveFolder, &shortSaveDescription, &descriptionDirty, &localStateFound);
+            }
             TRACE_INFORMATION("[GAME SAVE] CompareStep::ReadLocalManifest - InitWithLocalFilesAndFolders hr=0x%08X localFiles=%zu localFolders=%zu localStateFound=%d",
                 initHr, localFileFolderSet->GetFiles().size(), localFileFolderSet->GetFolders().size(), localStateFound);
             if (FAILED(initHr))
@@ -275,8 +311,10 @@ HRESULT CompareStep::CompareWithCloud(
             m_loadedDescriptionDirty = descriptionDirty;
 
             // On platforms with separate metadata storage, detect if the game file container
-            // was deleted externally while cloud sync metadata survived. Clear local state
-            // to force a full re-download from cloud.
+            // was deleted externally while cloud sync metadata survived. On AddUser, clear local
+            // state to force a full re-download from cloud. On an upload the user was added in
+            // this session, so an emptied container is the title's own deletion (for example
+            // "Reset Saved Data"): keep the sync baselines so the deletions upload.
             // Only check when no game files exist on disk, to avoid unnecessary I/O.
             SharedPtr<GameSaveGlobalState> globalState;
             if (SUCCEEDED(GameSaveGlobalState::Get(globalState)) && globalState->ApiProvider().HasSeparateMetadataStorage())
@@ -293,8 +331,15 @@ HRESULT CompareStep::CompareWithCloud(
 
                 if (!anyLocalFileOnDisk && globalState->ApiProvider().IsGameStorageWiped(saveFolder))
                 {
-                    TRACE_WARNING("[GAME SAVE] CompareStep: Game storage was deleted externally - clearing local state to force full re-download");
-                    localFileFolderSet->Clear();
+                    if (downloading)
+                    {
+                        TRACE_WARNING("[GAME SAVE] CompareStep: Game storage was deleted externally - clearing local state to force full re-download");
+                        localFileFolderSet->Clear();
+                    }
+                    else
+                    {
+                        TRACE_WARNING("[GAME SAVE] CompareStep: Game storage was emptied during the session - keeping sync baselines so the deletions upload");
+                    }
                 }
             }
 

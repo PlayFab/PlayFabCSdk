@@ -197,6 +197,44 @@ AsyncOp<ServerCombinedLoginResult> AuthenticationAPI::ServerLoginWithIOSDeviceID
     });
 }
 
+AsyncOp<ServerCombinedLoginResult> AuthenticationAPI::ServerLoginWithNintendoServiceAccount(
+    SharedPtr<PFCoreGlobalState> state,
+    SharedPtr<ServiceConfig const> serviceConfig,
+    String&& secretKey,
+    const ServerLoginWithNintendoServiceAccountRequest& request,
+    RunContext rc
+)
+{
+    const char* path{ "/Server/LoginWithNintendoServiceAccount" };
+    JsonValue requestBody = request.ToJson();
+    RETURN_IF_FAILED(JsonUtils::ObjectAddMember(requestBody, "TitleId", serviceConfig->TitleId()));
+    CacheId retryCacheId = CacheId::AuthenticationServerLoginWithNintendoServiceAccount;
+
+    auto requestOp = serviceConfig->HttpClient()->MakeSecretKeyRequest(
+        serviceConfig,
+        secretKey,
+        path,
+        requestBody,
+        retryCacheId,
+        rc.Derive()
+    );
+
+    return requestOp.Then([state, serviceConfig, secretKey](Result<ServiceResponse> result) -> Result<ServerCombinedLoginResult>
+    {
+        RETURN_IF_FAILED(result.hr);
+
+        auto serviceResponse = result.ExtractPayload();
+        if (serviceResponse.HttpCode >= 200 && serviceResponse.HttpCode < 300)
+        {
+            return ServerCombinedLoginResult::FromJson(serviceResponse.Data);
+        }
+        else
+        {
+            return Result<ServerCombinedLoginResult>{ ServiceErrorToHR(serviceResponse.ErrorCode), std::move(serviceResponse.ErrorMessage) };
+        }
+    });
+}
+
 AsyncOp<ServerCombinedLoginResult> AuthenticationAPI::ServerLoginWithPSN(
     SharedPtr<PFCoreGlobalState> state,
     SharedPtr<ServiceConfig const> serviceConfig,

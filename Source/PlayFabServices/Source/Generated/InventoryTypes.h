@@ -579,6 +579,39 @@ public:
     static HRESULT Copy(const PFInventoryGetTransactionHistoryResponse& input, PFInventoryGetTransactionHistoryResponse& output, ModelBuffer& buffer);
 };
 
+class GetXsollaPaymentTokenRequest : public Wrappers::PFInventoryGetXsollaPaymentTokenRequestWrapper<Allocator>, public InputModel
+{
+public:
+    using ModelWrapperType = typename Wrappers::PFInventoryGetXsollaPaymentTokenRequestWrapper<Allocator>;
+    using ModelWrapperType::ModelType;
+
+    // Constructors
+    using ModelWrapperType::ModelWrapperType;
+
+    // InputModel
+    JsonValue ToJson() const override;
+    static JsonValue ToJson(const PFInventoryGetXsollaPaymentTokenRequest& input);
+};
+
+class GetXsollaPaymentTokenResponse : public Wrappers::PFInventoryGetXsollaPaymentTokenResponseWrapper<Allocator>, public ServiceOutputModel, public ClientOutputModel<PFInventoryGetXsollaPaymentTokenResponse>
+{
+public:
+    using ModelWrapperType = typename Wrappers::PFInventoryGetXsollaPaymentTokenResponseWrapper<Allocator>;
+    using ModelWrapperType::ModelType;
+
+    // Constructors
+    using ModelWrapperType::ModelWrapperType;
+
+    // ServiceOutputModel
+    HRESULT FromJson(const JsonValue& input) override;
+    // ClientOutputModel
+    size_t RequiredBufferSize() const override;
+    Result<PFInventoryGetXsollaPaymentTokenResponse const*> Copy(ModelBuffer& buffer) const override;
+
+    static size_t RequiredBufferSize(const PFInventoryGetXsollaPaymentTokenResponse& model);
+    static HRESULT Copy(const PFInventoryGetXsollaPaymentTokenResponse& input, PFInventoryGetXsollaPaymentTokenResponse& output, ModelBuffer& buffer);
+};
+
 class PurchaseInventoryItemsRequest : public Wrappers::PFInventoryPurchaseInventoryItemsRequestWrapper<Allocator>, public InputModel
 {
 public:
@@ -860,6 +893,39 @@ public:
 
     static size_t RequiredBufferSize(const PFInventoryRedeemSteamInventoryItemsResponse& model);
     static HRESULT Copy(const PFInventoryRedeemSteamInventoryItemsResponse& input, PFInventoryRedeemSteamInventoryItemsResponse& output, ModelBuffer& buffer);
+};
+
+class RedeemXsollaInventoryItemsRequest : public Wrappers::PFInventoryRedeemXsollaInventoryItemsRequestWrapper<Allocator>, public InputModel
+{
+public:
+    using ModelWrapperType = typename Wrappers::PFInventoryRedeemXsollaInventoryItemsRequestWrapper<Allocator>;
+    using ModelWrapperType::ModelType;
+
+    // Constructors
+    using ModelWrapperType::ModelWrapperType;
+
+    // InputModel
+    JsonValue ToJson() const override;
+    static JsonValue ToJson(const PFInventoryRedeemXsollaInventoryItemsRequest& input);
+};
+
+class RedeemXsollaInventoryItemsResponse : public Wrappers::PFInventoryRedeemXsollaInventoryItemsResponseWrapper<Allocator>, public ServiceOutputModel, public ClientOutputModel<PFInventoryRedeemXsollaInventoryItemsResponse>
+{
+public:
+    using ModelWrapperType = typename Wrappers::PFInventoryRedeemXsollaInventoryItemsResponseWrapper<Allocator>;
+    using ModelWrapperType::ModelType;
+
+    // Constructors
+    using ModelWrapperType::ModelWrapperType;
+
+    // ServiceOutputModel
+    HRESULT FromJson(const JsonValue& input) override;
+    // ClientOutputModel
+    size_t RequiredBufferSize() const override;
+    Result<PFInventoryRedeemXsollaInventoryItemsResponse const*> Copy(ModelBuffer& buffer) const override;
+
+    static size_t RequiredBufferSize(const PFInventoryRedeemXsollaInventoryItemsResponse& model);
+    static HRESULT Copy(const PFInventoryRedeemXsollaInventoryItemsResponse& input, PFInventoryRedeemXsollaInventoryItemsResponse& output, ModelBuffer& buffer);
 };
 
 class SubtractInventoryItemsRequest : public Wrappers::PFInventorySubtractInventoryItemsRequestWrapper<Allocator>, public InputModel

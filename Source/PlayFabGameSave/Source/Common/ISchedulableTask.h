@@ -10,13 +10,18 @@ struct ISchedulableTask
 {
     virtual ~ISchedulableTask() = default;
     virtual void ScheduleNow() = 0;
-    // Pumps the task again after delayMs (debug fault-injection pauses poll with it). Providers that
-    // can't delay pump immediately.
-    virtual void ScheduleAfter(uint32_t delayMs) { UNREFERENCED_PARAMETER(delayMs); ScheduleNow(); }
 
     // True once the operation driving this task has been cancelled (XAsyncCancel). A cancelled task
-    // must not be parked waiting for a UI response: see UICallbackManager::BeginUIWait.
+    // must not be parked waiting for a UI response (UICallbackManager::BeginUIWait) or at a paused
+    // debug fault point (ParkAtFaultPointForDebug).
     virtual bool IsCancellationRequested() const noexcept { return false; }
+
+    // Debug: links in the list of tasks parked at a paused fault point (ParkAtFaultPointForDebug),
+    // guarded by that list's mutex. A task that parks must call ReleaseParkedTaskForDebug when it's
+    // destroyed, and WakeParkedTaskForDebug when it's cancelled.
+    const char* parkedAtFaultPointForDebug{ nullptr };
+    ISchedulableTask* prevParkedForDebug{ nullptr };
+    ISchedulableTask* nextParkedForDebug{ nullptr };
 };
 
 void TRACE_TASK(const String& msg);

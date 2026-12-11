@@ -125,8 +125,8 @@ extern "C"
 #define E_PF_GAMESAVE_LOCAL_FILE_UNAVAILABLE   MAKE_E_HC(0x700AL)   // 0x8923700A
 
 /// <summary>
-/// The maximum length, in characters, of the short save description passed to
-/// PFGameSaveFilesSetSaveDescriptionAsync(). The description is Base64 encoded before it is sent to
+/// The maximum length, in bytes (UTF-8 code units, not counting the null terminator), of the short
+/// save description passed to PFGameSaveFilesSetSaveDescriptionAsync(). The description is Base64 encoded before it is sent to
 /// the service, which caps the encoded value at 1024 characters, so the raw value is limited to the
 /// largest length that still encodes within that cap.
 /// </summary>

@@ -149,8 +149,8 @@ enum class PFGameSaveFaultAction : uint32_t
 
 PF_API PFGameSaveFilesSetFaultInjectionForDebug(_In_z_ const char* point, _In_ PFGameSaveFaultAction action, _In_ HRESULT hr) noexcept;
 PF_API PFGameSaveFilesResumeFaultPointForDebug(_In_z_ const char* point) noexcept;
-// How many times an operation reached `point` since it was set (a paused operation counts once per
-// pump, so > 0 means "held there").
+// How many times an operation reached `point` since it was set (a paused operation counts once each time
+// it reaches the point, not while it waits there; so > 0 means "held there").
 PF_API PFGameSaveFilesGetFaultPointHitCountForDebug(_In_z_ const char* point, _Out_ uint32_t* hitCount) noexcept;
 
 // Debug only: simulates expiring download links (SAS). Links are issued by every successful

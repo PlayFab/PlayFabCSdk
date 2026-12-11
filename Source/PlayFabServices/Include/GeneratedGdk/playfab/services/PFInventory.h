@@ -224,7 +224,7 @@ PF_API PFInventoryExecuteInventoryOperationsGetResult(
 /// Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single
 /// request. When the response code is 202, one or more operations did not complete within the timeframe
 /// of the request. You can identify the pending operations by looking for OperationStatus = 'InProgress'.
-/// You can check on the operation status at anytime within 1 day of the request by passing the TransactionToken
+/// You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
 /// to the GetInventoryOperationStatus API.
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
@@ -409,7 +409,7 @@ PF_API PFInventoryGetInventoryItemsGetResult(
 #if HC_PLATFORM == HC_PLATFORM_GDK
 /// <summary>
 /// Get the status of an inventory operation using an OperationToken. You can check on the operation
-/// status at anytime within 1 day of the request by passing the TransactionToken to the this API.
+/// status at anytime within 1 day of the request by passing the OperationToken to the this API.
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
 /// <param name="request">Populated request object.</param>
@@ -741,9 +741,9 @@ PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsAsync(
 /// <param name="bufferSize">The buffer size in bytes required for the result.</param>
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_LINKED,
-/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_XBOX_INACCESSIBLE, E_PF_XBOX_XASS_EXCHANGE_FAILURE
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_ITEM_NOT_FOUND, E_PF_XBOX_INACCESSIBLE,
+/// E_PF_XBOX_XASS_EXCHANGE_FAILURE or any of the global PlayFab Service errors. See doc page "Handling
+/// PlayFab Errors" for more details on error handling.
 /// </returns>
 PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -760,9 +760,9 @@ PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsGetResultSize(
 /// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_LINKED,
-/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_XBOX_INACCESSIBLE, E_PF_XBOX_XASS_EXCHANGE_FAILURE
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_ITEM_NOT_FOUND, E_PF_XBOX_INACCESSIBLE,
+/// E_PF_XBOX_XASS_EXCHANGE_FAILURE or any of the global PlayFab Service errors. See doc page "Handling
+/// PlayFab Errors" for more details on error handling.
 /// </returns>
 /// <remarks>
 /// result is a pointer within buffer and does not need to be freed separately.
@@ -1025,8 +1025,8 @@ PF_API PFInventorySubtractInventoryItemsGetResult(
 /// Transfer inventory items. When transferring across collections, a 202 response indicates that the
 /// transfer did not complete within the timeframe of the request. You can identify the pending operations
 /// by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime within
-/// 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API. More
-/// information about item transfer scenarios can be found here: https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
+/// 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API. More information
+/// about item transfer scenarios can be found here: https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
 /// <param name="request">Populated request object.</param>

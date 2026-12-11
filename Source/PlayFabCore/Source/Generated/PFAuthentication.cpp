@@ -60,7 +60,7 @@ HRESULT PFAuthenticationServerLoginGetResult(
 {
     RETURN_HR_INVALIDARG_IF_NULL(entityTokenResponse);
     *entityTokenResponse = nullptr;
-    
+
     RETURN_IF_FAILED(XAsyncGetResult(async, nullptr, bufferSize, buffer, bufferUsed));
     PFServerCombinedLoginResult* combinedLoginResult = reinterpret_cast<PFServerCombinedLoginResult*>(buffer);
     *entityTokenResponse = combinedLoginResult->entityTokenResponse;
@@ -94,7 +94,7 @@ PF_API PFAuthenticationLoginWithAndroidDeviceIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithAndroidDeviceIDAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -148,7 +148,7 @@ PF_API PFAuthenticationReLoginWithAndroidDeviceIDAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithAndroidDeviceIDAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithAndroidDeviceIDAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -177,7 +177,7 @@ PF_API PFAuthenticationLoginWithAppleAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithAppleAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -231,7 +231,7 @@ PF_API PFAuthenticationReLoginWithAppleAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithAppleAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithAppleAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -260,7 +260,7 @@ PF_API PFAuthenticationLoginWithBattleNetAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithBattleNetAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -314,7 +314,7 @@ PF_API PFAuthenticationReLoginWithBattleNetAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithBattleNetAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithBattleNetAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -342,7 +342,7 @@ PF_API PFAuthenticationLoginWithCustomIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithCustomIDAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -396,7 +396,7 @@ PF_API PFAuthenticationReLoginWithCustomIDAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithCustomIDAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithCustomIDAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -424,7 +424,7 @@ PF_API PFAuthenticationLoginWithEmailAddressAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithEmailAddressAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -478,7 +478,7 @@ PF_API PFAuthenticationReLoginWithEmailAddressAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithEmailAddressAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithEmailAddressAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -507,7 +507,7 @@ PF_API PFAuthenticationLoginWithFacebookAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithFacebookAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -561,7 +561,7 @@ PF_API PFAuthenticationReLoginWithFacebookAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithFacebookAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithFacebookAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -590,7 +590,7 @@ PF_API PFAuthenticationLoginWithFacebookInstantGamesIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithFacebookInstantGamesIdAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -644,7 +644,7 @@ PF_API PFAuthenticationReLoginWithFacebookInstantGamesIdAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithFacebookInstantGamesIdAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithFacebookInstantGamesIdAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -673,7 +673,7 @@ PF_API PFAuthenticationLoginWithGameCenterAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithGameCenterAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -727,7 +727,7 @@ PF_API PFAuthenticationReLoginWithGameCenterAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithGameCenterAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithGameCenterAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -756,7 +756,7 @@ PF_API PFAuthenticationLoginWithGoogleAccountAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithGoogleAccountAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -810,7 +810,7 @@ PF_API PFAuthenticationReLoginWithGoogleAccountAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithGoogleAccountAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithGoogleAccountAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -839,7 +839,7 @@ PF_API PFAuthenticationLoginWithGooglePlayGamesServicesAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithGooglePlayGamesServicesAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -893,7 +893,7 @@ PF_API PFAuthenticationReLoginWithGooglePlayGamesServicesAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithGooglePlayGamesServicesAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithGooglePlayGamesServicesAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -922,7 +922,7 @@ PF_API PFAuthenticationLoginWithIOSDeviceIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithIOSDeviceIDAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -976,7 +976,7 @@ PF_API PFAuthenticationReLoginWithIOSDeviceIDAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithIOSDeviceIDAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithIOSDeviceIDAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1005,7 +1005,7 @@ PF_API PFAuthenticationLoginWithKongregateAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithKongregateAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1059,7 +1059,7 @@ PF_API PFAuthenticationReLoginWithKongregateAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithKongregateAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithKongregateAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1088,7 +1088,7 @@ PF_API PFAuthenticationLoginWithNintendoServiceAccountAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithNintendoServiceAccountAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1142,7 +1142,7 @@ PF_API PFAuthenticationReLoginWithNintendoServiceAccountAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithNintendoServiceAccountAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithNintendoServiceAccountAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1171,7 +1171,7 @@ PF_API PFAuthenticationLoginWithNintendoSwitchDeviceIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithNintendoSwitchDeviceIdAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1225,7 +1225,7 @@ PF_API PFAuthenticationReLoginWithNintendoSwitchDeviceIdAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithNintendoSwitchDeviceIdAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithNintendoSwitchDeviceIdAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1253,7 +1253,7 @@ PF_API PFAuthenticationLoginWithOpenIdConnectAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithOpenIdConnectAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1307,7 +1307,7 @@ PF_API PFAuthenticationReLoginWithOpenIdConnectAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithOpenIdConnectAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithOpenIdConnectAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1335,7 +1335,7 @@ PF_API PFAuthenticationLoginWithPlayFabAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithPlayFabAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1389,7 +1389,7 @@ PF_API PFAuthenticationReLoginWithPlayFabAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithPlayFabAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithPlayFabAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1418,7 +1418,7 @@ PF_API PFAuthenticationLoginWithPSNAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithPSNAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1472,7 +1472,7 @@ PF_API PFAuthenticationReLoginWithPSNAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithPSNAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithPSNAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1501,7 +1501,7 @@ PF_API PFAuthenticationLoginWithSteamAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithSteamAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1555,7 +1555,7 @@ PF_API PFAuthenticationReLoginWithSteamAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithSteamAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithSteamAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1584,7 +1584,7 @@ PF_API PFAuthenticationLoginWithTwitchAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithTwitchAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1638,7 +1638,7 @@ PF_API PFAuthenticationReLoginWithTwitchAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithTwitchAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithTwitchAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1666,7 +1666,7 @@ PF_API PFAuthenticationLoginWithXboxAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationLoginWithXboxAsync),
             std::bind(&ILoginHandler::LoginHelper, std::move(loginHandler), state, std::move(context), std::placeholders::_1)
         );
@@ -1720,7 +1720,7 @@ PF_API PFAuthenticationReLoginWithXboxAsync(
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
             async,
-            XASYNC_IDENTITY(PFAuthenticationReLoginWithXboxAsync), 
+            XASYNC_IDENTITY(PFAuthenticationReLoginWithXboxAsync),
             std::bind(&ILoginHandler::ReLoginHelper, std::move(loginHandler), std::move(entity), std::placeholders::_1)
         );
         return XAsyncProviderBase::Run(std::move(provider));
@@ -1742,7 +1742,7 @@ PF_API PFAuthenticationRegisterPlayFabUserAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationRegisterPlayFabUserAsync),
             std::bind(&AuthenticationAPI::RegisterPlayFabUser, std::move(context), *request, std::placeholders::_1)
         );
@@ -1798,7 +1798,7 @@ PF_API PFAuthenticationServerLoginWithAndroidDeviceIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithAndroidDeviceIDAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithAndroidDeviceID, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -1849,7 +1849,7 @@ PF_API PFAuthenticationServerLoginWithBattleNetAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithBattleNetAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithBattleNet, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -1900,7 +1900,7 @@ PF_API PFAuthenticationServerLoginWithCustomIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithCustomIDAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithCustomID, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -1951,7 +1951,7 @@ PF_API PFAuthenticationServerLoginWithIOSDeviceIDAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithIOSDeviceIDAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithIOSDeviceID, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -1986,6 +1986,57 @@ PF_API PFAuthenticationServerLoginWithIOSDeviceIDGetResult(
 }
 #endif
 
+#if 0
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountAsync(
+    _In_ PFServiceConfigHandle contextHandle,
+    _In_z_ const char* secretKey,
+    _In_ const PFAuthenticationServerLoginWithNintendoServiceAccountRequest* request,
+    _Inout_ XAsyncBlock* async
+) noexcept
+{
+    RETURN_HR_INVALIDARG_IF_NULL(contextHandle);
+    RETURN_HR_INVALIDARG_IF_NULL(request);
+
+    return ServiceConfigAsyncApiImpl(async, XASYNC_IDENTITY(PFAuthenticationServerLoginWithNintendoServiceAccountAsync), contextHandle, [&](SharedPtr<PFCoreGlobalState> state, SharedPtr<ServiceConfig> context)
+    {
+
+        auto provider = MakeProvider(
+            state->RunContext().DeriveOnQueue(async->queue),
+            async,
+            XASYNC_IDENTITY(PFAuthenticationServerLoginWithNintendoServiceAccountAsync),
+            std::bind(&AuthenticationAPI::ServerLoginWithNintendoServiceAccount, state, std::move(context), secretKey, *request, std::placeholders::_1)
+        );
+        return XAsyncProviderBase::Run(std::move(provider));
+    });
+}
+
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountGetResultSize(
+    _Inout_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFAuthenticationServerLoginWithNintendoServiceAccountGetResultSize), [&]()
+    {
+        return XAsyncGetResultSize(async, bufferSize);
+    });
+}
+
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountGetResult(
+    _Inout_ XAsyncBlock* async,
+    _Outptr_ PFAuthenticationEntityTokenResponse const** entityTokenResponse,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_opt_ PFAuthenticationLoginResult const** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFAuthenticationServerLoginWithNintendoServiceAccountGetResult), [&]()
+    {
+        return PFAuthenticationServerLoginGetResult(async, entityTokenResponse, bufferSize, buffer, result, bufferUsed);
+    });
+}
+#endif
+
 #if HC_PLATFORM == HC_PLATFORM_GDK
 PF_API PFAuthenticationServerLoginWithPSNAsync(
     _In_ PFServiceConfigHandle contextHandle,
@@ -2002,7 +2053,7 @@ PF_API PFAuthenticationServerLoginWithPSNAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithPSNAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithPSN, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2053,7 +2104,7 @@ PF_API PFAuthenticationServerLoginWithServerCustomIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithServerCustomIdAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithServerCustomId, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2104,7 +2155,7 @@ PF_API PFAuthenticationServerLoginWithSteamIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithSteamIdAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithSteamId, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2155,7 +2206,7 @@ PF_API PFAuthenticationServerLoginWithTwitchAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithTwitchAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithTwitch, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2206,7 +2257,7 @@ PF_API PFAuthenticationServerLoginWithXboxAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithXboxAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithXbox, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2257,7 +2308,7 @@ PF_API PFAuthenticationServerLoginWithXboxIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationServerLoginWithXboxIdAsync),
             std::bind(&AuthenticationAPI::ServerLoginWithXboxId, state, std::move(context), secretKey, *request, std::placeholders::_1)
         );
@@ -2307,7 +2358,7 @@ PF_API PFAuthenticationAuthenticateGameServerWithCustomIdAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationAuthenticateGameServerWithCustomIdAsync),
             std::bind(&AuthenticationAPI::AuthenticateGameServerWithCustomId, state, std::move(context), *request, std::placeholders::_1)
         );
@@ -2358,7 +2409,7 @@ PF_API PFAuthenticationDeleteAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationDeleteAsync),
             std::bind(&AuthenticationAPI::Delete, std::move(context), *request, std::placeholders::_1)
         );
@@ -2382,7 +2433,7 @@ PF_API PFAuthenticationGetEntityAsync(
 
         auto provider = MakeGetEntityProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationGetEntityAsync),
             std::bind(&AuthenticationAPI::GetEntity, state, std::move(context), *request, std::placeholders::_1),
         state
@@ -2422,7 +2473,7 @@ PF_API PFAuthenticationGetEntityWithSecretKeyAsync(
 
         auto provider = MakeGetEntityProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationGetEntityWithSecretKeyAsync),
             std::bind(&AuthenticationAPI::GetEntityWithSecretKey, state, std::move(context), secretKey, *request, std::placeholders::_1),
         state
@@ -2461,7 +2512,7 @@ PF_API PFAuthenticationValidateEntityTokenAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFAuthenticationValidateEntityTokenAsync),
             std::bind(&AuthenticationAPI::ValidateEntityToken, std::move(context), *request, std::placeholders::_1)
         );

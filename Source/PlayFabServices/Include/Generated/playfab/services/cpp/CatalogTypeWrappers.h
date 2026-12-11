@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogAlternateIdWrapper& operator=(PFCatalogCatalogAlternateIdWrapper src) 
+    PFCatalogCatalogAlternateIdWrapper& operator=(PFCatalogCatalogAlternateIdWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -128,7 +128,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogContentWrapper& operator=(PFCatalogContentWrapper src) 
+    PFCatalogContentWrapper& operator=(PFCatalogContentWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -265,7 +265,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogDeepLinkWrapper& operator=(PFCatalogDeepLinkWrapper src) 
+    PFCatalogDeepLinkWrapper& operator=(PFCatalogDeepLinkWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -347,7 +347,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogImageWrapper& operator=(PFCatalogImageWrapper src) 
+    PFCatalogImageWrapper& operator=(PFCatalogImageWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -454,7 +454,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceAmountWrapper& operator=(PFCatalogCatalogPriceAmountWrapper src) 
+    PFCatalogCatalogPriceAmountWrapper& operator=(PFCatalogCatalogPriceAmountWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -531,7 +531,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceWrapper& operator=(PFCatalogCatalogPriceWrapper src) 
+    PFCatalogCatalogPriceWrapper& operator=(PFCatalogCatalogPriceWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -625,7 +625,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceOptionsWrapper& operator=(PFCatalogCatalogPriceOptionsWrapper src) 
+    PFCatalogCatalogPriceOptionsWrapper& operator=(PFCatalogCatalogPriceOptionsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -693,7 +693,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogItemReferenceWrapper& operator=(PFCatalogCatalogItemReferenceWrapper src) 
+    PFCatalogCatalogItemReferenceWrapper& operator=(PFCatalogCatalogItemReferenceWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -787,7 +787,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogKeywordSetWrapper& operator=(PFCatalogKeywordSetWrapper src) 
+    PFCatalogKeywordSetWrapper& operator=(PFCatalogKeywordSetWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -855,7 +855,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogModerationStateWrapper& operator=(PFCatalogModerationStateWrapper src) 
+    PFCatalogModerationStateWrapper& operator=(PFCatalogModerationStateWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -954,7 +954,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogRatingWrapper& operator=(PFCatalogRatingWrapper src) 
+    PFCatalogRatingWrapper& operator=(PFCatalogRatingWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1108,7 +1108,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogRealMoneyPriceDetailsWrapper& operator=(PFCatalogRealMoneyPriceDetailsWrapper src) 
+    PFCatalogRealMoneyPriceDetailsWrapper& operator=(PFCatalogRealMoneyPriceDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1250,7 +1250,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogFilterOptionsWrapper& operator=(PFCatalogFilterOptionsWrapper src) 
+    PFCatalogFilterOptionsWrapper& operator=(PFCatalogFilterOptionsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1329,7 +1329,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogPermissionsWrapper& operator=(PFCatalogPermissionsWrapper src) 
+    PFCatalogPermissionsWrapper& operator=(PFCatalogPermissionsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1397,7 +1397,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceAmountOverrideWrapper& operator=(PFCatalogCatalogPriceAmountOverrideWrapper src) 
+    PFCatalogCatalogPriceAmountOverrideWrapper& operator=(PFCatalogCatalogPriceAmountOverrideWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1490,7 +1490,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceOverrideWrapper& operator=(PFCatalogCatalogPriceOverrideWrapper src) 
+    PFCatalogCatalogPriceOverrideWrapper& operator=(PFCatalogCatalogPriceOverrideWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1556,7 +1556,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogPriceOptionsOverrideWrapper& operator=(PFCatalogCatalogPriceOptionsOverrideWrapper src) 
+    PFCatalogCatalogPriceOptionsOverrideWrapper& operator=(PFCatalogCatalogPriceOptionsOverrideWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1624,7 +1624,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogStoreDetailsWrapper& operator=(PFCatalogStoreDetailsWrapper src) 
+    PFCatalogStoreDetailsWrapper& operator=(PFCatalogStoreDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1744,7 +1744,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogItemWrapper& operator=(PFCatalogCatalogItemWrapper src) 
+    PFCatalogCatalogItemWrapper& operator=(PFCatalogCatalogItemWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2198,7 +2198,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCreateDraftItemRequestWrapper& operator=(PFCatalogCreateDraftItemRequestWrapper src) 
+    PFCatalogCreateDraftItemRequestWrapper& operator=(PFCatalogCreateDraftItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2288,7 +2288,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCreateDraftItemResponseWrapper& operator=(PFCatalogCreateDraftItemResponseWrapper src) 
+    PFCatalogCreateDraftItemResponseWrapper& operator=(PFCatalogCreateDraftItemResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2353,7 +2353,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUploadInfoWrapper& operator=(PFCatalogUploadInfoWrapper src) 
+    PFCatalogUploadInfoWrapper& operator=(PFCatalogUploadInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2419,7 +2419,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCreateUploadUrlsRequestWrapper& operator=(PFCatalogCreateUploadUrlsRequestWrapper src) 
+    PFCatalogCreateUploadUrlsRequestWrapper& operator=(PFCatalogCreateUploadUrlsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2502,7 +2502,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUploadUrlMetadataWrapper& operator=(PFCatalogUploadUrlMetadataWrapper src) 
+    PFCatalogUploadUrlMetadataWrapper& operator=(PFCatalogUploadUrlMetadataWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2595,7 +2595,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCreateUploadUrlsResponseWrapper& operator=(PFCatalogCreateUploadUrlsResponseWrapper src) 
+    PFCatalogCreateUploadUrlsResponseWrapper& operator=(PFCatalogCreateUploadUrlsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2662,7 +2662,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogDeleteEntityItemReviewsRequestWrapper& operator=(PFCatalogDeleteEntityItemReviewsRequestWrapper src) 
+    PFCatalogDeleteEntityItemReviewsRequestWrapper& operator=(PFCatalogDeleteEntityItemReviewsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2745,7 +2745,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogDeleteItemRequestWrapper& operator=(PFCatalogDeleteItemRequestWrapper src) 
+    PFCatalogDeleteItemRequestWrapper& operator=(PFCatalogDeleteItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2853,7 +2853,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetCatalogConfigRequestWrapper& operator=(PFCatalogGetCatalogConfigRequestWrapper src) 
+    PFCatalogGetCatalogConfigRequestWrapper& operator=(PFCatalogGetCatalogConfigRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2920,7 +2920,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogSpecificConfigWrapper& operator=(PFCatalogCatalogSpecificConfigWrapper src) 
+    PFCatalogCatalogSpecificConfigWrapper& operator=(PFCatalogCatalogSpecificConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3002,7 +3002,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogDeepLinkFormatWrapper& operator=(PFCatalogDeepLinkFormatWrapper src) 
+    PFCatalogDeepLinkFormatWrapper& operator=(PFCatalogDeepLinkFormatWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3082,7 +3082,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogDisplayPropertyIndexInfoWrapper& operator=(PFCatalogDisplayPropertyIndexInfoWrapper src) 
+    PFCatalogDisplayPropertyIndexInfoWrapper& operator=(PFCatalogDisplayPropertyIndexInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3162,7 +3162,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogFileConfigWrapper& operator=(PFCatalogFileConfigWrapper src) 
+    PFCatalogFileConfigWrapper& operator=(PFCatalogFileConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3243,7 +3243,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogImageConfigWrapper& operator=(PFCatalogImageConfigWrapper src) 
+    PFCatalogImageConfigWrapper& operator=(PFCatalogImageConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3309,7 +3309,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCategoryRatingConfigWrapper& operator=(PFCatalogCategoryRatingConfigWrapper src) 
+    PFCatalogCategoryRatingConfigWrapper& operator=(PFCatalogCategoryRatingConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3374,7 +3374,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReviewConfigWrapper& operator=(PFCatalogReviewConfigWrapper src) 
+    PFCatalogReviewConfigWrapper& operator=(PFCatalogReviewConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3441,7 +3441,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUserGeneratedContentSpecificConfigWrapper& operator=(PFCatalogUserGeneratedContentSpecificConfigWrapper src) 
+    PFCatalogUserGeneratedContentSpecificConfigWrapper& operator=(PFCatalogUserGeneratedContentSpecificConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3531,7 +3531,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogCatalogConfigWrapper& operator=(PFCatalogCatalogConfigWrapper src) 
+    PFCatalogCatalogConfigWrapper& operator=(PFCatalogCatalogConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3737,7 +3737,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetCatalogConfigResponseWrapper& operator=(PFCatalogGetCatalogConfigResponseWrapper src) 
+    PFCatalogGetCatalogConfigResponseWrapper& operator=(PFCatalogGetCatalogConfigResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3805,7 +3805,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetDraftItemRequestWrapper& operator=(PFCatalogGetDraftItemRequestWrapper src) 
+    PFCatalogGetDraftItemRequestWrapper& operator=(PFCatalogGetDraftItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3913,7 +3913,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetDraftItemResponseWrapper& operator=(PFCatalogGetDraftItemResponseWrapper src) 
+    PFCatalogGetDraftItemResponseWrapper& operator=(PFCatalogGetDraftItemResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3983,7 +3983,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetDraftItemsRequestWrapper& operator=(PFCatalogGetDraftItemsRequestWrapper src) 
+    PFCatalogGetDraftItemsRequestWrapper& operator=(PFCatalogGetDraftItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4122,7 +4122,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetDraftItemsResponseWrapper& operator=(PFCatalogGetDraftItemsResponseWrapper src) 
+    PFCatalogGetDraftItemsResponseWrapper& operator=(PFCatalogGetDraftItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4205,7 +4205,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetEntityDraftItemsRequestWrapper& operator=(PFCatalogGetEntityDraftItemsRequestWrapper src) 
+    PFCatalogGetEntityDraftItemsRequestWrapper& operator=(PFCatalogGetEntityDraftItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4324,7 +4324,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetEntityDraftItemsResponseWrapper& operator=(PFCatalogGetEntityDraftItemsResponseWrapper src) 
+    PFCatalogGetEntityDraftItemsResponseWrapper& operator=(PFCatalogGetEntityDraftItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4407,7 +4407,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetEntityItemReviewRequestWrapper& operator=(PFCatalogGetEntityItemReviewRequestWrapper src) 
+    PFCatalogGetEntityItemReviewRequestWrapper& operator=(PFCatalogGetEntityItemReviewRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4522,7 +4522,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReviewWrapper& operator=(PFCatalogReviewWrapper src) 
+    PFCatalogReviewWrapper& operator=(PFCatalogReviewWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4736,7 +4736,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetEntityItemReviewResponseWrapper& operator=(PFCatalogGetEntityItemReviewResponseWrapper src) 
+    PFCatalogGetEntityItemReviewResponseWrapper& operator=(PFCatalogGetEntityItemReviewResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4804,7 +4804,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemRequestWrapper& operator=(PFCatalogGetItemRequestWrapper src) 
+    PFCatalogGetItemRequestWrapper& operator=(PFCatalogGetItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4912,7 +4912,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemResponseWrapper& operator=(PFCatalogGetItemResponseWrapper src) 
+    PFCatalogGetItemResponseWrapper& operator=(PFCatalogGetItemResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4981,7 +4981,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemContainersRequestWrapper& operator=(PFCatalogGetItemContainersRequestWrapper src) 
+    PFCatalogGetItemContainersRequestWrapper& operator=(PFCatalogGetItemContainersRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5114,7 +5114,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemContainersResponseWrapper& operator=(PFCatalogGetItemContainersResponseWrapper src) 
+    PFCatalogGetItemContainersResponseWrapper& operator=(PFCatalogGetItemContainersResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5196,7 +5196,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemModerationStateRequestWrapper& operator=(PFCatalogGetItemModerationStateRequestWrapper src) 
+    PFCatalogGetItemModerationStateRequestWrapper& operator=(PFCatalogGetItemModerationStateRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5290,7 +5290,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemModerationStateResponseWrapper& operator=(PFCatalogGetItemModerationStateResponseWrapper src) 
+    PFCatalogGetItemModerationStateResponseWrapper& operator=(PFCatalogGetItemModerationStateResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5358,7 +5358,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemPublishStatusRequestWrapper& operator=(PFCatalogGetItemPublishStatusRequestWrapper src) 
+    PFCatalogGetItemPublishStatusRequestWrapper& operator=(PFCatalogGetItemPublishStatusRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5467,7 +5467,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemPublishStatusResponseWrapper& operator=(PFCatalogGetItemPublishStatusResponseWrapper src) 
+    PFCatalogGetItemPublishStatusResponseWrapper& operator=(PFCatalogGetItemPublishStatusResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5550,7 +5550,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemReviewsRequestWrapper& operator=(PFCatalogGetItemReviewsRequestWrapper src) 
+    PFCatalogGetItemReviewsRequestWrapper& operator=(PFCatalogGetItemReviewsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5683,7 +5683,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemReviewsResponseWrapper& operator=(PFCatalogGetItemReviewsResponseWrapper src) 
+    PFCatalogGetItemReviewsResponseWrapper& operator=(PFCatalogGetItemReviewsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5765,7 +5765,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemReviewSummaryRequestWrapper& operator=(PFCatalogGetItemReviewSummaryRequestWrapper src) 
+    PFCatalogGetItemReviewSummaryRequestWrapper& operator=(PFCatalogGetItemReviewSummaryRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5861,7 +5861,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemReviewSummaryResponseWrapper& operator=(PFCatalogGetItemReviewSummaryResponseWrapper src) 
+    PFCatalogGetItemReviewSummaryResponseWrapper& operator=(PFCatalogGetItemReviewSummaryResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5967,7 +5967,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemsRequestWrapper& operator=(PFCatalogGetItemsRequestWrapper src) 
+    PFCatalogGetItemsRequestWrapper& operator=(PFCatalogGetItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6077,7 +6077,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogGetItemsResponseWrapper& operator=(PFCatalogGetItemsResponseWrapper src) 
+    PFCatalogGetItemsResponseWrapper& operator=(PFCatalogGetItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6147,7 +6147,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogPublishDraftItemRequestWrapper& operator=(PFCatalogPublishDraftItemRequestWrapper src) 
+    PFCatalogPublishDraftItemRequestWrapper& operator=(PFCatalogPublishDraftItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6274,7 +6274,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReportItemRequestWrapper& operator=(PFCatalogReportItemRequestWrapper src) 
+    PFCatalogReportItemRequestWrapper& operator=(PFCatalogReportItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6416,7 +6416,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReportItemReviewRequestWrapper& operator=(PFCatalogReportItemReviewRequestWrapper src) 
+    PFCatalogReportItemReviewRequestWrapper& operator=(PFCatalogReportItemReviewRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6570,7 +6570,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReviewItemRequestWrapper& operator=(PFCatalogReviewItemRequestWrapper src) 
+    PFCatalogReviewItemRequestWrapper& operator=(PFCatalogReviewItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6693,7 +6693,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogStoreReferenceWrapper& operator=(PFCatalogStoreReferenceWrapper src) 
+    PFCatalogStoreReferenceWrapper& operator=(PFCatalogStoreReferenceWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6780,7 +6780,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogSearchItemsRequestWrapper& operator=(PFCatalogSearchItemsRequestWrapper src) 
+    PFCatalogSearchItemsRequestWrapper& operator=(PFCatalogSearchItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6969,7 +6969,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogSearchItemsResponseWrapper& operator=(PFCatalogSearchItemsResponseWrapper src) 
+    PFCatalogSearchItemsResponseWrapper& operator=(PFCatalogSearchItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7053,7 +7053,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogSetItemModerationStateRequestWrapper& operator=(PFCatalogSetItemModerationStateRequestWrapper src) 
+    PFCatalogSetItemModerationStateRequestWrapper& operator=(PFCatalogSetItemModerationStateRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7180,7 +7180,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogSubmitItemReviewVoteRequestWrapper& operator=(PFCatalogSubmitItemReviewVoteRequestWrapper src) 
+    PFCatalogSubmitItemReviewVoteRequestWrapper& operator=(PFCatalogSubmitItemReviewVoteRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7318,7 +7318,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogReviewTakedownWrapper& operator=(PFCatalogReviewTakedownWrapper src) 
+    PFCatalogReviewTakedownWrapper& operator=(PFCatalogReviewTakedownWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7412,7 +7412,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogTakedownItemReviewsRequestWrapper& operator=(PFCatalogTakedownItemReviewsRequestWrapper src) 
+    PFCatalogTakedownItemReviewsRequestWrapper& operator=(PFCatalogTakedownItemReviewsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7494,7 +7494,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUpdateCatalogConfigRequestWrapper& operator=(PFCatalogUpdateCatalogConfigRequestWrapper src) 
+    PFCatalogUpdateCatalogConfigRequestWrapper& operator=(PFCatalogUpdateCatalogConfigRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7575,7 +7575,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUpdateDraftItemRequestWrapper& operator=(PFCatalogUpdateDraftItemRequestWrapper src) 
+    PFCatalogUpdateDraftItemRequestWrapper& operator=(PFCatalogUpdateDraftItemRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7665,7 +7665,7 @@ public:
         swap(*this, src);
     }
 
-    PFCatalogUpdateDraftItemResponseWrapper& operator=(PFCatalogUpdateDraftItemResponseWrapper src) 
+    PFCatalogUpdateDraftItemResponseWrapper& operator=(PFCatalogUpdateDraftItemResponseWrapper src)
     {
         swap(*this, src);
         return *this;

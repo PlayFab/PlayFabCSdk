@@ -1319,6 +1319,41 @@ typedef struct PFAuthenticationServerLoginWithIOSDeviceIDRequest
 } PFAuthenticationServerLoginWithIOSDeviceIDRequest;
 
 /// <summary>
+/// PFAuthenticationServerLoginWithNintendoServiceAccountRequest data model. Signs in a player with a
+/// Nintendo service account token from a trusted server.
+/// </summary>
+typedef struct PFAuthenticationServerLoginWithNintendoServiceAccountRequest
+{
+    /// <summary>
+    /// Automatically create a PlayFab account if one is not already linked to this Nintendo service
+    /// account.
+    /// </summary>
+    bool createAccount;
+
+    /// <summary>
+    /// (Optional) The optional custom tags associated with the request (e.g. build number, external
+    /// trace identifiers, etc.).
+    /// </summary>
+    _Maybenull_ _Field_size_(customTagsCount) struct PFStringDictionaryEntry const* customTags;
+
+    /// <summary>
+    /// Count of customTags
+    /// </summary>
+    uint32_t customTagsCount;
+
+    /// <summary>
+    /// The JSON Web token (JWT) returned by Nintendo after login.
+    /// </summary>
+    _Null_terminated_ const char* identityToken;
+
+    /// <summary>
+    /// (Optional) Flags for player information to include in the login response.
+    /// </summary>
+    _Maybenull_ PFGetPlayerCombinedInfoRequestParams const* infoRequestParameters;
+
+} PFAuthenticationServerLoginWithNintendoServiceAccountRequest;
+
+/// <summary>
 /// PFAuthenticationServerLoginWithPSNRequest data model. If this is the first time a user has signed
 /// in with the PlayStation :tm: Network account and CreateAccount is set to true, a new PlayFab account
 /// will be created and linked to the PlayStation :tm: Network account. In this case, no email or username

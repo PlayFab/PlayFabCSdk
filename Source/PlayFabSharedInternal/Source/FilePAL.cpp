@@ -401,11 +401,30 @@ HRESULT FilePAL::DeleteLocalFile(const String& filePath) noexcept
     {
         auto path = ConvertStringToPath(filePath);
         std::error_code ec;
-        std::filesystem::remove(path.c_str(), ec);
+        // A nearly-full volume (SetSimulatedDiskFreeSpaceForDebug) gains the deleted file's space back,
+        // as a real one does. The disk-full simulation models another process taking any freed space.
+        uint64_t refund = 0;
+        if (g_simulatedDiskFullEnabled.load() && g_simulatedDiskReportsBudget.load())
+        {
+            std::error_code statusEc;
+            const auto status = std::filesystem::symlink_status(path, statusEc);
+            // remove deletes a link, not its target; only real files return their bytes.
+            if (!statusEc && std::filesystem::is_regular_file(status))
+            {
+                std::error_code sizeEc;
+                const std::uintmax_t size = std::filesystem::file_size(path, sizeEc);
+                refund = sizeEc ? 0 : static_cast<uint64_t>(size);
+            }
+        }
+        const bool removed = std::filesystem::remove(path.c_str(), ec);
         if (ec)
         {
             TRACE_INFORMATION("[FILEPAL] std::filesystem::remove failed: %s", ec.message().c_str());
             return E_FAIL;
+        }
+        if (removed && refund > 0)
+        {
+            g_simulatedDiskBytesRemaining.fetch_add(refund);
         }
         TRACE_INFORMATION("[FILEPAL] std::filesystem::remove success");
         return S_OK;

@@ -43,7 +43,7 @@ public:
         swap(*this, src);
     }
 
-    PFLocalizationGetLanguageListRequestWrapper& operator=(PFLocalizationGetLanguageListRequestWrapper src) 
+    PFLocalizationGetLanguageListRequestWrapper& operator=(PFLocalizationGetLanguageListRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -109,7 +109,7 @@ public:
         swap(*this, src);
     }
 
-    PFLocalizationGetLanguageListResponseWrapper& operator=(PFLocalizationGetLanguageListResponseWrapper src) 
+    PFLocalizationGetLanguageListResponseWrapper& operator=(PFLocalizationGetLanguageListResponseWrapper src)
     {
         swap(*this, src);
         return *this;

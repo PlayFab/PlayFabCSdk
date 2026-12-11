@@ -43,7 +43,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticColumnWrapper& operator=(PFStatisticsStatisticColumnWrapper src) 
+    PFStatisticsStatisticColumnWrapper& operator=(PFStatisticsStatisticColumnWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -141,7 +141,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticsEventEmissionConfigWrapper& operator=(PFStatisticsStatisticsEventEmissionConfigWrapper src) 
+    PFStatisticsStatisticsEventEmissionConfigWrapper& operator=(PFStatisticsStatisticsEventEmissionConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -212,7 +212,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsCreateStatisticDefinitionRequestWrapper& operator=(PFStatisticsCreateStatisticDefinitionRequestWrapper src) 
+    PFStatisticsCreateStatisticDefinitionRequestWrapper& operator=(PFStatisticsCreateStatisticDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -365,7 +365,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsDeleteStatisticDefinitionRequestWrapper& operator=(PFStatisticsDeleteStatisticDefinitionRequestWrapper src) 
+    PFStatisticsDeleteStatisticDefinitionRequestWrapper& operator=(PFStatisticsDeleteStatisticDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -445,7 +445,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticDeleteWrapper& operator=(PFStatisticsStatisticDeleteWrapper src) 
+    PFStatisticsStatisticDeleteWrapper& operator=(PFStatisticsStatisticDeleteWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -512,7 +512,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsDeleteStatisticsRequestWrapper& operator=(PFStatisticsDeleteStatisticsRequestWrapper src) 
+    PFStatisticsDeleteStatisticsRequestWrapper& operator=(PFStatisticsDeleteStatisticsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -607,7 +607,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsDeleteStatisticsResponseWrapper& operator=(PFStatisticsDeleteStatisticsResponseWrapper src) 
+    PFStatisticsDeleteStatisticsResponseWrapper& operator=(PFStatisticsDeleteStatisticsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -673,7 +673,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticDefinitionRequestWrapper& operator=(PFStatisticsGetStatisticDefinitionRequestWrapper src) 
+    PFStatisticsGetStatisticDefinitionRequestWrapper& operator=(PFStatisticsGetStatisticDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -761,7 +761,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticDefinitionResponseWrapper& operator=(PFStatisticsGetStatisticDefinitionResponseWrapper src) 
+    PFStatisticsGetStatisticDefinitionResponseWrapper& operator=(PFStatisticsGetStatisticDefinitionResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -964,7 +964,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticsRequestWrapper& operator=(PFStatisticsGetStatisticsRequestWrapper src) 
+    PFStatisticsGetStatisticsRequestWrapper& operator=(PFStatisticsGetStatisticsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1060,7 +1060,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticColumnCollectionWrapper& operator=(PFStatisticsStatisticColumnCollectionWrapper src) 
+    PFStatisticsStatisticColumnCollectionWrapper& operator=(PFStatisticsStatisticColumnCollectionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1129,7 +1129,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsEntityStatisticValueWrapper& operator=(PFStatisticsEntityStatisticValueWrapper src) 
+    PFStatisticsEntityStatisticValueWrapper& operator=(PFStatisticsEntityStatisticValueWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1235,7 +1235,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticsResponseWrapper& operator=(PFStatisticsGetStatisticsResponseWrapper src) 
+    PFStatisticsGetStatisticsResponseWrapper& operator=(PFStatisticsGetStatisticsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1332,7 +1332,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticsForEntitiesRequestWrapper& operator=(PFStatisticsGetStatisticsForEntitiesRequestWrapper src) 
+    PFStatisticsGetStatisticsForEntitiesRequestWrapper& operator=(PFStatisticsGetStatisticsForEntitiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1429,7 +1429,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsEntityStatisticsWrapper& operator=(PFStatisticsEntityStatisticsWrapper src) 
+    PFStatisticsEntityStatisticsWrapper& operator=(PFStatisticsEntityStatisticsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1510,7 +1510,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsGetStatisticsForEntitiesResponseWrapper& operator=(PFStatisticsGetStatisticsForEntitiesResponseWrapper src) 
+    PFStatisticsGetStatisticsForEntitiesResponseWrapper& operator=(PFStatisticsGetStatisticsForEntitiesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1592,7 +1592,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsIncrementStatisticVersionRequestWrapper& operator=(PFStatisticsIncrementStatisticVersionRequestWrapper src) 
+    PFStatisticsIncrementStatisticVersionRequestWrapper& operator=(PFStatisticsIncrementStatisticVersionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1697,7 +1697,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsListStatisticDefinitionsRequestWrapper& operator=(PFStatisticsListStatisticDefinitionsRequestWrapper src) 
+    PFStatisticsListStatisticDefinitionsRequestWrapper& operator=(PFStatisticsListStatisticDefinitionsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1799,7 +1799,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticDefinitionWrapper& operator=(PFStatisticsStatisticDefinitionWrapper src) 
+    PFStatisticsStatisticDefinitionWrapper& operator=(PFStatisticsStatisticDefinitionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2001,7 +2001,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsListStatisticDefinitionsResponseWrapper& operator=(PFStatisticsListStatisticDefinitionsResponseWrapper src) 
+    PFStatisticsListStatisticDefinitionsResponseWrapper& operator=(PFStatisticsListStatisticDefinitionsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2093,7 +2093,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsUnlinkAggregationSourceFromStatisticRequestWrapper& operator=(PFStatisticsUnlinkAggregationSourceFromStatisticRequestWrapper src) 
+    PFStatisticsUnlinkAggregationSourceFromStatisticRequestWrapper& operator=(PFStatisticsUnlinkAggregationSourceFromStatisticRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2190,7 +2190,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsUpdateStatisticDefinitionRequestWrapper& operator=(PFStatisticsUpdateStatisticDefinitionRequestWrapper src) 
+    PFStatisticsUpdateStatisticDefinitionRequestWrapper& operator=(PFStatisticsUpdateStatisticDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2302,7 +2302,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsStatisticUpdateWrapper& operator=(PFStatisticsStatisticUpdateWrapper src) 
+    PFStatisticsStatisticUpdateWrapper& operator=(PFStatisticsStatisticUpdateWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2428,7 +2428,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsUpdateStatisticsRequestWrapper& operator=(PFStatisticsUpdateStatisticsRequestWrapper src) 
+    PFStatisticsUpdateStatisticsRequestWrapper& operator=(PFStatisticsUpdateStatisticsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2539,7 +2539,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticsUpdateStatisticsResponseWrapper& operator=(PFStatisticsUpdateStatisticsResponseWrapper src) 
+    PFStatisticsUpdateStatisticsResponseWrapper& operator=(PFStatisticsUpdateStatisticsResponseWrapper src)
     {
         swap(*this, src);
         return *this;

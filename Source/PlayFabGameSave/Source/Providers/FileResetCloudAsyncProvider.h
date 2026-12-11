@@ -7,7 +7,7 @@ namespace PlayFab
 namespace GameSave
 {
 
-class FileResetCloudAsyncProvider : public GameSaveAsyncProvider<void>, public ISchedulableTask
+class FileResetCloudAsyncProvider : public GameSaveAsyncProvider<void>, public ISchedulableTask, private ICancellationListener
 {
 public:
     template<size_t n>
@@ -21,6 +21,11 @@ public:
     ~FileResetCloudAsyncProvider()
     {
         TRACE_TASK("FileResetCloudAsyncProvider dtor");
+        if (m_cancellationToken.has_value())
+        {
+            m_cancellationToken->UnregisterForNotificationAndCheck(*this);
+        }
+        ReleaseParkedTaskForDebug(*this);
         ReleaseReservationOnce();
     }
 
@@ -59,11 +64,32 @@ public:
         Schedule(0);
     }
 
+    // ICancellationListener: a reset held at the debug "ResetCloud.Start" point schedules nothing, so it's
+    // woken to observe the cancellation (XAsyncCancel, uninitialize) and end with E_ABORT.
+    void OnCancellation() override
+    {
+        WakeParkedTaskForDebug(*this);
+    }
+
+    bool IsCancellationRequested() const noexcept override
+    {
+        return m_cancellationToken.has_value() && m_cancellationToken->IsCancelled();
+    }
+
 protected:
+    HRESULT Begin(RunContext runContext) override
+    {
+        m_cancellationToken.emplace(runContext.CancellationToken());
+        // Already cancelled: no notification will come, but DoWork checks the token anyway.
+        (void)m_cancellationToken->RegisterForNotificationAndCheck(*this);
+        return GameSaveAsyncProvider::Begin(std::move(runContext));
+    }
+
     HRESULT DoWork(RunContext runContext) override;
     SharedPtr<FolderSyncManager> m_folderSync;
     // True while this provider owns the reset-cloud reservation. See ReleaseReservationOnce().
     std::atomic<bool> m_reservationHeld{ true };
+    std::optional<CancellationToken> m_cancellationToken;
     // Owned by the FolderSyncManager, not by this provider: see FolderSyncManager::GetSyncMutex().
     RecursiveMutex& m_folderSyncMutex{ m_folderSync->GetSyncMutex() };
 #if defined(_DEBUG)

@@ -88,12 +88,31 @@ PFGameSaveFaultAction CheckFaultPointForDebug(_In_z_ const char* point, _Out_ HR
 // unchanged.
 void NoteFaultInjectionSetForDebug() noexcept;
 bool IsAnyFaultInjectionSetForDebug() noexcept;
-// PauseOnce: true while the one call the point caught is held (no hit is counted).
+// True while a call held at `point` must stay held: Pause, or PauseOnce holding the one call it caught.
+// Counts no hit and consumes no one-shot action.
 bool IsFaultPointHoldingForDebug(_In_z_ const char* point);
+// Re-checks every mock service call held at a "Service.*" fault point (GameSaveServiceMock) and releases
+// the ones no longer held. Called after a fault point changes (set, cleared, resumed).
+void WakeHeldServiceCallsForDebug() noexcept;
+// Debug: parks `task` at the paused fault point `point` (a string literal) after CheckFaultPointForDebug
+// returned Pause. Nothing is scheduled while it's parked: the task is rescheduled (ScheduleNow) exactly
+// once, by whichever comes first of a change to the point (WakeParkedTasksForDebug) or a cancellation
+// (WakeParkedTaskForDebug). Polling with delayed task queue callbacks made a test hang whenever one of
+// them didn't fire. The rescheduled task checks its token and the point again: it parks again if the
+// point still holds it.
+void ParkAtFaultPointForDebug(_In_z_ const char* point, _In_ ISchedulableTask& task) noexcept;
+// Reschedules every parked task whose point no longer holds it. Called after a fault point changes
+// (set, cleared, resumed).
+void WakeParkedTasksForDebug() noexcept;
+// Reschedules `task` if it's parked. Called from the task's cancellation listener.
+void WakeParkedTaskForDebug(_In_ ISchedulableTask& task) noexcept;
+// Unparks `task` without rescheduling it. Called from the task's destructor.
+void ReleaseParkedTaskForDebug(_In_ ISchedulableTask& task) noexcept;
 // A debug fault point inside a step's stage machine (core unit test plan H-5). Returns true when the
 // stage must stop at `point` and return `result`: Fail gives the configured hr, Abandon gives E_ABORT
-// (and sets *abandoned), Pause reschedules `task` to poll until resumed and gives pauseResult (what
-// the stage returns while it waits). Returns false (continue) when the point isn't armed.
+// (and sets *abandoned), Pause parks `task` until resumed or cancelled (ParkAtFaultPointForDebug) and
+// gives pauseResult (what the stage returns while it waits). Returns false (continue) when the point
+// isn't armed.
 bool StopAtStageFaultPointForDebug(_In_z_ const char* point, _In_ ISchedulableTask& task, _In_ HRESULT pauseResult, _Out_ HRESULT& result, _Out_opt_ bool* abandoned = nullptr);
 bool GetForceNullPendingManifest();
 void ClearForceNullPendingManifest();
@@ -142,10 +161,11 @@ private:
 };
 
 // Marks the current thread as waking a task parked on a prompt (UICallbackManager: an answer,
-// XAsyncCancel, uninitialize). Those wakes come from whichever thread answers or cancels, and a prompt
-// can be raised inside the provider's DoWork, so the wake can land while that DoWork is still
-// returning. The parked task touches no state until its next DoWork (which takes the sync mutex), so
-// SingleThreadProviderValidation::AssertUponSchedule doesn't check (or record) these schedules.
+// XAsyncCancel, uninitialize) or at a paused debug fault point (ParkAtFaultPointForDebug: a fault point
+// change, XAsyncCancel, uninitialize). Those wakes come from whichever thread answers, changes or
+// cancels, and the task parks inside the provider's DoWork, so the wake can land while that DoWork is
+// still returning. The parked task touches no state until its next DoWork (which takes the sync mutex),
+// so SingleThreadProviderValidation::AssertUponSchedule doesn't check (or record) these schedules.
 class ScopedUiWakeForDebug
 {
 public:

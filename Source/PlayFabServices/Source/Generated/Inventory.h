@@ -29,6 +29,7 @@ public:
     static AsyncOp<GetInventoryItemsResponse> GetInventoryItems(Entity const& entity, const GetInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<GetInventoryOperationStatusResponse> GetInventoryOperationStatus(Entity const& entity, const GetInventoryOperationStatusRequest& request, RunContext rc);
     static AsyncOp<GetTransactionHistoryResponse> GetTransactionHistory(Entity const& entity, const GetTransactionHistoryRequest& request, RunContext rc);
+    static AsyncOp<GetXsollaPaymentTokenResponse> GetXsollaPaymentToken(Entity const& entity, const GetXsollaPaymentTokenRequest& request, RunContext rc);
     static AsyncOp<PurchaseInventoryItemsResponse> PurchaseInventoryItems(Entity const& entity, const PurchaseInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<RedeemAppleAppStoreInventoryItemsResponse> RedeemAppleAppStoreInventoryItems(Entity const& entity, const RedeemAppleAppStoreInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<RedeemGooglePlayInventoryItemsResponse> RedeemGooglePlayInventoryItems(Entity const& entity, const RedeemGooglePlayInventoryItemsRequest& request, RunContext rc);
@@ -36,6 +37,7 @@ public:
     static AsyncOp<RedeemNintendoEShopInventoryItemsResponse> RedeemNintendoEShopInventoryItems(Entity const& entity, const RedeemNintendoEShopInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<RedeemPlayStationStoreInventoryItemsResponse> RedeemPlayStationStoreInventoryItems(Entity const& entity, const RedeemPlayStationStoreInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<RedeemSteamInventoryItemsResponse> RedeemSteamInventoryItems(Entity const& entity, const RedeemSteamInventoryItemsRequest& request, RunContext rc);
+    static AsyncOp<RedeemXsollaInventoryItemsResponse> RedeemXsollaInventoryItems(Entity const& entity, const RedeemXsollaInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<SubtractInventoryItemsResponse> SubtractInventoryItems(Entity const& entity, const SubtractInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<TransferInventoryItemsResponse> TransferInventoryItems(Entity const& entity, const TransferInventoryItemsRequest& request, RunContext rc);
     static AsyncOp<UpdateInventoryItemsResponse> UpdateInventoryItems(Entity const& entity, const UpdateInventoryItemsRequest& request, RunContext rc);

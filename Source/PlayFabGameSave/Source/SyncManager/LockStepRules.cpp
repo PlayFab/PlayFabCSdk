@@ -97,13 +97,17 @@ HRESULT LockStep::TryGetLatestFinalizedManifest(_In_ const ManifestWrapVector& m
 
 const ManifestWrap* LockStep::TryGetLatestPendingManifest(_In_ const ManifestWrapVector& manifests, _In_ ManifestWrap& latestFinalizedManifest)
 {
+    // A pending (locked) version is one still open: Initialized, or Uploading once its device's
+    // InitiateUpload ran (CDS §The Download Dance 1.2). Counting Initialized only let another device
+    // take a new version over an upload in progress without a contention prompt, so that upload's
+    // finalize then failed NewerManifestExists (Bug 65374186).
     const ManifestWrap* latestPendingManifest = nullptr;
     uint64_t latestPendingVersion = 0;
     for (uint64_t i = 0; i < manifests.size(); i++)
     {
         const ManifestWrap& manifest = manifests[i];
         ManifestStatus manifestStatus = ConvertToManifestStatusEnum(manifest.GetStatus());
-        if (manifestStatus == ManifestStatus::Initialized)
+        if (manifestStatus == ManifestStatus::Initialized || manifestStatus == ManifestStatus::Uploading)
         {
             uint64_t manifestVer = StringToUint64(manifest.GetVersion());
             uint64_t latestFinalizedManifestVer = StringToUint64(latestFinalizedManifest.GetVersion());

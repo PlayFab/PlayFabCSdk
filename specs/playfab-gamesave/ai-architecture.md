@@ -143,8 +143,10 @@ After a successful upload, if the baseline manifest (the one downloaded during A
 |------|---------------|
 | Add a new public API | `PFGameSaveFiles.h` (declaration), `PFGameSaveFilesAPI.cpp` (implementation), possibly a new async provider |
 | Change sync behavior | `SyncManager/` -- the relevant step class |
-| Fix a conflict bug | `CompareStep.cpp` -- `MarkFilesToSync`, `ScanForConflicts`, `HandleConflict` |
-| Fix upload/download issue | `UploadStep.cpp` or `DownloadStep.cpp` |
+| Fix a conflict bug | `CompareStepRules.cpp` -- `MarkFilesToSync`, `CollectConflictingUnitKeys`, `ScanForConflicts`; `CompareStep.cpp` -- `HandleConflict` |
+| Fix upload/download issue | `UploadStep.cpp` or `DownloadStep.cpp` (ZIP batching rules are in `UploadStepRules.cpp`) |
+| Fix baseline / rollback selection | `LockStepRules.cpp` -- `SelectBaselineManifest`, `TryGetLatestFinalizedManifest` |
+| Fix re-acquiring the active device after a failed TakeLock | `RelockStep.cpp` |
 | Change compression | `ZipUtils.cpp` (uses libarchive) |
 | Change local state tracking | `LocalStateManifest.cpp`, `FileFolderSet.cpp` |
 | Change extended manifest format | `ExtendedManifest.cpp` |
@@ -158,11 +160,11 @@ After a successful upload, if the baseline manifest (the one downloaded during A
 
 | Target | How |
 |--------|-----|
-| GDK (Xbox/Windows) | Open `PlayFabGameSave.C.GDK.vs2022.sln`, build `Release\|Gaming.Desktop.x64` |
+| GDK (Xbox/Windows) | Open `PlayFabGameSave.C.GDK.vs2022.sln`, build `Release\|x64` (PC) or `Release\|Gaming.Xbox.Scarlett.x64` / `Release\|Gaming.Xbox.XboxOne.x64` (console) |
 | Win32 (in-process) | Open `PlayFab.C.vs2022.sln`, build PlayFabGameSave.Win32 for `Release\|x64` |
-| Test device | Build `PFGameSaveTestDeviceWindows` from `PlayFab.C.vs2022.sln` (Gaming.Desktop.x64) |
-| Test controller | `dotnet build Test\PFGameSaveTestController\PFGameSaveTestController.csproj` |
-| All (scripted) | `& Utilities\Scripts\gamesave-build.ps1` |
+| Test device | Build `GameTestAppWindows` (and `GameTestAppXbox` for console) from `PlayFabGameSave.C.GDK.vs2022.sln` (`x64`) |
+| Test controller | `dotnet build Test\GameTestController\GameTestController.csproj` |
+| All test apps (scripted) | `& Utilities\Scripts\tests-build.ps1` (add `-Clean` for a clean rebuild) |
 | Run tests | `py Utilities\Scripts\tests-run.py gamesave-inproc` |
 
 Key preprocessor defines:

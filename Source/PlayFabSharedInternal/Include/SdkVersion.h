@@ -9,7 +9,7 @@ namespace PlayFab
 //   R        the R of the YYMM.QFE.R release tag being built, otherwise 0
 //   YYMMDD   the pipeline run's start date
 // "0000.0.0.000000" is the placeholder for local / from-source builds that were not stamped by CI.
-constexpr char sdkVersion[] = "2610.0.2.261029";
+constexpr char sdkVersion[] = "2610.0.3.261211";
 constexpr char versionString[] = "PFCSdk-";
 constexpr char userAgent[] = "PFCSdk/";
 

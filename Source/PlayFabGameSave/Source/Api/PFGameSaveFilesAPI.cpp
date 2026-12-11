@@ -487,6 +487,8 @@ PF_API PFGameSaveFilesSetFaultInjectionForDebug(_In_z_ const char* point, _In_ P
         RETURN_HR_IF(E_INVALIDARG, (action == PFGameSaveFaultAction::Fail || action == PFGameSaveFaultAction::FailAlways) && SUCCEEDED(hr));
         state.SetDebugFault(String{ point }, action, hr);
         TRACE_WARNING("PFGameSaveFilesSetFaultInjectionForDebug: point '%s' action %u hr 0x%08X", point, static_cast<uint32_t>(action), static_cast<uint32_t>(hr));
+        WakeHeldServiceCallsForDebug(); // re-arming or clearing a point releases a call it held
+        WakeParkedTasksForDebug();
         return S_OK;
     });
 #else
@@ -504,6 +506,8 @@ PF_API PFGameSaveFilesResumeFaultPointForDebug(_In_z_ const char* point) noexcep
         RETURN_HR_INVALIDARG_IF_NULL(point);
         state.ResumeDebugFault(String{ point });
         TRACE_WARNING("PFGameSaveFilesResumeFaultPointForDebug: point '%s'", point);
+        WakeHeldServiceCallsForDebug();
+        WakeParkedTasksForDebug();
         return S_OK;
     });
 #else

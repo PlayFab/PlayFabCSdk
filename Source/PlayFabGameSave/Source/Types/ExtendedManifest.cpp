@@ -416,10 +416,12 @@ Result<String> ExtendedManifest::WriteExtendedManifest(
         fileJsonArray.push_back(jsonObj);
     }
 
+    // One time for every entry this upload supersedes (see WriteCompressedFileIndexJson).
+    const time_t supersededTime = time(nullptr);
     for (size_t compressedFileIndex : compressedFilesToKeep)
     {
         JsonValue jsonObj = JsonValue::object();
-        WriteCompressedFileIndexJson(jsonObj, compressedFileIndex, localFileFolderSet, remoteFileFolderSet, folderIdsInFiles);
+        WriteCompressedFileIndexJson(jsonObj, compressedFileIndex, localFileFolderSet, remoteFileFolderSet, supersededTime, folderIdsInFiles);
         fileJsonArray.push_back(jsonObj);
     }
 
@@ -542,7 +544,7 @@ HRESULT ExtendedManifest::ConvertStringToCompression(const String& compressionSt
     return E_INVALIDARG;
 }
 
-void ExtendedManifest::WriteCompressedFileIndexJson(JsonValue& jsonObj, size_t compressedFileIndex, const SharedPtr<FileFolderSet>& localFileFolderSet, const SharedPtr<FileFolderSet>& remoteFileFolderSet, Set<String>& folderIdsInFiles)
+void ExtendedManifest::WriteCompressedFileIndexJson(JsonValue& jsonObj, size_t compressedFileIndex, const SharedPtr<FileFolderSet>& localFileFolderSet, const SharedPtr<FileFolderSet>& remoteFileFolderSet, time_t supersededTime, Set<String>& folderIdsInFiles)
 {
     const Vector<CompressedFile>& compressedFiles = remoteFileFolderSet->GetCompressedFiles();
     const CompressedFile& compressedFile = compressedFiles[compressedFileIndex];
@@ -592,7 +594,15 @@ void ExtendedManifest::WriteCompressedFileIndexJson(JsonValue& jsonObj, size_t c
         }
         JsonUtils::ObjectAddMember(jsonFileObj, "Size", file.fileSizeBytes);
         JsonUtils::ObjectAddMember(jsonFileObj, "SkipFile", file.skipFile);
-        JsonUtils::ObjectAddMember(jsonFileObj, "LastModified", TimeTToIso8601String(file.timeLastModified));
+        // A superseded (SkipFile) entry keeps its FileId, and Gaming Services reuses FileIds across
+        // devices: its conflict check compares a locally modified file against every entry with
+        // that FileId, superseded ones included. Stamped with the old copy's time (another device's
+        // write, cut to whole seconds) it reads as "the local file is newer than the cloud" and
+        // raises a false conflict on a device that changed nothing. Gaming Services stamps the
+        // entries it supersedes with the time it superseded them; do the same. max() keeps a
+        // future-dated old copy from moving backwards. The in-proc reader ignores SkipFile entries.
+        time_t lastModified = file.skipFile ? std::max(file.timeLastModified, supersededTime) : file.timeLastModified;
+        JsonUtils::ObjectAddMember(jsonFileObj, "LastModified", TimeTToIso8601String(lastModified));
         JsonUtils::ObjectAddMember(jsonFileObj, "Created", TimeTToIso8601String(file.timeCreated));
         extractedFilesJsonArray.push_back(jsonFileObj);
     }

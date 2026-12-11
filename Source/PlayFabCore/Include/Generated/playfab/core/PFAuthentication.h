@@ -2234,6 +2234,79 @@ PF_API PFAuthenticationServerLoginWithIOSDeviceIDGetResult(
 
 #endif
 
+#if 0
+/// <summary>
+/// Signs in the user with a Nintendo service account token from a trusted server, returning a session
+/// identifier.
+/// </summary>
+/// <param name="serviceConfigHandle">PFServiceConfigHandle returned from PFServiceConfigCreateHandle call.</param>
+/// <param name="secretKey">Title Secret Key used to authenticate the service request.</param>
+/// <param name="request">Populated request object.</param>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <returns>Result code for this API operation.</returns>
+/// <remarks>
+/// If no PlayFab account is linked to the Nintendo service account, CreateAccount must be true to create
+/// one. See also ServerLinkNintendoServiceAccountAsync, ServerUnlinkNintendoServiceAccountAsync.
+///
+/// When the asynchronous task is complete, call <see cref="PFAuthenticationServerLoginWithNintendoServiceAccountGetResult"/>
+/// to get the result.
+/// </remarks>
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountAsync(
+    _In_ PFServiceConfigHandle serviceConfigHandle,
+    _In_z_ const char* secretKey,
+    _In_ const PFAuthenticationServerLoginWithNintendoServiceAccountRequest* request,
+    _Inout_ XAsyncBlock* async
+) noexcept;
+
+/// <summary>
+/// Get the size in bytes needed to store the result of a PFAuthenticationServerLoginWithNintendoServiceAccountAsync call.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="bufferSize">The buffer size in bytes required for the result.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_FOUND,
+/// E_PF_ENCRYPTION_KEY_MISSING, E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED, E_PF_INVALID_PARAMS, E_PF_NINTENDO_SWITCH_NOT_ENABLED_FOR_TITLE,
+/// E_PF_PLAYER_SECRET_ALREADY_CONFIGURED, E_PF_PLAYER_SECRET_NOT_CONFIGURED, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED
+/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
+/// on error handling.
+/// </returns>
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountGetResultSize(
+    _Inout_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept;
+
+/// <summary>
+/// Get the result from a PFAuthenticationServerLoginWithNintendoServiceAccountAsync call. The PFEntityHandle will always be returned, but the additional info
+/// in the PFAuthenticationLoginResult is only returned if a buffer is provided.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="entityHandle">PFEntityHandle which can be used to authenticate other PlayFab API calls.</param>
+/// <param name="bufferSize">The size of the buffer for the result object.</param>
+/// <param name="buffer">Byte buffer used for the Login result value and its fields.</param>
+/// <param name="result">Pointer to the LoginResult object.</param>
+/// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_FOUND,
+/// E_PF_ENCRYPTION_KEY_MISSING, E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED, E_PF_INVALID_PARAMS, E_PF_NINTENDO_SWITCH_NOT_ENABLED_FOR_TITLE,
+/// E_PF_PLAYER_SECRET_ALREADY_CONFIGURED, E_PF_PLAYER_SECRET_NOT_CONFIGURED, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED
+/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
+/// on error handling.
+/// </returns>
+/// <remarks>
+/// If the PFAuthenticationServerLoginWithNintendoServiceAccountAsync call fails, entityHandle with be null. Otherwise, the handle must be closed with PFEntityCloseHandle
+/// when it is no longer needed. If returned, 'result' is a pointer within 'buffer' and does not need to be freed separately.
+/// </remarks>
+PF_API PFAuthenticationServerLoginWithNintendoServiceAccountGetResult(
+    _Inout_ XAsyncBlock* async,
+    _Outptr_ PFAuthenticationEntityTokenResponse const** entityTokenResponse,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_opt_ PFAuthenticationLoginResult const** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept;
+
+#endif
+
 #if HC_PLATFORM == HC_PLATFORM_GDK
 /// <summary>
 /// Signs the user in using a PlayStation :tm: Network authentication code, returning a session identifier
@@ -2420,8 +2493,9 @@ PF_API PFAuthenticationServerLoginWithSteamIdAsync(
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED,
 /// E_PF_INVALID_SIGNATURE, E_PF_INVALID_SIGNATURE_TIME, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED,
-/// E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any of the global PlayFab Service errors.
-/// See doc page "Handling PlayFab Errors" for more details on error handling.
+/// E_PF_STEAM_APPLICATION_NOT_OWNED, E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any
+/// of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error
+/// handling.
 /// </returns>
 PF_API PFAuthenticationServerLoginWithSteamIdGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -2441,8 +2515,9 @@ PF_API PFAuthenticationServerLoginWithSteamIdGetResultSize(
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED,
 /// E_PF_INVALID_SIGNATURE, E_PF_INVALID_SIGNATURE_TIME, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED,
-/// E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any of the global PlayFab Service errors.
-/// See doc page "Handling PlayFab Errors" for more details on error handling.
+/// E_PF_STEAM_APPLICATION_NOT_OWNED, E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any
+/// of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error
+/// handling.
 /// </returns>
 /// <remarks>
 /// If the PFAuthenticationServerLoginWithSteamIdAsync call fails, entityHandle with be null. Otherwise, the handle must be closed with PFEntityCloseHandle

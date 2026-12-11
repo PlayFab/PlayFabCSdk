@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerDeleteSecretRequestWrapper& operator=(PFMultiplayerServerDeleteSecretRequestWrapper src) 
+    PFMultiplayerServerDeleteSecretRequestWrapper& operator=(PFMultiplayerServerDeleteSecretRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -126,7 +126,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListBuildAliasesRequestWrapper& operator=(PFMultiplayerServerListBuildAliasesRequestWrapper src) 
+    PFMultiplayerServerListBuildAliasesRequestWrapper& operator=(PFMultiplayerServerListBuildAliasesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -220,7 +220,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerBuildSelectionCriterionWrapper& operator=(PFMultiplayerServerBuildSelectionCriterionWrapper src) 
+    PFMultiplayerServerBuildSelectionCriterionWrapper& operator=(PFMultiplayerServerBuildSelectionCriterionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -288,7 +288,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerBuildAliasDetailsResponseWrapper& operator=(PFMultiplayerServerBuildAliasDetailsResponseWrapper src) 
+    PFMultiplayerServerBuildAliasDetailsResponseWrapper& operator=(PFMultiplayerServerBuildAliasDetailsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -383,7 +383,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListBuildAliasesResponseWrapper& operator=(PFMultiplayerServerListBuildAliasesResponseWrapper src) 
+    PFMultiplayerServerListBuildAliasesResponseWrapper& operator=(PFMultiplayerServerListBuildAliasesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -475,7 +475,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListBuildSummariesRequestWrapper& operator=(PFMultiplayerServerListBuildSummariesRequestWrapper src) 
+    PFMultiplayerServerListBuildSummariesRequestWrapper& operator=(PFMultiplayerServerListBuildSummariesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -656,7 +656,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerDynamicStandbySettingsWrapper& operator=(PFMultiplayerServerDynamicStandbySettingsWrapper src) 
+    PFMultiplayerServerDynamicStandbySettingsWrapper& operator=(PFMultiplayerServerDynamicStandbySettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -746,7 +746,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerScheduleWrapper& operator=(PFMultiplayerServerScheduleWrapper src) 
+    PFMultiplayerServerScheduleWrapper& operator=(PFMultiplayerServerScheduleWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -861,7 +861,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerScheduledStandbySettingsWrapper& operator=(PFMultiplayerServerScheduledStandbySettingsWrapper src) 
+    PFMultiplayerServerScheduledStandbySettingsWrapper& operator=(PFMultiplayerServerScheduledStandbySettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -943,7 +943,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerBuildRegionWrapper& operator=(PFMultiplayerServerBuildRegionWrapper src) 
+    PFMultiplayerServerBuildRegionWrapper& operator=(PFMultiplayerServerBuildRegionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1126,7 +1126,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerBuildSummaryWrapper& operator=(PFMultiplayerServerBuildSummaryWrapper src) 
+    PFMultiplayerServerBuildSummaryWrapper& operator=(PFMultiplayerServerBuildSummaryWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1250,7 +1250,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListBuildSummariesResponseWrapper& operator=(PFMultiplayerServerListBuildSummariesResponseWrapper src) 
+    PFMultiplayerServerListBuildSummariesResponseWrapper& operator=(PFMultiplayerServerListBuildSummariesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1342,7 +1342,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListQosServersForTitleRequestWrapper& operator=(PFMultiplayerServerListQosServersForTitleRequestWrapper src) 
+    PFMultiplayerServerListQosServersForTitleRequestWrapper& operator=(PFMultiplayerServerListQosServersForTitleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1437,7 +1437,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerQosServerWrapper& operator=(PFMultiplayerServerQosServerWrapper src) 
+    PFMultiplayerServerQosServerWrapper& operator=(PFMultiplayerServerQosServerWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1517,7 +1517,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListQosServersForTitleResponseWrapper& operator=(PFMultiplayerServerListQosServersForTitleResponseWrapper src) 
+    PFMultiplayerServerListQosServersForTitleResponseWrapper& operator=(PFMultiplayerServerListQosServersForTitleResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1609,7 +1609,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListSecretSummariesRequestWrapper& operator=(PFMultiplayerServerListSecretSummariesRequestWrapper src) 
+    PFMultiplayerServerListSecretSummariesRequestWrapper& operator=(PFMultiplayerServerListSecretSummariesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1705,7 +1705,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerSecretSummaryWrapper& operator=(PFMultiplayerServerSecretSummaryWrapper src) 
+    PFMultiplayerServerSecretSummaryWrapper& operator=(PFMultiplayerServerSecretSummaryWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1799,7 +1799,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerListSecretSummariesResponseWrapper& operator=(PFMultiplayerServerListSecretSummariesResponseWrapper src) 
+    PFMultiplayerServerListSecretSummariesResponseWrapper& operator=(PFMultiplayerServerListSecretSummariesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1889,7 +1889,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerBuildAliasParamsWrapper& operator=(PFMultiplayerServerBuildAliasParamsWrapper src) 
+    PFMultiplayerServerBuildAliasParamsWrapper& operator=(PFMultiplayerServerBuildAliasParamsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1960,7 +1960,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerRequestMultiplayerServerRequestWrapper& operator=(PFMultiplayerServerRequestMultiplayerServerRequestWrapper src) 
+    PFMultiplayerServerRequestMultiplayerServerRequestWrapper& operator=(PFMultiplayerServerRequestMultiplayerServerRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2112,7 +2112,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerConnectedPlayerWrapper& operator=(PFMultiplayerServerConnectedPlayerWrapper src) 
+    PFMultiplayerServerConnectedPlayerWrapper& operator=(PFMultiplayerServerConnectedPlayerWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2177,7 +2177,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerPortWrapper& operator=(PFMultiplayerServerPortWrapper src) 
+    PFMultiplayerServerPortWrapper& operator=(PFMultiplayerServerPortWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2264,7 +2264,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerPublicIpAddressWrapper& operator=(PFMultiplayerServerPublicIpAddressWrapper src) 
+    PFMultiplayerServerPublicIpAddressWrapper& operator=(PFMultiplayerServerPublicIpAddressWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2368,7 +2368,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerRequestMultiplayerServerResponseWrapper& operator=(PFMultiplayerServerRequestMultiplayerServerResponseWrapper src) 
+    PFMultiplayerServerRequestMultiplayerServerResponseWrapper& operator=(PFMultiplayerServerRequestMultiplayerServerResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2592,7 +2592,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerPartyInvitationConfigurationWrapper& operator=(PFMultiplayerServerPartyInvitationConfigurationWrapper src) 
+    PFMultiplayerServerPartyInvitationConfigurationWrapper& operator=(PFMultiplayerServerPartyInvitationConfigurationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2687,7 +2687,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerPartyNetworkConfigurationWrapper& operator=(PFMultiplayerServerPartyNetworkConfigurationWrapper src) 
+    PFMultiplayerServerPartyNetworkConfigurationWrapper& operator=(PFMultiplayerServerPartyNetworkConfigurationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2820,7 +2820,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerRequestPartyServiceRequestWrapper& operator=(PFMultiplayerServerRequestPartyServiceRequestWrapper src) 
+    PFMultiplayerServerRequestPartyServiceRequestWrapper& operator=(PFMultiplayerServerRequestPartyServiceRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2946,7 +2946,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerRequestPartyServiceResponseWrapper& operator=(PFMultiplayerServerRequestPartyServiceResponseWrapper src) 
+    PFMultiplayerServerRequestPartyServiceResponseWrapper& operator=(PFMultiplayerServerRequestPartyServiceResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3055,7 +3055,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerSecretWrapper& operator=(PFMultiplayerServerSecretWrapper src) 
+    PFMultiplayerServerSecretWrapper& operator=(PFMultiplayerServerSecretWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3150,7 +3150,7 @@ public:
         swap(*this, src);
     }
 
-    PFMultiplayerServerUploadSecretRequestWrapper& operator=(PFMultiplayerServerUploadSecretRequestWrapper src) 
+    PFMultiplayerServerUploadSecretRequestWrapper& operator=(PFMultiplayerServerUploadSecretRequestWrapper src)
     {
         swap(*this, src);
         return *this;

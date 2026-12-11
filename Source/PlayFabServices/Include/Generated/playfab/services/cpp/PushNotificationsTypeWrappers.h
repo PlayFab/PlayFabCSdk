@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFPushNotificationsAdvancedPushPlatformMsgWrapper& operator=(PFPushNotificationsAdvancedPushPlatformMsgWrapper src) 
+    PFPushNotificationsAdvancedPushPlatformMsgWrapper& operator=(PFPushNotificationsAdvancedPushPlatformMsgWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -137,7 +137,7 @@ public:
         swap(*this, src);
     }
 
-    PFPushNotificationsPushNotificationPackageWrapper& operator=(PFPushNotificationsPushNotificationPackageWrapper src) 
+    PFPushNotificationsPushNotificationPackageWrapper& operator=(PFPushNotificationsPushNotificationPackageWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -274,7 +274,7 @@ public:
         swap(*this, src);
     }
 
-    PFPushNotificationsSendPushNotificationRequestWrapper& operator=(PFPushNotificationsSendPushNotificationRequestWrapper src) 
+    PFPushNotificationsSendPushNotificationRequestWrapper& operator=(PFPushNotificationsSendPushNotificationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -428,7 +428,7 @@ public:
         swap(*this, src);
     }
 
-    PFPushNotificationsSendPushNotificationFromTemplateRequestWrapper& operator=(PFPushNotificationsSendPushNotificationFromTemplateRequestWrapper src) 
+    PFPushNotificationsSendPushNotificationFromTemplateRequestWrapper& operator=(PFPushNotificationsSendPushNotificationFromTemplateRequestWrapper src)
     {
         swap(*this, src);
         return *this;

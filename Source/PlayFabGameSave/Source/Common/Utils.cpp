@@ -420,7 +420,6 @@ HRESULT EnsureGameStorageMarker(_In_ const String& saveFolder)
 
 bool StopAtStageFaultPointForDebug(_In_z_ const char* point, _In_ ISchedulableTask& task, _In_ HRESULT pauseResult, _Out_ HRESULT& result, _Out_opt_ bool* abandoned)
 {
-    constexpr uint32_t kStageFaultPausePollMs = 20;
     result = S_OK;
     if (abandoned != nullptr)
     {
@@ -443,12 +442,180 @@ bool StopAtStageFaultPointForDebug(_In_z_ const char* point, _In_ ISchedulableTa
             result = E_ABORT;
             return true;
         case PFGameSaveFaultAction::Pause:
-            task.ScheduleAfter(kStageFaultPausePollMs);
+            ParkAtFaultPointForDebug(point, task);
             result = pauseResult;
             return true;
         default:
             return false;
     }
+}
+
+namespace
+{
+std::mutex& ParkedTasksMutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+// Every task parked at a paused fault point, linked through the tasks themselves: a static container
+// would be freed at process exit through this DLL's operator delete, after the memory hooks it routes
+// to are gone.
+ISchedulableTask* s_parkedTasks{ nullptr }; // guarded by ParkedTasksMutex
+
+// Caller holds ParkedTasksMutex. Returns whether `task` was parked.
+bool UnlinkParkedTask(ISchedulableTask& task) noexcept
+{
+    if (task.parkedAtFaultPointForDebug == nullptr)
+    {
+        return false;
+    }
+    (task.prevParkedForDebug != nullptr ? task.prevParkedForDebug->nextParkedForDebug : s_parkedTasks) = task.nextParkedForDebug;
+    if (task.nextParkedForDebug != nullptr)
+    {
+        task.nextParkedForDebug->prevParkedForDebug = task.prevParkedForDebug;
+    }
+    task.parkedAtFaultPointForDebug = nullptr;
+    task.prevParkedForDebug = nullptr;
+    task.nextParkedForDebug = nullptr;
+    return true;
+}
+
+bool TakeParkedTask(ISchedulableTask& task) noexcept
+{
+    std::lock_guard<std::mutex> lock(ParkedTasksMutex());
+    return UnlinkParkedTask(task);
+}
+
+// For a task taken off the list by another thread than the one that parked it.
+void RescheduleWokenTask(ISchedulableTask& task) noexcept
+{
+#if defined(_DEBUG)
+    ScopedUiWakeForDebug wake; // see ScopedUiWakeForDebug
+#endif
+    task.ScheduleNow();
+}
+
+// Wakes every parked task without allocating: the fallback when WakeParkedTasksForDebug can't collect
+// them. A task whose point still holds it checks the point again in its next DoWork and parks again
+// (which counts another hit).
+void WakeAllParkedTasks() noexcept
+{
+    ISchedulableTask* woken{ nullptr };
+    {
+        std::lock_guard<std::mutex> lock(ParkedTasksMutex());
+        woken = s_parkedTasks;
+        s_parkedTasks = nullptr;
+        for (ISchedulableTask* task = woken; task != nullptr; task = task->nextParkedForDebug)
+        {
+            task->parkedAtFaultPointForDebug = nullptr;
+            task->prevParkedForDebug = nullptr;
+        }
+    }
+    // Still chained through nextParkedForDebug: read it before rescheduling, since a rescheduled task can
+    // park (and relink) again.
+    while (woken != nullptr)
+    {
+        ISchedulableTask* task = woken;
+        woken = task->nextParkedForDebug;
+        task->nextParkedForDebug = nullptr;
+        RescheduleWokenTask(*task);
+    }
+}
+} // namespace
+
+void ParkAtFaultPointForDebug(_In_z_ const char* point, _In_ ISchedulableTask& task) noexcept
+{
+    {
+        std::lock_guard<std::mutex> lock(ParkedTasksMutex());
+        assert(task.parkedAtFaultPointForDebug == nullptr);
+        task.parkedAtFaultPointForDebug = point;
+        task.prevParkedForDebug = nullptr;
+        task.nextParkedForDebug = s_parkedTasks;
+        if (s_parkedTasks != nullptr)
+        {
+            s_parkedTasks->prevParkedForDebug = &task;
+        }
+        s_parkedTasks = &task;
+    }
+    TRACE_WARNING("[GAME SAVE] fault point '%s': paused (debug)", point);
+
+    // Checked after parking: a change to the point or a cancellation either finds the task parked (and
+    // wakes it) or is seen here. Only the caller that takes the task off the list reschedules it.
+    if ((task.IsCancellationRequested() || !IsFaultPointHoldingForDebug(point)) && TakeParkedTask(task))
+    {
+        task.ScheduleNow();
+    }
+}
+
+void WakeParkedTasksForDebug() noexcept
+{
+    // The fault state is read outside the list's lock (it takes the global state's lock).
+    struct Parked
+    {
+        ISchedulableTask* task;
+        const char* point;
+    };
+    Vector<ISchedulableTask*> woken;
+    bool wakeAll = false;
+    try
+    {
+        Vector<Parked> parked;
+        {
+            std::lock_guard<std::mutex> lock(ParkedTasksMutex());
+            for (ISchedulableTask* task = s_parkedTasks; task != nullptr; task = task->nextParkedForDebug)
+            {
+                parked.push_back({ task, task->parkedAtFaultPointForDebug });
+            }
+        }
+        parked.erase(std::remove_if(parked.begin(), parked.end(), [](const Parked& p) { return IsFaultPointHoldingForDebug(p.point); }), parked.end());
+
+        // Reserved up front: a task taken off the list below must reach `woken`, or nothing reschedules it.
+        woken.reserve(parked.size());
+
+        // Only tasks still parked at the same point are taken: one rescheduled meanwhile may be gone, so
+        // it's found by walking the list, never by dereferencing it.
+        std::lock_guard<std::mutex> lock(ParkedTasksMutex());
+        for (const Parked& p : parked)
+        {
+            for (ISchedulableTask* task = s_parkedTasks; task != nullptr; task = task->nextParkedForDebug)
+            {
+                if (task == p.task && task->parkedAtFaultPointForDebug == p.point)
+                {
+                    UnlinkParkedTask(*task);
+                    woken.push_back(task);
+                    break;
+                }
+            }
+        }
+    }
+    catch (...)
+    {
+        // Collecting can fail to allocate. Leaving the tasks parked would hang them, so wake them all.
+        TRACE_WARNING("[GAME SAVE] WakeParkedTasksForDebug: couldn't collect the parked tasks (0x%08X); waking all of them", static_cast<uint32_t>(CurrentExceptionToHR()));
+        wakeAll = true;
+    }
+    for (ISchedulableTask* task : woken)
+    {
+        RescheduleWokenTask(*task);
+    }
+    if (wakeAll)
+    {
+        WakeAllParkedTasks();
+    }
+}
+
+void WakeParkedTaskForDebug(_In_ ISchedulableTask& task) noexcept
+{
+    if (TakeParkedTask(task))
+    {
+        RescheduleWokenTask(task);
+    }
+}
+
+void ReleaseParkedTaskForDebug(_In_ ISchedulableTask& task) noexcept
+{
+    (void)TakeParkedTask(task);
 }
 
 bool GetForceOutOfStorageError()

@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementAddOrUpdateContactEmailRequestWrapper& operator=(PFAccountManagementAddOrUpdateContactEmailRequestWrapper src) 
+    PFAccountManagementAddOrUpdateContactEmailRequestWrapper& operator=(PFAccountManagementAddOrUpdateContactEmailRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -128,7 +128,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementAddUsernamePasswordRequestWrapper& operator=(PFAccountManagementAddUsernamePasswordRequestWrapper src) 
+    PFAccountManagementAddUsernamePasswordRequestWrapper& operator=(PFAccountManagementAddUsernamePasswordRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -236,7 +236,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementAddUsernamePasswordResultWrapper& operator=(PFAccountManagementAddUsernamePasswordResultWrapper src) 
+    PFAccountManagementAddUsernamePasswordResultWrapper& operator=(PFAccountManagementAddUsernamePasswordResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -304,7 +304,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetAccountInfoRequestWrapper& operator=(PFAccountManagementGetAccountInfoRequestWrapper src) 
+    PFAccountManagementGetAccountInfoRequestWrapper& operator=(PFAccountManagementGetAccountInfoRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -411,7 +411,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetAccountInfoResultWrapper& operator=(PFAccountManagementGetAccountInfoResultWrapper src) 
+    PFAccountManagementGetAccountInfoResultWrapper& operator=(PFAccountManagementGetAccountInfoResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -478,7 +478,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayerCombinedInfoRequestWrapper& operator=(PFAccountManagementGetPlayerCombinedInfoRequestWrapper src) 
+    PFAccountManagementGetPlayerCombinedInfoRequestWrapper& operator=(PFAccountManagementGetPlayerCombinedInfoRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -573,7 +573,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayerCombinedInfoResultWrapper& operator=(PFAccountManagementGetPlayerCombinedInfoResultWrapper src) 
+    PFAccountManagementGetPlayerCombinedInfoResultWrapper& operator=(PFAccountManagementGetPlayerCombinedInfoResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -654,7 +654,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayerProfileRequestWrapper& operator=(PFAccountManagementGetPlayerProfileRequestWrapper src) 
+    PFAccountManagementGetPlayerProfileRequestWrapper& operator=(PFAccountManagementGetPlayerProfileRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -748,7 +748,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayerProfileResultWrapper& operator=(PFAccountManagementGetPlayerProfileResultWrapper src) 
+    PFAccountManagementGetPlayerProfileResultWrapper& operator=(PFAccountManagementGetPlayerProfileResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -813,7 +813,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -880,7 +880,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementBattleNetAccountPlayFabIdPairWrapper& operator=(PFAccountManagementBattleNetAccountPlayFabIdPairWrapper src) 
+    PFAccountManagementBattleNetAccountPlayFabIdPairWrapper& operator=(PFAccountManagementBattleNetAccountPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -959,7 +959,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromBattleNetAccountIdsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1025,7 +1025,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromFacebookIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromFacebookIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1092,7 +1092,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementFacebookPlayFabIdPairWrapper& operator=(PFAccountManagementFacebookPlayFabIdPairWrapper src) 
+    PFAccountManagementFacebookPlayFabIdPairWrapper& operator=(PFAccountManagementFacebookPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1171,7 +1171,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromFacebookIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromFacebookIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1237,7 +1237,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1304,7 +1304,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementFacebookInstantGamesPlayFabIdPairWrapper& operator=(PFAccountManagementFacebookInstantGamesPlayFabIdPairWrapper src) 
+    PFAccountManagementFacebookInstantGamesPlayFabIdPairWrapper& operator=(PFAccountManagementFacebookInstantGamesPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1383,7 +1383,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromFacebookInstantGamesIdsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1449,7 +1449,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGameCenterIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGameCenterIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGameCenterIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGameCenterIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1516,7 +1516,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGameCenterPlayFabIdPairWrapper& operator=(PFAccountManagementGameCenterPlayFabIdPairWrapper src) 
+    PFAccountManagementGameCenterPlayFabIdPairWrapper& operator=(PFAccountManagementGameCenterPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1595,7 +1595,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGameCenterIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGameCenterIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGameCenterIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGameCenterIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1661,7 +1661,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGoogleIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGoogleIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGoogleIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGoogleIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1728,7 +1728,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGooglePlayFabIdPairWrapper& operator=(PFAccountManagementGooglePlayFabIdPairWrapper src) 
+    PFAccountManagementGooglePlayFabIdPairWrapper& operator=(PFAccountManagementGooglePlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1807,7 +1807,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGoogleIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGoogleIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGoogleIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGoogleIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1873,7 +1873,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1940,7 +1940,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGooglePlayGamesPlayFabIdPairWrapper& operator=(PFAccountManagementGooglePlayGamesPlayFabIdPairWrapper src) 
+    PFAccountManagementGooglePlayGamesPlayFabIdPairWrapper& operator=(PFAccountManagementGooglePlayGamesPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2019,7 +2019,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromGooglePlayGamesPlayerIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2085,7 +2085,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromKongregateIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromKongregateIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromKongregateIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromKongregateIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2152,7 +2152,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementKongregatePlayFabIdPairWrapper& operator=(PFAccountManagementKongregatePlayFabIdPairWrapper src) 
+    PFAccountManagementKongregatePlayFabIdPairWrapper& operator=(PFAccountManagementKongregatePlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2231,7 +2231,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromKongregateIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromKongregateIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromKongregateIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromKongregateIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2298,7 +2298,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2379,7 +2379,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementNintendoServiceAccountPlayFabIdPairWrapper& operator=(PFAccountManagementNintendoServiceAccountPlayFabIdPairWrapper src) 
+    PFAccountManagementNintendoServiceAccountPlayFabIdPairWrapper& operator=(PFAccountManagementNintendoServiceAccountPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2458,7 +2458,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoServiceAccountIdsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2524,7 +2524,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2591,7 +2591,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementNintendoSwitchPlayFabIdPairWrapper& operator=(PFAccountManagementNintendoSwitchPlayFabIdPairWrapper src) 
+    PFAccountManagementNintendoSwitchPlayFabIdPairWrapper& operator=(PFAccountManagementNintendoSwitchPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2670,7 +2670,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromNintendoSwitchDeviceIdsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2737,7 +2737,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementOpenIdSubjectIdentifierWrapper& operator=(PFAccountManagementOpenIdSubjectIdentifierWrapper src) 
+    PFAccountManagementOpenIdSubjectIdentifierWrapper& operator=(PFAccountManagementOpenIdSubjectIdentifierWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2816,7 +2816,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromOpenIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromOpenIdsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromOpenIdsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromOpenIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2883,7 +2883,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementOpenIdSubjectIdentifierPlayFabIdPairWrapper& operator=(PFAccountManagementOpenIdSubjectIdentifierPlayFabIdPairWrapper src) 
+    PFAccountManagementOpenIdSubjectIdentifierPlayFabIdPairWrapper& operator=(PFAccountManagementOpenIdSubjectIdentifierPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2962,7 +2962,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromOpenIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromOpenIdsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromOpenIdsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromOpenIdsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3030,7 +3030,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromPSNAccountIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNAccountIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromPSNAccountIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNAccountIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3125,7 +3125,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementPSNAccountPlayFabIdPairWrapper& operator=(PFAccountManagementPSNAccountPlayFabIdPairWrapper src) 
+    PFAccountManagementPSNAccountPlayFabIdPairWrapper& operator=(PFAccountManagementPSNAccountPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3204,7 +3204,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromPSNAccountIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNAccountIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromPSNAccountIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNAccountIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3272,7 +3272,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3367,7 +3367,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementPSNOnlinePlayFabIdPairWrapper& operator=(PFAccountManagementPSNOnlinePlayFabIdPairWrapper src) 
+    PFAccountManagementPSNOnlinePlayFabIdPairWrapper& operator=(PFAccountManagementPSNOnlinePlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3446,7 +3446,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromPSNOnlineIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3512,7 +3512,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromSteamIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromSteamIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3579,7 +3579,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSteamPlayFabIdPairWrapper& operator=(PFAccountManagementSteamPlayFabIdPairWrapper src) 
+    PFAccountManagementSteamPlayFabIdPairWrapper& operator=(PFAccountManagementSteamPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3658,7 +3658,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromSteamIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromSteamIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3724,7 +3724,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromSteamNamesRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamNamesRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromSteamNamesRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamNamesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3791,7 +3791,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSteamNamePlayFabIdPairWrapper& operator=(PFAccountManagementSteamNamePlayFabIdPairWrapper src) 
+    PFAccountManagementSteamNamePlayFabIdPairWrapper& operator=(PFAccountManagementSteamNamePlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3870,7 +3870,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromSteamNamesResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamNamesResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromSteamNamesResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromSteamNamesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3936,7 +3936,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromTwitchIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromTwitchIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromTwitchIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromTwitchIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4003,7 +4003,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementTwitchPlayFabIdPairWrapper& operator=(PFAccountManagementTwitchPlayFabIdPairWrapper src) 
+    PFAccountManagementTwitchPlayFabIdPairWrapper& operator=(PFAccountManagementTwitchPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4082,7 +4082,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromTwitchIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromTwitchIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromTwitchIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromTwitchIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4149,7 +4149,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromXboxLiveIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromXboxLiveIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromXboxLiveIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromXboxLiveIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4230,7 +4230,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementXboxLiveAccountPlayFabIdPairWrapper& operator=(PFAccountManagementXboxLiveAccountPlayFabIdPairWrapper src) 
+    PFAccountManagementXboxLiveAccountPlayFabIdPairWrapper& operator=(PFAccountManagementXboxLiveAccountPlayFabIdPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4309,7 +4309,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromXboxLiveIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromXboxLiveIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromXboxLiveIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromXboxLiveIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4379,7 +4379,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkAndroidDeviceIDRequestWrapper& operator=(PFAccountManagementLinkAndroidDeviceIDRequestWrapper src) 
+    PFAccountManagementLinkAndroidDeviceIDRequestWrapper& operator=(PFAccountManagementLinkAndroidDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4503,7 +4503,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkAppleRequestWrapper& operator=(PFAccountManagementLinkAppleRequestWrapper src) 
+    PFAccountManagementLinkAppleRequestWrapper& operator=(PFAccountManagementLinkAppleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4599,7 +4599,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementClientLinkBattleNetAccountRequestWrapper src) 
+    PFAccountManagementClientLinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementClientLinkBattleNetAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4695,7 +4695,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkCustomIDRequestWrapper& operator=(PFAccountManagementLinkCustomIDRequestWrapper src) 
+    PFAccountManagementLinkCustomIDRequestWrapper& operator=(PFAccountManagementLinkCustomIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4792,7 +4792,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkFacebookAccountRequestWrapper& operator=(PFAccountManagementLinkFacebookAccountRequestWrapper src) 
+    PFAccountManagementLinkFacebookAccountRequestWrapper& operator=(PFAccountManagementLinkFacebookAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4902,7 +4902,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementLinkFacebookInstantGamesIdRequestWrapper src) 
+    PFAccountManagementLinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementLinkFacebookInstantGamesIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5002,7 +5002,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementLinkGameCenterAccountRequestWrapper src) 
+    PFAccountManagementLinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementLinkGameCenterAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5154,7 +5154,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkGoogleAccountRequestWrapper& operator=(PFAccountManagementLinkGoogleAccountRequestWrapper src) 
+    PFAccountManagementLinkGoogleAccountRequestWrapper& operator=(PFAccountManagementLinkGoogleAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5250,7 +5250,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkGooglePlayGamesServicesAccountRequestWrapper& operator=(PFAccountManagementLinkGooglePlayGamesServicesAccountRequestWrapper src) 
+    PFAccountManagementLinkGooglePlayGamesServicesAccountRequestWrapper& operator=(PFAccountManagementLinkGooglePlayGamesServicesAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5348,7 +5348,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkIOSDeviceIDRequestWrapper& operator=(PFAccountManagementLinkIOSDeviceIDRequestWrapper src) 
+    PFAccountManagementLinkIOSDeviceIDRequestWrapper& operator=(PFAccountManagementLinkIOSDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5473,7 +5473,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkKongregateAccountRequestWrapper& operator=(PFAccountManagementLinkKongregateAccountRequestWrapper src) 
+    PFAccountManagementLinkKongregateAccountRequestWrapper& operator=(PFAccountManagementLinkKongregateAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5583,7 +5583,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementClientLinkNintendoServiceAccountRequestWrapper src) 
+    PFAccountManagementClientLinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementClientLinkNintendoServiceAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5679,7 +5679,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementClientLinkNintendoSwitchDeviceIdRequestWrapper src) 
+    PFAccountManagementClientLinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementClientLinkNintendoSwitchDeviceIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5776,7 +5776,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkOpenIdConnectRequestWrapper& operator=(PFAccountManagementLinkOpenIdConnectRequestWrapper src) 
+    PFAccountManagementLinkOpenIdConnectRequestWrapper& operator=(PFAccountManagementLinkOpenIdConnectRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5889,7 +5889,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkPSNAccountRequestWrapper& operator=(PFAccountManagementClientLinkPSNAccountRequestWrapper src) 
+    PFAccountManagementClientLinkPSNAccountRequestWrapper& operator=(PFAccountManagementClientLinkPSNAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6028,7 +6028,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkSteamAccountRequestWrapper& operator=(PFAccountManagementLinkSteamAccountRequestWrapper src) 
+    PFAccountManagementLinkSteamAccountRequestWrapper& operator=(PFAccountManagementLinkSteamAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6138,7 +6138,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkTwitchAccountRequestWrapper& operator=(PFAccountManagementClientLinkTwitchAccountRequestWrapper src) 
+    PFAccountManagementClientLinkTwitchAccountRequestWrapper& operator=(PFAccountManagementClientLinkTwitchAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6250,7 +6250,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientLinkXboxAccountRequestWrapper& operator=(PFAccountManagementClientLinkXboxAccountRequestWrapper src) 
+    PFAccountManagementClientLinkXboxAccountRequestWrapper& operator=(PFAccountManagementClientLinkXboxAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6362,7 +6362,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementRemoveContactEmailRequestWrapper& operator=(PFAccountManagementRemoveContactEmailRequestWrapper src) 
+    PFAccountManagementRemoveContactEmailRequestWrapper& operator=(PFAccountManagementRemoveContactEmailRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6430,7 +6430,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementReportPlayerClientRequestWrapper& operator=(PFAccountManagementReportPlayerClientRequestWrapper src) 
+    PFAccountManagementReportPlayerClientRequestWrapper& operator=(PFAccountManagementReportPlayerClientRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6550,7 +6550,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSendAccountRecoveryEmailRequestWrapper& operator=(PFAccountManagementSendAccountRecoveryEmailRequestWrapper src) 
+    PFAccountManagementSendAccountRecoveryEmailRequestWrapper& operator=(PFAccountManagementSendAccountRecoveryEmailRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6659,7 +6659,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkAndroidDeviceIDRequestWrapper& operator=(PFAccountManagementUnlinkAndroidDeviceIDRequestWrapper src) 
+    PFAccountManagementUnlinkAndroidDeviceIDRequestWrapper& operator=(PFAccountManagementUnlinkAndroidDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6739,7 +6739,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkAppleRequestWrapper& operator=(PFAccountManagementClientUnlinkAppleRequestWrapper src) 
+    PFAccountManagementClientUnlinkAppleRequestWrapper& operator=(PFAccountManagementClientUnlinkAppleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6805,7 +6805,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkBattleNetAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkBattleNetAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6872,7 +6872,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkCustomIDRequestWrapper& operator=(PFAccountManagementUnlinkCustomIDRequestWrapper src) 
+    PFAccountManagementUnlinkCustomIDRequestWrapper& operator=(PFAccountManagementUnlinkCustomIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6952,7 +6952,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkFacebookAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkFacebookAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkFacebookAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkFacebookAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7019,7 +7019,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementClientUnlinkFacebookInstantGamesIdRequestWrapper src) 
+    PFAccountManagementClientUnlinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementClientUnlinkFacebookInstantGamesIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7099,7 +7099,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkGameCenterAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkGameCenterAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7165,7 +7165,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkGoogleAccountRequestWrapper& operator=(PFAccountManagementUnlinkGoogleAccountRequestWrapper src) 
+    PFAccountManagementUnlinkGoogleAccountRequestWrapper& operator=(PFAccountManagementUnlinkGoogleAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7231,7 +7231,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkGooglePlayGamesServicesAccountRequestWrapper& operator=(PFAccountManagementUnlinkGooglePlayGamesServicesAccountRequestWrapper src) 
+    PFAccountManagementUnlinkGooglePlayGamesServicesAccountRequestWrapper& operator=(PFAccountManagementUnlinkGooglePlayGamesServicesAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7298,7 +7298,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkIOSDeviceIDRequestWrapper& operator=(PFAccountManagementUnlinkIOSDeviceIDRequestWrapper src) 
+    PFAccountManagementUnlinkIOSDeviceIDRequestWrapper& operator=(PFAccountManagementUnlinkIOSDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7378,7 +7378,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkKongregateAccountRequestWrapper& operator=(PFAccountManagementUnlinkKongregateAccountRequestWrapper src) 
+    PFAccountManagementUnlinkKongregateAccountRequestWrapper& operator=(PFAccountManagementUnlinkKongregateAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7444,7 +7444,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkNintendoServiceAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkNintendoServiceAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7511,7 +7511,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementClientUnlinkNintendoSwitchDeviceIdRequestWrapper src) 
+    PFAccountManagementClientUnlinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementClientUnlinkNintendoSwitchDeviceIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7592,7 +7592,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkOpenIdConnectRequestWrapper& operator=(PFAccountManagementUnlinkOpenIdConnectRequestWrapper src) 
+    PFAccountManagementUnlinkOpenIdConnectRequestWrapper& operator=(PFAccountManagementUnlinkOpenIdConnectRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7672,7 +7672,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkPSNAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkPSNAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkPSNAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkPSNAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7738,7 +7738,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkSteamAccountRequestWrapper& operator=(PFAccountManagementUnlinkSteamAccountRequestWrapper src) 
+    PFAccountManagementUnlinkSteamAccountRequestWrapper& operator=(PFAccountManagementUnlinkSteamAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7805,7 +7805,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkTwitchAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkTwitchAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkTwitchAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkTwitchAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7885,7 +7885,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUnlinkXboxAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkXboxAccountRequestWrapper src) 
+    PFAccountManagementClientUnlinkXboxAccountRequestWrapper& operator=(PFAccountManagementClientUnlinkXboxAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -7951,7 +7951,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementClientUpdateAvatarUrlRequestWrapper& operator=(PFAccountManagementClientUpdateAvatarUrlRequestWrapper src) 
+    PFAccountManagementClientUpdateAvatarUrlRequestWrapper& operator=(PFAccountManagementClientUpdateAvatarUrlRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8017,7 +8017,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUpdateUserTitleDisplayNameRequestWrapper& operator=(PFAccountManagementUpdateUserTitleDisplayNameRequestWrapper src) 
+    PFAccountManagementUpdateUserTitleDisplayNameRequestWrapper& operator=(PFAccountManagementUpdateUserTitleDisplayNameRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8097,7 +8097,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUpdateUserTitleDisplayNameResultWrapper& operator=(PFAccountManagementUpdateUserTitleDisplayNameResultWrapper src) 
+    PFAccountManagementUpdateUserTitleDisplayNameResultWrapper& operator=(PFAccountManagementUpdateUserTitleDisplayNameResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8164,7 +8164,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerAddOrUpdateContactEmailRequestWrapper& operator=(PFAccountManagementServerAddOrUpdateContactEmailRequestWrapper src) 
+    PFAccountManagementServerAddOrUpdateContactEmailRequestWrapper& operator=(PFAccountManagementServerAddOrUpdateContactEmailRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8262,7 +8262,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementBanRequestWrapper& operator=(PFAccountManagementBanRequestWrapper src) 
+    PFAccountManagementBanRequestWrapper& operator=(PFAccountManagementBanRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8384,7 +8384,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementBanUsersRequestWrapper& operator=(PFAccountManagementBanUsersRequestWrapper src) 
+    PFAccountManagementBanUsersRequestWrapper& operator=(PFAccountManagementBanUsersRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8471,7 +8471,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementBanInfoWrapper& operator=(PFAccountManagementBanInfoWrapper src) 
+    PFAccountManagementBanInfoWrapper& operator=(PFAccountManagementBanInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8630,7 +8630,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementBanUsersResultWrapper& operator=(PFAccountManagementBanUsersResultWrapper src) 
+    PFAccountManagementBanUsersResultWrapper& operator=(PFAccountManagementBanUsersResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8696,7 +8696,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementDeletePlayerRequestWrapper& operator=(PFAccountManagementDeletePlayerRequestWrapper src) 
+    PFAccountManagementDeletePlayerRequestWrapper& operator=(PFAccountManagementDeletePlayerRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8761,7 +8761,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromServerCustomIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromServerCustomIDsRequestWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromServerCustomIDsRequestWrapper& operator=(PFAccountManagementGetPlayFabIDsFromServerCustomIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8828,7 +8828,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerCustomIDPlayFabIDPairWrapper& operator=(PFAccountManagementServerCustomIDPlayFabIDPairWrapper src) 
+    PFAccountManagementServerCustomIDPlayFabIDPairWrapper& operator=(PFAccountManagementServerCustomIDPlayFabIDPairWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8907,7 +8907,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetPlayFabIDsFromServerCustomIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromServerCustomIDsResultWrapper src) 
+    PFAccountManagementGetPlayFabIDsFromServerCustomIDsResultWrapper& operator=(PFAccountManagementGetPlayFabIDsFromServerCustomIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -8973,7 +8973,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetServerCustomIDsFromPlayFabIDsRequestWrapper& operator=(PFAccountManagementGetServerCustomIDsFromPlayFabIDsRequestWrapper src) 
+    PFAccountManagementGetServerCustomIDsFromPlayFabIDsRequestWrapper& operator=(PFAccountManagementGetServerCustomIDsFromPlayFabIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9039,7 +9039,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetServerCustomIDsFromPlayFabIDsResultWrapper& operator=(PFAccountManagementGetServerCustomIDsFromPlayFabIDsResultWrapper src) 
+    PFAccountManagementGetServerCustomIDsFromPlayFabIDsResultWrapper& operator=(PFAccountManagementGetServerCustomIDsFromPlayFabIDsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9105,7 +9105,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetUserAccountInfoRequestWrapper& operator=(PFAccountManagementGetUserAccountInfoRequestWrapper src) 
+    PFAccountManagementGetUserAccountInfoRequestWrapper& operator=(PFAccountManagementGetUserAccountInfoRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9170,7 +9170,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetUserAccountInfoResultWrapper& operator=(PFAccountManagementGetUserAccountInfoResultWrapper src) 
+    PFAccountManagementGetUserAccountInfoResultWrapper& operator=(PFAccountManagementGetUserAccountInfoResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9235,7 +9235,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetUserBansRequestWrapper& operator=(PFAccountManagementGetUserBansRequestWrapper src) 
+    PFAccountManagementGetUserBansRequestWrapper& operator=(PFAccountManagementGetUserBansRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9300,7 +9300,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetUserBansResultWrapper& operator=(PFAccountManagementGetUserBansResultWrapper src) 
+    PFAccountManagementGetUserBansResultWrapper& operator=(PFAccountManagementGetUserBansResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9369,7 +9369,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementServerLinkBattleNetAccountRequestWrapper src) 
+    PFAccountManagementServerLinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementServerLinkBattleNetAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9480,7 +9480,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementServerLinkNintendoServiceAccountRequestWrapper src) 
+    PFAccountManagementServerLinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementServerLinkNintendoServiceAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9591,7 +9591,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkNintendoServiceAccountSubjectRequestWrapper& operator=(PFAccountManagementLinkNintendoServiceAccountSubjectRequestWrapper src) 
+    PFAccountManagementLinkNintendoServiceAccountSubjectRequestWrapper& operator=(PFAccountManagementLinkNintendoServiceAccountSubjectRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9702,7 +9702,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementServerLinkNintendoSwitchDeviceIdRequestWrapper src) 
+    PFAccountManagementServerLinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementServerLinkNintendoSwitchDeviceIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9816,7 +9816,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkPSNAccountRequestWrapper& operator=(PFAccountManagementServerLinkPSNAccountRequestWrapper src) 
+    PFAccountManagementServerLinkPSNAccountRequestWrapper& operator=(PFAccountManagementServerLinkPSNAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -9971,7 +9971,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkPSNIdRequestWrapper& operator=(PFAccountManagementLinkPSNIdRequestWrapper src) 
+    PFAccountManagementLinkPSNIdRequestWrapper& operator=(PFAccountManagementLinkPSNIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10110,7 +10110,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkServerCustomIdRequestWrapper& operator=(PFAccountManagementLinkServerCustomIdRequestWrapper src) 
+    PFAccountManagementLinkServerCustomIdRequestWrapper& operator=(PFAccountManagementLinkServerCustomIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10221,7 +10221,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkSteamIdRequestWrapper& operator=(PFAccountManagementLinkSteamIdRequestWrapper src) 
+    PFAccountManagementLinkSteamIdRequestWrapper& operator=(PFAccountManagementLinkSteamIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10332,7 +10332,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkTwitchAccountRequestWrapper& operator=(PFAccountManagementServerLinkTwitchAccountRequestWrapper src) 
+    PFAccountManagementServerLinkTwitchAccountRequestWrapper& operator=(PFAccountManagementServerLinkTwitchAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10443,7 +10443,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerLinkXboxAccountRequestWrapper& operator=(PFAccountManagementServerLinkXboxAccountRequestWrapper src) 
+    PFAccountManagementServerLinkXboxAccountRequestWrapper& operator=(PFAccountManagementServerLinkXboxAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10555,7 +10555,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementLinkXboxIdRequestWrapper& operator=(PFAccountManagementLinkXboxIdRequestWrapper src) 
+    PFAccountManagementLinkXboxIdRequestWrapper& operator=(PFAccountManagementLinkXboxIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10677,7 +10677,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementRevokeAllBansForUserRequestWrapper& operator=(PFAccountManagementRevokeAllBansForUserRequestWrapper src) 
+    PFAccountManagementRevokeAllBansForUserRequestWrapper& operator=(PFAccountManagementRevokeAllBansForUserRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10742,7 +10742,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementRevokeAllBansForUserResultWrapper& operator=(PFAccountManagementRevokeAllBansForUserResultWrapper src) 
+    PFAccountManagementRevokeAllBansForUserResultWrapper& operator=(PFAccountManagementRevokeAllBansForUserResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10808,7 +10808,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementRevokeBansRequestWrapper& operator=(PFAccountManagementRevokeBansRequestWrapper src) 
+    PFAccountManagementRevokeBansRequestWrapper& operator=(PFAccountManagementRevokeBansRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10874,7 +10874,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementRevokeBansResultWrapper& operator=(PFAccountManagementRevokeBansResultWrapper src) 
+    PFAccountManagementRevokeBansResultWrapper& operator=(PFAccountManagementRevokeBansResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -10943,7 +10943,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSendCustomAccountRecoveryEmailRequestWrapper& operator=(PFAccountManagementSendCustomAccountRecoveryEmailRequestWrapper src) 
+    PFAccountManagementSendCustomAccountRecoveryEmailRequestWrapper& operator=(PFAccountManagementSendCustomAccountRecoveryEmailRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11053,7 +11053,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSendEmailFromTemplateRequestWrapper& operator=(PFAccountManagementSendEmailFromTemplateRequestWrapper src) 
+    PFAccountManagementSendEmailFromTemplateRequestWrapper& operator=(PFAccountManagementSendEmailFromTemplateRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11148,7 +11148,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkAppleRequestWrapper& operator=(PFAccountManagementServerUnlinkAppleRequestWrapper src) 
+    PFAccountManagementServerUnlinkAppleRequestWrapper& operator=(PFAccountManagementServerUnlinkAppleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11229,7 +11229,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkBattleNetAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkBattleNetAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkBattleNetAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11310,7 +11310,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkFacebookAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkFacebookAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkFacebookAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkFacebookAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11392,7 +11392,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementServerUnlinkFacebookInstantGamesIdRequestWrapper src) 
+    PFAccountManagementServerUnlinkFacebookInstantGamesIdRequestWrapper& operator=(PFAccountManagementServerUnlinkFacebookInstantGamesIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11487,7 +11487,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkGameCenterAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkGameCenterAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkGameCenterAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11568,7 +11568,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkNintendoServiceAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkNintendoServiceAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkNintendoServiceAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11650,7 +11650,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementServerUnlinkNintendoSwitchDeviceIdRequestWrapper src) 
+    PFAccountManagementServerUnlinkNintendoSwitchDeviceIdRequestWrapper& operator=(PFAccountManagementServerUnlinkNintendoSwitchDeviceIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11745,7 +11745,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkPSNAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkPSNAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkPSNAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkPSNAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11827,7 +11827,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkServerCustomIdRequestWrapper& operator=(PFAccountManagementUnlinkServerCustomIdRequestWrapper src) 
+    PFAccountManagementUnlinkServerCustomIdRequestWrapper& operator=(PFAccountManagementUnlinkServerCustomIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -11922,7 +11922,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUnlinkSteamIdRequestWrapper& operator=(PFAccountManagementUnlinkSteamIdRequestWrapper src) 
+    PFAccountManagementUnlinkSteamIdRequestWrapper& operator=(PFAccountManagementUnlinkSteamIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12004,7 +12004,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkTwitchAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkTwitchAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkTwitchAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkTwitchAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12099,7 +12099,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUnlinkXboxAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkXboxAccountRequestWrapper src) 
+    PFAccountManagementServerUnlinkXboxAccountRequestWrapper& operator=(PFAccountManagementServerUnlinkXboxAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12180,7 +12180,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementServerUpdateAvatarUrlRequestWrapper& operator=(PFAccountManagementServerUpdateAvatarUrlRequestWrapper src) 
+    PFAccountManagementServerUpdateAvatarUrlRequestWrapper& operator=(PFAccountManagementServerUpdateAvatarUrlRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12265,7 +12265,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUpdateBanRequestWrapper& operator=(PFAccountManagementUpdateBanRequestWrapper src) 
+    PFAccountManagementUpdateBanRequestWrapper& operator=(PFAccountManagementUpdateBanRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12414,7 +12414,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUpdateBansRequestWrapper& operator=(PFAccountManagementUpdateBansRequestWrapper src) 
+    PFAccountManagementUpdateBansRequestWrapper& operator=(PFAccountManagementUpdateBansRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12480,7 +12480,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementUpdateBansResultWrapper& operator=(PFAccountManagementUpdateBansResultWrapper src) 
+    PFAccountManagementUpdateBansResultWrapper& operator=(PFAccountManagementUpdateBansResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12549,7 +12549,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetTitlePlayersFromXboxLiveIDsRequestWrapper& operator=(PFAccountManagementGetTitlePlayersFromXboxLiveIDsRequestWrapper src) 
+    PFAccountManagementGetTitlePlayersFromXboxLiveIDsRequestWrapper& operator=(PFAccountManagementGetTitlePlayersFromXboxLiveIDsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12658,7 +12658,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementGetTitlePlayersFromProviderIDsResponseWrapper& operator=(PFAccountManagementGetTitlePlayersFromProviderIDsResponseWrapper src) 
+    PFAccountManagementGetTitlePlayersFromProviderIDsResponseWrapper& operator=(PFAccountManagementGetTitlePlayersFromProviderIDsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12727,7 +12727,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSetDisplayNameRequestWrapper& operator=(PFAccountManagementSetDisplayNameRequestWrapper src) 
+    PFAccountManagementSetDisplayNameRequestWrapper& operator=(PFAccountManagementSetDisplayNameRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -12836,7 +12836,7 @@ public:
         swap(*this, src);
     }
 
-    PFAccountManagementSetDisplayNameResponseWrapper& operator=(PFAccountManagementSetDisplayNameResponseWrapper src) 
+    PFAccountManagementSetDisplayNameResponseWrapper& operator=(PFAccountManagementSetDisplayNameResponseWrapper src)
     {
         swap(*this, src);
         return *this;

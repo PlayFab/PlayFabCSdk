@@ -80,9 +80,9 @@ PF_API PFLeaderboardsDeleteLeaderboardDefinitionAsync(
 /// See also LeaderboardUpdateLeaderboardEntriesAsync.
 ///
 /// Call <see cref="XAsyncGetStatus"/> to get the status of the operation. If the service call is unsuccessful,
-/// the async result will be E_PF_API_NOT_ENABLED_FOR_TITLE, E_PF_LEADERBOARD_NOT_FOUND, E_PF_LEADERBOARD_UPDATE_NOT_ALLOWED_WHILE_LINKED
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// the async result will be E_PF_API_NOT_ENABLED_FOR_GAME_CLIENT_ACCESS, E_PF_API_NOT_ENABLED_FOR_TITLE,
+/// E_PF_LEADERBOARD_NOT_FOUND, E_PF_LEADERBOARD_UPDATE_NOT_ALLOWED_WHILE_LINKED or any of the global
+/// PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error handling.
 /// </remarks>
 PF_API PFLeaderboardsDeleteLeaderboardEntriesAsync(
     _In_ PFEntityHandle entityHandle,

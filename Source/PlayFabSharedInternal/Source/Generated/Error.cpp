@@ -4,7 +4,7 @@
 #include <playfab/core/cpp/PlayFabException.h>
 
 namespace PlayFab
-{ 
+{
 
 HRESULT ServiceErrorToHR(ServiceErrorCode errorCode)
 {
@@ -614,6 +614,7 @@ HRESULT ServiceErrorToHR(ServiceErrorCode errorCode)
     case ServiceErrorCode::IPAddressNotFound: return E_PF_IP_ADDRESS_NOT_FOUND;
     case ServiceErrorCode::PSNNextGenNotConfiguredForTitle: return E_PF_PSN_NEXT_GEN_NOT_CONFIGURED_FOR_TITLE;
     case ServiceErrorCode::InvalidNintendoIssuer: return E_PF_INVALID_NINTENDO_ISSUER;
+    case ServiceErrorCode::NamespaceHasAutomation: return E_PF_NAMESPACE_HAS_AUTOMATION;
     case ServiceErrorCode::MatchmakingEntityInvalid: return E_PF_MATCHMAKING_ENTITY_INVALID;
     case ServiceErrorCode::MatchmakingPlayerAttributesInvalid: return E_PF_MATCHMAKING_PLAYER_ATTRIBUTES_INVALID;
     case ServiceErrorCode::MatchmakingQueueNotFound: return E_PF_MATCHMAKING_QUEUE_NOT_FOUND;
@@ -934,6 +935,8 @@ HRESULT ServiceErrorToHR(ServiceErrorCode errorCode)
     case ServiceErrorCode::GameSaveAlreadyAutoRolledBack: return E_PF_GAME_SAVE_ALREADY_AUTO_ROLLED_BACK;
     case ServiceErrorCode::GameSaveManifestNotEligibleForRestore: return E_PF_GAME_SAVE_MANIFEST_NOT_ELIGIBLE_FOR_RESTORE;
     case ServiceErrorCode::GameSaveManifestArchived: return E_PF_GAME_SAVE_MANIFEST_ARCHIVED;
+    case ServiceErrorCode::GameSaveFileNotInManifest: return E_PF_GAME_SAVE_FILE_NOT_IN_MANIFEST;
+    case ServiceErrorCode::GameSaveMultipleWorkspacesCannotBeDisabled: return E_PF_GAME_SAVE_MULTIPLE_WORKSPACES_CANNOT_BE_DISABLED;
     case ServiceErrorCode::StateShareForbidden: return E_PF_STATE_SHARE_FORBIDDEN;
     case ServiceErrorCode::StateShareTitleNotInFlight: return E_PF_STATE_SHARE_TITLE_NOT_IN_FLIGHT;
     case ServiceErrorCode::StateShareStateNotFound: return E_PF_STATE_SHARE_STATE_NOT_FOUND;

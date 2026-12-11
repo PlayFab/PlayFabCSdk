@@ -224,7 +224,7 @@ PF_API PFInventoryExecuteInventoryOperationsGetResult(
 /// Transfer a list of inventory items. A maximum list of 50 operations can be performed by a single
 /// request. When the response code is 202, one or more operations did not complete within the timeframe
 /// of the request. You can identify the pending operations by looking for OperationStatus = 'InProgress'.
-/// You can check on the operation status at anytime within 1 day of the request by passing the TransactionToken
+/// You can check on the operation status at anytime within 1 day of the request by passing the OperationToken
 /// to the GetInventoryOperationStatus API.
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
@@ -409,7 +409,7 @@ PF_API PFInventoryGetInventoryItemsGetResult(
 #if HC_PLATFORM == HC_PLATFORM_GDK
 /// <summary>
 /// Get the status of an inventory operation using an OperationToken. You can check on the operation
-/// status at anytime within 1 day of the request by passing the TransactionToken to the this API.
+/// status at anytime within 1 day of the request by passing the OperationToken to the this API.
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
 /// <param name="request">Populated request object.</param>
@@ -524,6 +524,67 @@ PF_API PFInventoryGetTransactionHistoryGetResult(
     _In_ size_t bufferSize,
     _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
     _Outptr_ PFInventoryGetTransactionHistoryResponse** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept;
+#endif
+
+#if 0
+/// <summary>
+/// Get an Xsolla payment token for an item.
+/// </summary>
+/// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
+/// <param name="request">Populated request object.</param>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <returns>Result code for this API operation.</returns>
+/// <remarks>
+/// Creates an Xsolla order for the item and returns the Pay Station token and order ID. After payment,
+/// pass them to RedeemXsollaInventoryItems.
+///
+/// When the asynchronous task is complete, call <see cref="PFInventoryGetXsollaPaymentTokenGetResultSize"/>
+/// and <see cref="PFInventoryGetXsollaPaymentTokenGetResult"/> to get the result.
+/// </remarks>
+PF_API PFInventoryGetXsollaPaymentTokenAsync(
+    _In_ PFEntityHandle entityHandle,
+    _In_ const PFInventoryGetXsollaPaymentTokenRequest* request,
+    _Inout_ XAsyncBlock* async
+) noexcept;
+
+/// <summary>
+/// Get the size in bytes needed to store the result of a GetXsollaPaymentToken call.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="bufferSize">The buffer size in bytes required for the result.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_API_NOT_ENABLED_FOR_TITLE,
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_PARAMS or any of the global PlayFab Service
+/// errors. See doc page "Handling PlayFab Errors" for more details on error handling.
+/// </returns>
+PF_API PFInventoryGetXsollaPaymentTokenGetResultSize(
+    _Inout_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept;
+
+/// <summary>
+/// Gets the result of a successful PFInventoryGetXsollaPaymentTokenAsync call.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="bufferSize">The size of the buffer for the result object.</param>
+/// <param name="buffer">Byte buffer used for the result value and its fields.</param>
+/// <param name="result">Pointer to the result object.</param>
+/// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_API_NOT_ENABLED_FOR_TITLE,
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_PARAMS or any of the global PlayFab Service
+/// errors. See doc page "Handling PlayFab Errors" for more details on error handling.
+/// </returns>
+/// <remarks>
+/// result is a pointer within buffer and does not need to be freed separately.
+/// </remarks>
+PF_API PFInventoryGetXsollaPaymentTokenGetResult(
+    _Inout_ XAsyncBlock* async,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_ PFInventoryGetXsollaPaymentTokenResponse** result,
     _Out_opt_ size_t* bufferUsed
 ) noexcept;
 #endif
@@ -741,9 +802,9 @@ PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsAsync(
 /// <param name="bufferSize">The buffer size in bytes required for the result.</param>
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_LINKED,
-/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_XBOX_INACCESSIBLE, E_PF_XBOX_XASS_EXCHANGE_FAILURE
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_ITEM_NOT_FOUND, E_PF_XBOX_INACCESSIBLE,
+/// E_PF_XBOX_XASS_EXCHANGE_FAILURE or any of the global PlayFab Service errors. See doc page "Handling
+/// PlayFab Errors" for more details on error handling.
 /// </returns>
 PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -760,9 +821,9 @@ PF_API PFInventoryRedeemMicrosoftStoreInventoryItemsGetResultSize(
 /// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_ACCOUNT_NOT_LINKED,
-/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_XBOX_INACCESSIBLE, E_PF_XBOX_XASS_EXCHANGE_FAILURE
-/// or any of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details
-/// on error handling.
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION, E_PF_INVALID_XBOX_LIVE_TOKEN, E_PF_ITEM_NOT_FOUND, E_PF_XBOX_INACCESSIBLE,
+/// E_PF_XBOX_XASS_EXCHANGE_FAILURE or any of the global PlayFab Service errors. See doc page "Handling
+/// PlayFab Errors" for more details on error handling.
 /// </returns>
 /// <remarks>
 /// result is a pointer within buffer and does not need to be freed separately.
@@ -961,6 +1022,67 @@ PF_API PFInventoryRedeemSteamInventoryItemsGetResult(
 ) noexcept;
 #endif
 
+#if 0
+/// <summary>
+/// Redeem items.
+/// </summary>
+/// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
+/// <param name="request">Populated request object.</param>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <returns>Result code for this API operation.</returns>
+/// <remarks>
+/// Redeem items purchased through Xsolla Pay Station. Pass the OrderId and ProviderToken returned by
+/// GetXsollaPaymentToken as OrderId and XsollaToken.
+///
+/// When the asynchronous task is complete, call <see cref="PFInventoryRedeemXsollaInventoryItemsGetResultSize"/>
+/// and <see cref="PFInventoryRedeemXsollaInventoryItemsGetResult"/> to get the result.
+/// </remarks>
+PF_API PFInventoryRedeemXsollaInventoryItemsAsync(
+    _In_ PFEntityHandle entityHandle,
+    _In_ const PFInventoryRedeemXsollaInventoryItemsRequest* request,
+    _Inout_ XAsyncBlock* async
+) noexcept;
+
+/// <summary>
+/// Get the size in bytes needed to store the result of a RedeemXsollaInventoryItems call.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="bufferSize">The buffer size in bytes required for the result.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_API_NOT_ENABLED_FOR_TITLE,
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION or any of the global PlayFab Service errors. See doc page
+/// "Handling PlayFab Errors" for more details on error handling.
+/// </returns>
+PF_API PFInventoryRedeemXsollaInventoryItemsGetResultSize(
+    _Inout_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept;
+
+/// <summary>
+/// Gets the result of a successful PFInventoryRedeemXsollaInventoryItemsAsync call.
+/// </summary>
+/// <param name="async">XAsyncBlock for the async operation.</param>
+/// <param name="bufferSize">The size of the buffer for the result object.</param>
+/// <param name="buffer">Byte buffer used for the result value and its fields.</param>
+/// <param name="result">Pointer to the result object.</param>
+/// <param name="bufferUsed">The number of bytes in the provided buffer that were used.</param>
+/// <returns>
+/// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_API_NOT_ENABLED_FOR_TITLE,
+/// E_PF_INVALID_CATALOG_ITEM_CONFIGURATION or any of the global PlayFab Service errors. See doc page
+/// "Handling PlayFab Errors" for more details on error handling.
+/// </returns>
+/// <remarks>
+/// result is a pointer within buffer and does not need to be freed separately.
+/// </remarks>
+PF_API PFInventoryRedeemXsollaInventoryItemsGetResult(
+    _Inout_ XAsyncBlock* async,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_ PFInventoryRedeemXsollaInventoryItemsResponse** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept;
+#endif
+
 /// <summary>
 /// Subtract inventory items.
 /// </summary>
@@ -1025,8 +1147,8 @@ PF_API PFInventorySubtractInventoryItemsGetResult(
 /// Transfer inventory items. When transferring across collections, a 202 response indicates that the
 /// transfer did not complete within the timeframe of the request. You can identify the pending operations
 /// by looking for OperationStatus = 'InProgress'. You can check on the operation status at anytime within
-/// 1 day of the request by passing the TransactionToken to the GetInventoryOperationStatus API. More
-/// information about item transfer scenarios can be found here: https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
+/// 1 day of the request by passing the OperationToken to the GetInventoryOperationStatus API. More information
+/// about item transfer scenarios can be found here: https://learn.microsoft.com/en-us/gaming/playfab/features/economy-v2/inventory/?tabs=inventory-game-manager#transfer-inventory-items
 /// </summary>
 /// <param name="entityHandle">PFEntityHandle to use for authentication.</param>
 /// <param name="request">Populated request object.</param>

@@ -25,7 +25,7 @@ PF_API PFEventsDeleteDataConnectionAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsDeleteDataConnectionAsync),
             std::bind(&EventsAPI::DeleteDataConnection, std::move(context), *request, std::placeholders::_1)
         );
@@ -60,7 +60,7 @@ PF_API PFEventsGetDataConnectionAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsGetDataConnectionAsync),
             std::bind(&EventsAPI::GetDataConnection, std::move(context), *request, std::placeholders::_1)
         );
@@ -115,7 +115,7 @@ PF_API PFEventsListDataConnectionsAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsListDataConnectionsAsync),
             std::bind(&EventsAPI::ListDataConnections, std::move(context), *request, std::placeholders::_1)
         );
@@ -170,7 +170,7 @@ PF_API PFEventsSetDataConnectionAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsSetDataConnectionAsync),
             std::bind(&EventsAPI::SetDataConnection, std::move(context), *request, std::placeholders::_1)
         );
@@ -225,7 +225,7 @@ PF_API PFEventsSetDataConnectionActiveAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsSetDataConnectionActiveAsync),
             std::bind(&EventsAPI::SetDataConnectionActive, std::move(context), *request, std::placeholders::_1)
         );
@@ -279,7 +279,7 @@ PF_API PFEventsWriteEventsAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsWriteEventsAsync),
             std::bind(&EventsAPI::WriteEvents, std::move(context), *request, std::placeholders::_1)
         );
@@ -332,7 +332,7 @@ PF_API PFEventsWriteTelemetryEventsAsync(
 
         auto provider = MakeProvider(
             state->RunContext().DeriveOnQueue(async->queue),
-            async, 
+            async,
             XASYNC_IDENTITY(PFEventsWriteTelemetryEventsAsync),
             std::bind(&EventsAPI::WriteTelemetryEvents, std::move(context), *request, std::placeholders::_1)
         );

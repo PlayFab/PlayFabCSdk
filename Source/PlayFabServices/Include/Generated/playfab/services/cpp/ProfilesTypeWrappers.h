@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetEntityProfileRequestWrapper& operator=(PFProfilesGetEntityProfileRequestWrapper src) 
+    PFProfilesGetEntityProfileRequestWrapper& operator=(PFProfilesGetEntityProfileRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -151,7 +151,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesEntityProfileFileMetadataWrapper& operator=(PFProfilesEntityProfileFileMetadataWrapper src) 
+    PFProfilesEntityProfileFileMetadataWrapper& operator=(PFProfilesEntityProfileFileMetadataWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -253,7 +253,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesEntityDataObjectWrapper& operator=(PFProfilesEntityDataObjectWrapper src) 
+    PFProfilesEntityDataObjectWrapper& operator=(PFProfilesEntityDataObjectWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -350,7 +350,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesEntityPermissionStatementWrapper& operator=(PFProfilesEntityPermissionStatementWrapper src) 
+    PFProfilesEntityPermissionStatementWrapper& operator=(PFProfilesEntityPermissionStatementWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -484,7 +484,7 @@ public:
         swap(*this, src);
     }
 
-    PFEntityStatisticValueWrapper& operator=(PFEntityStatisticValueWrapper src) 
+    PFEntityStatisticValueWrapper& operator=(PFEntityStatisticValueWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -588,7 +588,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticColumnWrapper& operator=(PFStatisticColumnWrapper src) 
+    PFStatisticColumnWrapper& operator=(PFStatisticColumnWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -664,7 +664,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticColumnCollectionWrapper& operator=(PFStatisticColumnCollectionWrapper src) 
+    PFStatisticColumnCollectionWrapper& operator=(PFStatisticColumnCollectionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -741,7 +741,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesEntityProfileBodyWrapper& operator=(PFProfilesEntityProfileBodyWrapper src) 
+    PFProfilesEntityProfileBodyWrapper& operator=(PFProfilesEntityProfileBodyWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -986,7 +986,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetEntityProfileResponseWrapper& operator=(PFProfilesGetEntityProfileResponseWrapper src) 
+    PFProfilesGetEntityProfileResponseWrapper& operator=(PFProfilesGetEntityProfileResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1053,7 +1053,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetEntityProfilesRequestWrapper& operator=(PFProfilesGetEntityProfilesRequestWrapper src) 
+    PFProfilesGetEntityProfilesRequestWrapper& operator=(PFProfilesGetEntityProfilesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1158,7 +1158,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetEntityProfilesResponseWrapper& operator=(PFProfilesGetEntityProfilesResponseWrapper src) 
+    PFProfilesGetEntityProfilesResponseWrapper& operator=(PFProfilesGetEntityProfilesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1226,7 +1226,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsRequestWrapper& operator=(PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsRequestWrapper src) 
+    PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsRequestWrapper& operator=(PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1322,7 +1322,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsResponseWrapper& operator=(PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsResponseWrapper src) 
+    PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsResponseWrapper& operator=(PFProfilesGetTitlePlayersFromMasterPlayerAccountIdsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1405,7 +1405,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesSetProfileLanguageRequestWrapper& operator=(PFProfilesSetProfileLanguageRequestWrapper src) 
+    PFProfilesSetProfileLanguageRequestWrapper& operator=(PFProfilesSetProfileLanguageRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1514,7 +1514,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesSetProfileLanguageResponseWrapper& operator=(PFProfilesSetProfileLanguageResponseWrapper src) 
+    PFProfilesSetProfileLanguageResponseWrapper& operator=(PFProfilesSetProfileLanguageResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1595,7 +1595,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesSetEntityProfilePolicyRequestWrapper& operator=(PFProfilesSetEntityProfilePolicyRequestWrapper src) 
+    PFProfilesSetEntityProfilePolicyRequestWrapper& operator=(PFProfilesSetEntityProfilePolicyRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1690,7 +1690,7 @@ public:
         swap(*this, src);
     }
 
-    PFProfilesSetEntityProfilePolicyResponseWrapper& operator=(PFProfilesSetEntityProfilePolicyResponseWrapper src) 
+    PFProfilesSetEntityProfilePolicyResponseWrapper& operator=(PFProfilesSetEntityProfilePolicyResponseWrapper src)
     {
         swap(*this, src);
         return *this;

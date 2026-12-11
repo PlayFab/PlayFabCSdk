@@ -21,10 +21,11 @@ namespace
 // above the latest finalized one that is still open, i.e. Initialized OR Uploading. The service lets
 // only the newest open manifest finalize, so its owner is the active device.
 //
-// LockStep::TryGetLatestPendingManifest counts Initialized only, which is not enough here:
-// InitiateUpload moves this device's own pending manifest to Uploading, and during that window the
-// poll would pick another device's superseded Initialized manifest - or, with none, blame whichever
-// device finalized last - and force this device offline mid-upload (Bug 61888800).
+// Uploading matters here: InitiateUpload moves this device's own pending manifest to Uploading, and
+// counting Initialized only made the poll pick another device's superseded Initialized manifest
+// during that window - or, with none, blame whichever device finalized last - and force this device
+// offline mid-upload (Bug 61888800). LockStep::TryGetLatestPendingManifest applies the same rule at
+// activation (Bug 65374186).
 const ManifestWrap* TryGetCurrentLockHolderManifest(
     _In_ const ManifestWrapVector& manifests,
     _In_ const ManifestWrap& latestFinalizedManifest)

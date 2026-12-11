@@ -166,6 +166,33 @@ struct OrchestrationState
     }
 };
 
+// Settles resultCtx from the TaskQueue completion port. WorkCancelled must complete it too: if the
+// RunContext is terminated (e.g. PFServicesUninitializeAsync) while the UDP workers are running,
+// the submission is cancelled rather than run. Leaving resultCtx pending would stop the XAsync
+// provider from ever completing, and SDK uninitialization waits on that forever.
+// Mirrors XAsyncOperation<T>::OnFailed.
+class PingQosServersCompletion : public ITaskQueueWork
+{
+public:
+    explicit PingQosServersCompletion(SharedPtr<OrchestrationState> state) noexcept
+        : m_state{ std::move(state) }
+    {
+    }
+
+private:
+    void Run() noexcept override
+    {
+        m_state->resultCtx->Complete(Result<PingQosServersResult>{ PingQosServersResult{ std::move(m_state->results) } });
+    }
+
+    void WorkCancelled() noexcept override
+    {
+        m_state->resultCtx->Complete(Result<PingQosServersResult>{ E_ABORT, String{ "QoS ping completion was cancelled because its RunContext was terminated" } });
+    }
+
+    SharedPtr<OrchestrationState> m_state;
+};
+
 void FireCompletion(SharedPtr<OrchestrationState> const& state)
 {
     // Sort runs on the last-worker-to-exit's thread before we hand results to the queue.
@@ -175,11 +202,7 @@ void FireCompletion(SharedPtr<OrchestrationState> const& state)
             return a.latencyMs < b.latencyMs;
         });
 
-    auto completion = [state]() mutable
-    {
-        state->resultCtx->Complete(Result<PingQosServersResult>{ PingQosServersResult{ std::move(state->results) } });
-    };
-    state->rc.TaskQueueSubmitCompletion(std::move(completion));
+    state->rc.TaskQueueSubmitCompletion(MakeShared<PingQosServersCompletion>(state));
 }
 
 struct ValidatorContext

@@ -43,7 +43,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetPublisherDataRequestWrapper& operator=(PFTitleDataManagementGetPublisherDataRequestWrapper src) 
+    PFTitleDataManagementGetPublisherDataRequestWrapper& operator=(PFTitleDataManagementGetPublisherDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -109,7 +109,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetPublisherDataResultWrapper& operator=(PFTitleDataManagementGetPublisherDataResultWrapper src) 
+    PFTitleDataManagementGetPublisherDataResultWrapper& operator=(PFTitleDataManagementGetPublisherDataResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -199,7 +199,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetTitleDataRequestWrapper& operator=(PFTitleDataManagementGetTitleDataRequestWrapper src) 
+    PFTitleDataManagementGetTitleDataRequestWrapper& operator=(PFTitleDataManagementGetTitleDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -279,7 +279,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetTitleDataResultWrapper& operator=(PFTitleDataManagementGetTitleDataResultWrapper src) 
+    PFTitleDataManagementGetTitleDataResultWrapper& operator=(PFTitleDataManagementGetTitleDataResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -345,7 +345,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetTitleNewsRequestWrapper& operator=(PFTitleDataManagementGetTitleNewsRequestWrapper src) 
+    PFTitleDataManagementGetTitleNewsRequestWrapper& operator=(PFTitleDataManagementGetTitleNewsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -412,7 +412,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementTitleNewsItemWrapper& operator=(PFTitleDataManagementTitleNewsItemWrapper src) 
+    PFTitleDataManagementTitleNewsItemWrapper& operator=(PFTitleDataManagementTitleNewsItemWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -515,7 +515,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementGetTitleNewsResultWrapper& operator=(PFTitleDataManagementGetTitleNewsResultWrapper src) 
+    PFTitleDataManagementGetTitleNewsResultWrapper& operator=(PFTitleDataManagementGetTitleNewsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -582,7 +582,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementSetPublisherDataRequestWrapper& operator=(PFTitleDataManagementSetPublisherDataRequestWrapper src) 
+    PFTitleDataManagementSetPublisherDataRequestWrapper& operator=(PFTitleDataManagementSetPublisherDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -662,7 +662,7 @@ public:
         swap(*this, src);
     }
 
-    PFTitleDataManagementSetTitleDataRequestWrapper& operator=(PFTitleDataManagementSetTitleDataRequestWrapper src) 
+    PFTitleDataManagementSetTitleDataRequestWrapper& operator=(PFTitleDataManagementSetTitleDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;

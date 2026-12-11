@@ -456,7 +456,8 @@ typedef struct PFInventoryInventoryItem
     PFJsonObject displayProperties;
 
     /// <summary>
-    /// (Optional) Only used for subscriptions. The date of when the item will expire in UTC.
+    /// (Optional) Only used for subscriptions. The effective expiration in UTC used for entitlement
+    /// access. May include marketplace grace time.
     /// </summary>
     _Maybenull_ time_t const* expirationDate;
 
@@ -1195,6 +1196,64 @@ typedef struct PFInventoryGetTransactionHistoryResponse
 } PFInventoryGetTransactionHistoryResponse;
 
 /// <summary>
+/// PFInventoryGetXsollaPaymentTokenRequest data model. The request to get an Xsolla payment token for
+/// an item.
+/// </summary>
+typedef struct PFInventoryGetXsollaPaymentTokenRequest
+{
+    /// <summary>
+    /// (Optional) The quantity of the item to purchase. (Default=1).
+    /// </summary>
+    _Maybenull_ int32_t const* amount;
+
+    /// <summary>
+    /// (Optional) The optional custom tags associated with the request (e.g. build number, external
+    /// trace identifiers, etc.).
+    /// </summary>
+    _Maybenull_ _Field_size_(customTagsCount) struct PFStringDictionaryEntry const* customTags;
+
+    /// <summary>
+    /// Count of customTags
+    /// </summary>
+    uint32_t customTagsCount;
+
+    /// <summary>
+    /// (Optional) The entity to perform this action on.
+    /// </summary>
+    _Maybenull_ PFEntityKey const* entity;
+
+    /// <summary>
+    /// The item to purchase, identified by its AlternateId. The Type is the marketplace alternate id
+    /// type and the Value is the Xsolla SKU.
+    /// </summary>
+    PFInventoryInventoryItemReference const* item;
+
+    /// <summary>
+    /// (Optional) The absolute http or https URL Xsolla redirects the player to after payment.
+    /// </summary>
+    _Maybenull_ _Null_terminated_ const char* returnUrl;
+
+} PFInventoryGetXsollaPaymentTokenRequest;
+
+/// <summary>
+/// PFInventoryGetXsollaPaymentTokenResponse data model. The response for getting an Xsolla payment token.
+/// </summary>
+typedef struct PFInventoryGetXsollaPaymentTokenResponse
+{
+    /// <summary>
+    /// (Optional) The Xsolla order ID. Pass it to RedeemXsollaInventoryItems after payment.
+    /// </summary>
+    _Maybenull_ _Null_terminated_ const char* orderId;
+
+    /// <summary>
+    /// (Optional) The Xsolla payment token used to open the Xsolla Pay Station. Pass it to RedeemXsollaInventoryItems
+    /// after payment.
+    /// </summary>
+    _Maybenull_ _Null_terminated_ const char* providerToken;
+
+} PFInventoryGetXsollaPaymentTokenResponse;
+
+/// <summary>
 /// PFInventoryPurchaseInventoryItemsRequest data model. Purchase a single item or bundle, paying the
 /// associated price.
 /// </summary>
@@ -1816,6 +1875,83 @@ typedef struct PFInventoryRedeemSteamInventoryItemsResponse
     uint32_t transactionIdsCount;
 
 } PFInventoryRedeemSteamInventoryItemsResponse;
+
+/// <summary>
+/// PFInventoryRedeemXsollaInventoryItemsRequest data model. The request for a redeem Xsolla inventory
+/// items.
+/// </summary>
+typedef struct PFInventoryRedeemXsollaInventoryItemsRequest
+{
+    /// <summary>
+    /// (Optional) The id of the entity's collection to perform this action on. (Default="default").
+    /// </summary>
+    _Maybenull_ _Null_terminated_ const char* collectionId;
+
+    /// <summary>
+    /// (Optional) The optional custom tags associated with the request (e.g. build number, external
+    /// trace identifiers, etc.).
+    /// </summary>
+    _Maybenull_ _Field_size_(customTagsCount) struct PFStringDictionaryEntry const* customTags;
+
+    /// <summary>
+    /// Count of customTags
+    /// </summary>
+    uint32_t customTagsCount;
+
+    /// <summary>
+    /// (Optional) The entity to perform this action on.
+    /// </summary>
+    _Maybenull_ PFEntityKey const* entity;
+
+    /// <summary>
+    /// The Xsolla order ID returned by GetXsollaPaymentToken.
+    /// </summary>
+    _Null_terminated_ const char* orderId;
+
+    /// <summary>
+    /// The Xsolla payment token returned by GetXsollaPaymentToken.
+    /// </summary>
+    _Null_terminated_ const char* xsollaToken;
+
+} PFInventoryRedeemXsollaInventoryItemsRequest;
+
+/// <summary>
+/// PFInventoryRedeemXsollaInventoryItemsResponse data model. The response for a redeem Xsolla inventory
+/// items.
+/// </summary>
+typedef struct PFInventoryRedeemXsollaInventoryItemsResponse
+{
+    /// <summary>
+    /// (Optional) The list of failed redemptions from the external marketplace.
+    /// </summary>
+    _Maybenull_ _Field_size_(failedCount) PFInventoryRedemptionFailure const* const* failed;
+
+    /// <summary>
+    /// Count of failed
+    /// </summary>
+    uint32_t failedCount;
+
+    /// <summary>
+    /// (Optional) The list of successful redemptions from the external marketplace.
+    /// </summary>
+    _Maybenull_ _Field_size_(succeededCount) PFInventoryRedemptionSuccess const* const* succeeded;
+
+    /// <summary>
+    /// Count of succeeded
+    /// </summary>
+    uint32_t succeededCount;
+
+    /// <summary>
+    /// (Optional) The Transaction IDs associated with the inventory modifications.
+    /// </summary>
+    _Maybenull_ _Field_size_(transactionIdsCount) const char* const* transactionIds;
+
+    /// <summary>
+    /// Count of transactionIds
+    /// </summary>
+    uint32_t transactionIdsCount;
+
+} PFInventoryRedeemXsollaInventoryItemsResponse;
 
 /// <summary>
 /// PFInventorySubtractInventoryItemsRequest data model. Given an entity type, entity identifier and

@@ -42,7 +42,7 @@ HRESULT LockStep::AcquireActiveDevice(
                 switch (CheckFaultPointForDebug("Login", faultHr))
                 {
                     case PFGameSaveFaultAction::Pause:
-                        task.ScheduleAfter(20);
+                        ParkAtFaultPointForDebug("Login", task);
                         return S_OK;
                     case PFGameSaveFaultAction::Abandon:
                         return E_ABORT;
@@ -347,9 +347,14 @@ HRESULT LockStep::AcquireActiveDevice(
                 // Only reuse a pending manifest if:
                 // 1. It belongs to this device (DeviceId matches)
                 // 2. Its version is greater than the finalized version (not stale)
+                // 3. It is still Initialized. An Uploading one is an upload this device started and
+                //    never finalized (it crashed or was cut off); the service may since have moved it
+                //    out of an uploadable state, so take a new version over it instead, the same way
+                //    Gaming Services does (Bug 65374186).
                 bool canReusePending = latestPendingManifest->GetMetadata().has_value() &&
                     latestPendingManifest->GetMetadata()->GetDeviceId() == GetLocalDeviceID(saveFolder) &&
-                    pendingVersion > finalizedVersion;
+                    pendingVersion > finalizedVersion &&
+                    ConvertToManifestStatusEnum(latestPendingManifest->GetStatus()) == ManifestStatus::Initialized;
 
                 if (canReusePending)
                 {
@@ -363,7 +368,8 @@ HRESULT LockStep::AcquireActiveDevice(
                 {
                     // Create a new manifest because either:
                     // - Different device owns the pending manifest, OR
-                    // - Pending manifest is stale (version <= finalized version)
+                    // - Pending manifest is stale (version <= finalized version), OR
+                    // - It is this device's interrupted upload (Uploading)
                     createNewManifest = true;
                     if (m_nextAvailableVersion.length() > 0)
                     {
@@ -385,7 +391,7 @@ HRESULT LockStep::AcquireActiveDevice(
                     {
                         baseManifestVersion = newManifestVersion; // if no finalized manifest, set base version as itself
                     }
-                    TRACE_INFORMATION("[GAME SAVE] LockStep: Creating new manifest v:%llu (pending v:%llu was stale or different device)", newManifestVersion, pendingVersion);
+                    TRACE_INFORMATION("[GAME SAVE] LockStep: Creating new manifest v:%llu (pending v:%llu %s was stale, another device's or an interrupted upload)", newManifestVersion, pendingVersion, latestPendingManifest->GetStatus().c_str());
                 }
             }
             else

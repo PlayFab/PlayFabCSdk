@@ -47,6 +47,43 @@ The SDK has multiple testable components: **PlayFab Core** (auth, entity), **Pla
 - **PC Windows app must be registered with `wdapp`** for XUser APIs to work. The test runner does this automatically, but for manual runs: `"C:\Program Files (x86)\Microsoft GDK\bin\wdapp.exe" register <path-to-GameTestAppWindows-output>`. Without registration, `XUserAddAsync` fails with `0x89245106` even when a user is signed in.
 - The test runner (`Run-GameSaveXboxTests.ps1`) performs automatic **pre-flight checks** for sandbox and user configuration before launching tests. If any check fails, the script stops with clear remediation steps.
 
+### Controller listener permissions
+
+A free TCP port does not guarantee that the controller can start its HTTP.sys WebSocket listener.
+If `controller.log` reports `WebSocket server failed: Access is denied.`, run this once from an
+elevated PowerShell window, using the account that runs the tests:
+
+```powershell
+netsh http add urlacl url=http://+:15080/ws/ user="$env:USERDOMAIN\$env:USERNAME"
+```
+
+Use the configured device port instead of `15080` when overriding it. Headless startup fails
+immediately if the listener cannot start; `tests-run.py` reports the startup error rather than
+an engine-missing skip. The per-test error and final failure summary both print the complete
+remediation command without truncation. Running the controller elevated is an alternative to
+registering the URL.
+
+### Missing game save parent directories
+
+If `PFGameSaveFilesAddUserWithUiAsync` fails with `0x80070003` and the device log reports
+`PFXPALCallGetFolderWithUiAsync: Failed to create directory`, check the parent of the configured
+`saveFolder`. Older GRTS provider builds create only the final directory. For example, an override
+of `C:\gamesaves-test\DeviceA` fails when `C:\gamesaves-test` is missing. Create that parent before
+rerunning when testing an older SDK. The repo-built provider creates the complete directory tree.
+For generic `Scenario failed` results, `tests-run.py` prints the matching scenario's failed command
+and HRESULT from `controller.log` when available.
+
+### No connected engines after auto-launch
+
+If the controller reports `Connected engines: []`, check whether `GameTestAppWindows.exe`
+exits before connecting. Exit code `0xC0000139` means an imported DLL entry point is missing.
+This can happen when a newly built harness runs against older staged GDK DLLs. The QoS
+handlers resolve their optional exports at runtime so older `PlayFabServices.dll` builds
+can still run unrelated scenarios; QoS commands report `E_NOTIMPL` when those exports are absent.
+Use a clean rebuild after updating these handlers so the incremental linker drops obsolete imports,
+preserving any intentionally staged SDK DLLs.
+Use `python Utilities\Scripts\tests-run.py gamesave-inproc --info` to identify the staged SDK.
+
 ---
 
 ## Solutions
@@ -71,6 +108,11 @@ All commands run from the repo root (`C:\git\PlayFab.C`).
 Utilities\Scripts\tests-build.ps1          # Debug build
 Utilities\Scripts\tests-build.ps1 -Clean   # Clean rebuild
 ```
+
+`tests-build.ps1` first restores the `x64-windows` vcpkg dependencies (nlohmann JSON
+and libarchive) using `Build\vcpkg\Restore-Vcpkg.ps1`. Both desktop and Xbox builds
+consume these headers from `Build\vcpkg_installed\x64-windows\include`. A restore
+failure stops the build before compiling; no separate manual restore is required.
 
 ### Build Game Save Components
 
@@ -146,6 +188,107 @@ Useful when diagnosing a restore failure:
 | `Unable to load the service index for source ...xbox_PublicPackages...` + `Response status code does not indicate success: 401 (Unauthorized).` | No authenticated feed session. Expected outside CI; this is what moving `NuGet.config` aside avoids. |
 | `This project references NuGet package(s) that are missing on this computer.` | Restore never succeeded. Fix restore — this is not a project-file bug. |
 | `msbuild /t:Restore` → `Nothing to do. None of the projects specified contain packages to restore.` | `/t:Restore` only handles `PackageReference`. These projects use `packages.config`; restore with `nuget restore <packages.config> -PackagesDirectory <dir>`. |
+
+### Controller device-identity regression
+
+```powershell
+dotnet run --project Test\GameTestController.Tests\GameTestController.Tests.csproj
+py Utilities\Scripts\tests-run.py gamesave-pc --only 146 --no-captureetl
+```
+
+This standalone regression requires the controller's usual port 15080 listener
+permissions and a free port, but no signed-in Xbox user or game device executable.
+`Utilities\Scripts\tests-build.ps1` builds it with the controller. It checks that:
+
+- connecting a second local process does not rename the first process, and relaunching
+  DeviceA preserves DeviceB's identity;
+- after a Relaunch, the reconnect wait never assigns a session that belongs to another role.
+  Two local processes share `127.0.0.1` and may share an engine, so the IP + engine fallback
+  previously let a relaunched DeviceA role run its commands on the surviving DeviceB process;
+- the launched-device registry rejects exited processes and PIDs reused by another process.
+
+Local lifecycle commands only terminate processes the controller registered: auto-launched
+devices, relaunched devices, and the `--local-app-path` app (registered under the role its
+WebSocket session receives). Each registration records the PID and the process start time, so
+a reused PID is treated as already exited. An untracked device fails explicitly instead of
+terminating unrelated test processes. A device that does not exit within 10 seconds of being
+killed fails `Terminate` and stays registered, so the scenario never continues with it running.
+Scenario 146 additionally exercises actual mixed-engine process termination and relaunch in
+both directions, probing the surviving and replacement processes without Xbox sign-in.
+
+### GRTS cold-download scenarios
+
+Deleting the save override folder alone does not reset GRTS's cached sync metadata. Scenarios
+that need a fresh cloud download must release the active device, uninitialize the game-save
+provider, then use `WaitForGameSaveSync` followed by the controller command
+`DeleteLocalGameSaveData`. Select the exact provider using `scid` plus `saveFolder` or `xuid`,
+rather than choosing the first cached account. Deletion targets only that user/title's **local** GRTS data, never cloud
+data, and fails if the provider is missing, active, unsynced, or reports a failed sync.
+The cold-download scenarios terminate the old process before cache removal and relaunch it
+for the download. Do not call `DeleteSaveRoot` before re-add: it writes `reset-marker.txt`,
+which is a new local edit and can legitimately trigger a conflict instead of a cold download.
+
+The PC component scenarios 04, 60, 62, 75, 86, 98, 111, 118, and 145 use
+`PFLocalUserCreateHandleWithPersistedLocalId` with the harness's prefixed CustomID login,
+following scenario 143. They do not require Xbox account sign-in or `XUserAddAsync`.
+Only scenario 75 also calls `PFAuthenticationLoginWithCustomIDAsync`, because it tests that
+API; the game-save commands use the local user handle, not that standalone entity.
+Xbox-specific authentication coverage belongs in scenarios explicitly testing that integration.
+Scenario 145 is marked `pc-grts: failing`: it still reproduces the GRTS stale-init false
+conflict (AB#64969424), and its assertions are intentionally unchanged.
+
+For entity-auth providers, use `scid` plus the absolute `saveFolder` instead of `xuid`.
+The controller resolves the provider by title and normalized folder, and rejects ambiguous matches
+rather than deleting another account's data. Do not assume the provider identifier is a numeric
+Xbox XUID. `DeleteLocalGameSaveData` requires exactly one of `xuid` or `saveFolder`.
+Scenario 98 passes `scid` and `saveFolder` to its existing `DeleteStorage` action so it deletes
+only that provider's local storage while the title is running, rather than every title's `pgs`
+directory. This destructive recovery action may discard unsynced data. Without `scid` and
+`saveFolder`, `DeleteStorage` keeps its original behavior of deleting every title's `pgs` directory;
+passing only one of them is an error. Unlike a cold-download
+reset, it does not wait for the active session to finalize. `DeleteStorage` is local-only; its
+success does not establish that cloud data was deleted. Scenario 98 therefore asserts that the
+relaunched device recovers its uploaded save from the cloud and that a second device sees the
+same data; it is not coverage for cloud deletion ("delete everywhere", Bug 61136195).
+
+These scenarios still compare downloaded file sizes and hashes. Do not clear the GRTS cache in
+local-only-change/conflict tests, which need to preserve the previous sync baseline.
+
+### Asserting GRTS decisions from its ETW trace
+
+On a PC running GRTS, the controller can check what GRTS decided by reading the local
+`GamingServices` trace. `MarkGrtsEvents` records the current time under a name.
+`AssertGrtsEvents` flushes the trace, decodes it with `Utilities\Scripts\grts-read-etl.py`, and
+keeps the events since a mark (`since`, default `scenarioStart`, set when the scenario begins).
+
+- Every `expect` rule must match between `minCount` (default 1, or 0 when `maxCount` is 0) and
+  `maxCount` events.
+- No `forbid` rule may match.
+- A rule is an event name or a map with `name`, optional `props` (exact, case-insensitive values)
+  and counts.
+- With `waitSeconds`, the trace is read again every 5 s until the expectations hold. A forbidden
+  event fails at once.
+
+```yaml
+- command: MarkGrtsEvents
+  parameters:
+    mark: beforeRestart
+# ...
+- command: AssertGrtsEvents
+  parameters:
+    since: beforeRestart
+    waitSeconds: 30
+    expect:
+      - PFUploadRecoverUpload
+      - name: PFUploadContextComplete
+        maxCount: 1
+    forbid:
+      - PFContextSyncConflictAddedFiles
+```
+
+The trace is shared by every GRTS client on the machine, so pick events that identify the
+decision under test, and filter by `props` (for example `UserId` or `Version`) when another
+title could log the same event.
 
 ### Validating a `.vcxproj` change without building
 

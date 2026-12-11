@@ -324,20 +324,13 @@ static HRESULT PFXPALCallGetFolderWithUiAsync(PFXPALGetFolderContext* context)
         configRequest.flags |= static_cast<uint32_t>(PFXGameSaveConfigRequestInitFlags::InitFlagUseFileLocation);
         configRequest.fileLocation = context->saveFolderOverride;
 
-        // Ensure folder exists before calling GRTS
-        int wideLen = MultiByteToWideChar(CP_UTF8, 0, context->saveFolderOverride, -1, nullptr, 0);
-        std::wstring widePath(static_cast<size_t>(wideLen - 1), L'\0');
-        MultiByteToWideChar(CP_UTF8, 0, context->saveFolderOverride, -1, &widePath[0], wideLen);
-        BOOL created = CreateDirectoryW(widePath.c_str(), nullptr);
-        DWORD lastError = GetLastError();
-        TRACE_INFORMATION("PFXPALCallGetFolderWithUiAsync: CreateDirectoryW('%s') result=%d, lastError=%u", 
-            context->saveFolderOverride, created, lastError);
-
-        if (!created && lastError != ERROR_ALREADY_EXISTS)
+        // The override can include parent directories that do not exist yet.
+        hr = FilePAL::CreatePath(context->saveFolderOverride);
+        if (FAILED(hr))
         {
-            TRACE_WARNING("PFXPALCallGetFolderWithUiAsync: Failed to create directory '%s', error=%u", 
-                context->saveFolderOverride, lastError);
-            return HRESULT_FROM_WIN32(lastError);
+            TRACE_WARNING("PFXPALCallGetFolderWithUiAsync: Failed to create directory '%s', hr=0x%08X",
+                context->saveFolderOverride, hr);
+            return hr;
         }
     }
 
@@ -1452,6 +1445,25 @@ HRESULT GameSaveAPIProviderGRTS::UninitializeAsync(
     RETURN_IF_FAILED(hr);
     PFXPALGameSaveContext* gsContext = static_cast<PFXPALGameSaveContext*>(gsContextPtr);
 
+    // Drop the title's UI callbacks first (in-proc clears them on termination too). GRTS keeps
+    // the bridge trampolines registered, so any UI request that arrives during or after teardown
+    // is answered with Cancel by the trampoline instead of reaching a title that has uninitialized.
+    gsContext->progressCallback.store(nullptr, std::memory_order_release);
+    gsContext->syncFailedCallback.store(nullptr, std::memory_order_release);
+    gsContext->activeDeviceContentionCallback.store(nullptr, std::memory_order_release);
+    gsContext->conflictCallback.store(nullptr, std::memory_order_release);
+    gsContext->outOfStorageCallback.store(nullptr, std::memory_order_release);
+
+    // Unregister the active-device-changed bridge only if the title registered one, so a title
+    // that never used it never calls into that (newer) runtime export here.
+    if (gsContext->activeDeviceChangedCallback.exchange(nullptr, std::memory_order_acq_rel) != nullptr)
+    {
+        HRESULT hrAdc = PFXGameSaveSetActiveDeviceChangedCallback(nullptr, nullptr);
+        TRACE_INFORMATION("GameSaveAPIProviderGRTS::UninitializeAsync: unregistered active-device-changed callback hr=0x%08x", hrAdc);
+    }
+    gsContext->activeDeviceChangedContext.store(nullptr, std::memory_order_relaxed);
+    gsContext->activeDeviceChangedCallbackQueue.store(nullptr, std::memory_order_relaxed);
+
     ULONG usersProcessed = 0;
     {
         // Same invariant as the rest of the slot access: an in-flight AddUser completion runs the
@@ -1509,10 +1521,11 @@ void CALLBACK MyPFXPALGameSaveProgressUiCallback(
     PFLocalUserHandle localUser = PFXPALGetLocalUserFromXUser(requestingUser, &gsContext);
     if (localUser != nullptr)
     {
-        if (gsContext->progressCallback)
+        auto progressCallback = gsContext->progressCallback.load(std::memory_order_acquire);
+        if (progressCallback)
         {
             PFGameSaveFilesSyncState pfSyncState = static_cast<PFGameSaveFilesSyncState>(syncState);
-            gsContext->progressCallback(localUser, pfSyncState, context);
+            progressCallback(localUser, pfSyncState, context);
         }
     }
     else
@@ -1531,17 +1544,21 @@ void CALLBACK MyPFXPALGameSaveSyncFailedUiCallback(
         static_cast<int>(syncState), error);
     PFXPALGameSaveContext* gsContext;
     PFLocalUserHandle localUser = PFXPALGetLocalUserFromXUser(requestingUser, &gsContext);
-    if (localUser != nullptr)
+    auto syncFailedCallback = localUser != nullptr ? gsContext->syncFailedCallback.load(std::memory_order_acquire) : nullptr;
+    if (syncFailedCallback)
     {
-        if (gsContext->syncFailedCallback)
-        {
-            PFGameSaveFilesSyncState pfSyncState = static_cast<PFGameSaveFilesSyncState>(syncState);
-            gsContext->syncFailedCallback(localUser, pfSyncState, error, context);
-        }
+        PFGameSaveFilesSyncState pfSyncState = static_cast<PFGameSaveFilesSyncState>(syncState);
+        syncFailedCallback(localUser, pfSyncState, error, context);
     }
     else
     {
-        TRACE_INFORMATION("MyPFXPALGameSaveSyncFailedUiCallback: local user not found");
+        // GRTS waits for a response to every UI request it delivers here. Dropping the request
+        // leaves the operation pending forever, so answer it on the title's behalf. GRTS then
+        // completes AddUser with the offline save folder, as when the user cancels the stock
+        // sync-failed dialog (PFXPALGetFolderComplete reports offline success).
+        TRACE_WARNING("MyPFXPALGameSaveSyncFailedUiCallback: no title callback (localUser=%p), responding Cancel", localUser);
+        HRESULT hr = PFXGameSaveSetSyncFailedUiResponse(requestingUser, PFXGameSaveSyncFailedUiResponse::Cancel);
+        TRACE_INFORMATION("MyPFXPALGameSaveSyncFailedUiCallback: Cancel response hr=0x%08x", hr);
     }
 }
 
@@ -1564,20 +1581,22 @@ void CALLBACK MyPFXPALGameSaveActiveDeviceContentionUiCallback(
     }
     PFXPALGameSaveContext* gsContext;
     PFLocalUserHandle localUser = PFXPALGetLocalUserFromXUser(requestingUser, &gsContext);
-    if (localUser != nullptr)
+    auto contentionCallback = localUser != nullptr ? gsContext->activeDeviceContentionCallback.load(std::memory_order_acquire) : nullptr;
+    if (contentionCallback)
     {
         PFGameSaveDescriptor pfCurrentLockHolderGameSave = {};
         PFGameSaveDescriptor pfPreviousLockHolderGameSave = {};
-        if (gsContext->activeDeviceContentionCallback)
-        {
-            ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(currentLockHolderGameSave, &pfCurrentLockHolderGameSave);
-            ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(previousLockHolderGameSave, &pfPreviousLockHolderGameSave);
-            gsContext->activeDeviceContentionCallback(localUser, &pfCurrentLockHolderGameSave, &pfPreviousLockHolderGameSave, context);
-        }
+        ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(currentLockHolderGameSave, &pfCurrentLockHolderGameSave);
+        ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(previousLockHolderGameSave, &pfPreviousLockHolderGameSave);
+        contentionCallback(localUser, &pfCurrentLockHolderGameSave, &pfPreviousLockHolderGameSave, context);
     }
     else
     {
-        TRACE_INFORMATION("MyPFXPALGameSaveActiveDeviceContentionUiCallback: local user not found");
+        // See MyPFXPALGameSaveSyncFailedUiCallback: never leave a GRTS UI request unanswered
+        // (in-proc returns E_PF_GAMESAVE_USER_CANCELLED when no contention callback is registered).
+        TRACE_WARNING("MyPFXPALGameSaveActiveDeviceContentionUiCallback: no title callback (localUser=%p), responding Cancel", localUser);
+        HRESULT hr = PFXGameSaveSetActiveDeviceContentionUiResponse(requestingUser, PFXGameSaveActiveDeviceContentionUiResponse::Cancel);
+        TRACE_INFORMATION("MyPFXPALGameSaveActiveDeviceContentionUiCallback: Cancel response hr=0x%08x", hr);
     }
 }
 
@@ -1622,20 +1641,22 @@ void CALLBACK MyPFXPALGameSaveConflictUiCallback(
     }
     PFXPALGameSaveContext* gsContext;
     PFLocalUserHandle localUser = PFXPALGetLocalUserFromXUser(requestingUser, &gsContext);
-    if (localUser != nullptr)
+    auto conflictCallback = localUser != nullptr ? gsContext->conflictCallback.load(std::memory_order_acquire) : nullptr;
+    if (conflictCallback)
     {
         PFGameSaveDescriptor pfLocalGameSave = {};
         PFGameSaveDescriptor pfRemoteGameSave = {};
-        if (gsContext->conflictCallback)
-        {
-            ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(localGameSave, &pfLocalGameSave);
-            ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(remoteGameSave, &pfRemoteGameSave);
-            gsContext->conflictCallback(localUser, &pfLocalGameSave, &pfRemoteGameSave, context);
-        }
+        ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(localGameSave, &pfLocalGameSave);
+        ConvertPFXGameSaveDescriptorToPFGameSaveDescriptor(remoteGameSave, &pfRemoteGameSave);
+        conflictCallback(localUser, &pfLocalGameSave, &pfRemoteGameSave, context);
     }
     else
     {
-        TRACE_INFORMATION("MyPFXPALGameSaveConflictUiCallback: local user not found");
+        // See MyPFXPALGameSaveSyncFailedUiCallback: never leave a GRTS UI request unanswered
+        // (in-proc returns E_PF_GAMESAVE_USER_CANCELLED when no conflict callback is registered).
+        TRACE_WARNING("MyPFXPALGameSaveConflictUiCallback: no title callback (localUser=%p), responding Cancel", localUser);
+        HRESULT hr = PFXGameSaveSetConflictUiResponse(requestingUser, PFXGameSaveConflictUiResponse::Cancel);
+        TRACE_INFORMATION("MyPFXPALGameSaveConflictUiCallback: Cancel response hr=0x%08x", hr);
     }
 }
 
@@ -1677,16 +1698,18 @@ void CALLBACK MyPFXPALGameSaveOutOfStorageUiCallback(
 
     PFXPALGameSaveContext* gsContext;
     PFLocalUserHandle localUser = PFXPALGetLocalUserFromXUser(requestingUser, &gsContext);
-    if (localUser != nullptr)
+    auto outOfStorageCallback = localUser != nullptr ? gsContext->outOfStorageCallback.load(std::memory_order_acquire) : nullptr;
+    if (outOfStorageCallback)
     {
-        if (gsContext->outOfStorageCallback)
-        {
-            gsContext->outOfStorageCallback(localUser, requiredBytes, context);
-        }
+        outOfStorageCallback(localUser, requiredBytes, context);
     }
     else
     {
-        TRACE_INFORMATION("MyPFXPALGameSaveOutOfStorageUiCallback: local user not found");
+        // See MyPFXPALGameSaveSyncFailedUiCallback: never leave a GRTS UI request unanswered
+        // (in-proc fails with E_PF_GAMESAVE_DISK_FULL when no out-of-storage callback is registered).
+        TRACE_WARNING("MyPFXPALGameSaveOutOfStorageUiCallback: no title callback (localUser=%p), responding Cancel", localUser);
+        HRESULT hr = PFXGameSaveSetOutOfStorageUiResponse(requestingUser, PFXGameSaveOutOfStorageUiResponse::Cancel);
+        TRACE_INFORMATION("MyPFXPALGameSaveOutOfStorageUiCallback: Cancel response hr=0x%08x", hr);
     }
 }
 
@@ -1705,11 +1728,11 @@ HRESULT GameSaveAPIProviderGRTS::SetUiCallbacks(
     void* context = nullptr;
     RETURN_IF_FAILED(PFPlatformGetGameSaveContext(&context));
     PFXPALGameSaveContext* gsContext = static_cast<PFXPALGameSaveContext*>(context);
-    gsContext->progressCallback = callbacks->progressCallback;
-    gsContext->syncFailedCallback = callbacks->syncFailedCallback;
-    gsContext->activeDeviceContentionCallback = callbacks->activeDeviceContentionCallback;
-    gsContext->conflictCallback = callbacks->conflictCallback;
-    gsContext->outOfStorageCallback = callbacks->outOfStorageCallback;
+    gsContext->progressCallback.store(callbacks->progressCallback, std::memory_order_release);
+    gsContext->syncFailedCallback.store(callbacks->syncFailedCallback, std::memory_order_release);
+    gsContext->activeDeviceContentionCallback.store(callbacks->activeDeviceContentionCallback, std::memory_order_release);
+    gsContext->conflictCallback.store(callbacks->conflictCallback, std::memory_order_release);
+    gsContext->outOfStorageCallback.store(callbacks->outOfStorageCallback, std::memory_order_release);
 
     // Set PAL callbacks that will translate from PFX data to PF data and call the title's callbacks
     PFXGameSaveUiCallbacks pfxcallbacks = {};

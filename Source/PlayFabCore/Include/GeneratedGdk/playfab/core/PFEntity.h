@@ -112,7 +112,7 @@ PF_API PFEntityGetEntityTokenResult(
 
 #if HC_PLATFORM == HC_PLATFORM_GDK || HC_PLATFORM == HC_PLATFORM_MAC || HC_PLATFORM == HC_PLATFORM_LINUX
 /// <summary>
-/// Gets the size of the buffer needed to hold the PlayFab secretKey. Will fail with E_PF_NOSECRETKEY if there is no 
+/// Gets the size of the buffer needed to hold the PlayFab secretKey. Will fail with E_PF_NOSECRETKEY if there is no
 /// Secret Key associated with the provided Entity.
 /// </summary>
 /// <param name="handle">Entity handle.</param>
@@ -124,7 +124,7 @@ PF_API PFEntityGetSecretKeySize(
 ) noexcept;
 
 /// <summary>
-/// Gets the PlayFab secretKey associated with a title Entity. Will fail with E_PF_NOSECRETKEY if there is no Secret 
+/// Gets the PlayFab secretKey associated with a title Entity. Will fail with E_PF_NOSECRETKEY if there is no Secret
 /// Key associated with the provided Entity.
 /// </summary>
 /// <param name="handle">Entity handle.</param>

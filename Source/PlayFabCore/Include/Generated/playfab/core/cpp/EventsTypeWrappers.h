@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDeleteDataConnectionRequestWrapper& operator=(PFEventsDeleteDataConnectionRequestWrapper src) 
+    PFEventsDeleteDataConnectionRequestWrapper& operator=(PFEventsDeleteDataConnectionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -148,7 +148,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsGetDataConnectionRequestWrapper& operator=(PFEventsGetDataConnectionRequestWrapper src) 
+    PFEventsGetDataConnectionRequestWrapper& operator=(PFEventsGetDataConnectionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -230,7 +230,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionAzureBlobSettingsWrapper& operator=(PFEventsDataConnectionAzureBlobSettingsWrapper src) 
+    PFEventsDataConnectionAzureBlobSettingsWrapper& operator=(PFEventsDataConnectionAzureBlobSettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -325,7 +325,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionAzureDataExplorerSettingsWrapper& operator=(PFEventsDataConnectionAzureDataExplorerSettingsWrapper src) 
+    PFEventsDataConnectionAzureDataExplorerSettingsWrapper& operator=(PFEventsDataConnectionAzureDataExplorerSettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -420,7 +420,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionFabricKQLSettingsWrapper& operator=(PFEventsDataConnectionFabricKQLSettingsWrapper src) 
+    PFEventsDataConnectionFabricKQLSettingsWrapper& operator=(PFEventsDataConnectionFabricKQLSettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -515,7 +515,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionSettingsWrapper& operator=(PFEventsDataConnectionSettingsWrapper src) 
+    PFEventsDataConnectionSettingsWrapper& operator=(PFEventsDataConnectionSettingsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -611,7 +611,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionStatusDetailsWrapper& operator=(PFEventsDataConnectionStatusDetailsWrapper src) 
+    PFEventsDataConnectionStatusDetailsWrapper& operator=(PFEventsDataConnectionStatusDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -720,7 +720,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsDataConnectionDetailsWrapper& operator=(PFEventsDataConnectionDetailsWrapper src) 
+    PFEventsDataConnectionDetailsWrapper& operator=(PFEventsDataConnectionDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -833,7 +833,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsGetDataConnectionResponseWrapper& operator=(PFEventsGetDataConnectionResponseWrapper src) 
+    PFEventsGetDataConnectionResponseWrapper& operator=(PFEventsGetDataConnectionResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -898,7 +898,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsListDataConnectionsRequestWrapper& operator=(PFEventsListDataConnectionsRequestWrapper src) 
+    PFEventsListDataConnectionsRequestWrapper& operator=(PFEventsListDataConnectionsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -964,7 +964,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsListDataConnectionsResponseWrapper& operator=(PFEventsListDataConnectionsResponseWrapper src) 
+    PFEventsListDataConnectionsResponseWrapper& operator=(PFEventsListDataConnectionsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1032,7 +1032,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsSetDataConnectionRequestWrapper& operator=(PFEventsSetDataConnectionRequestWrapper src) 
+    PFEventsSetDataConnectionRequestWrapper& operator=(PFEventsSetDataConnectionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1146,7 +1146,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsSetDataConnectionResponseWrapper& operator=(PFEventsSetDataConnectionResponseWrapper src) 
+    PFEventsSetDataConnectionResponseWrapper& operator=(PFEventsSetDataConnectionResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1212,7 +1212,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsSetDataConnectionActiveRequestWrapper& operator=(PFEventsSetDataConnectionActiveRequestWrapper src) 
+    PFEventsSetDataConnectionActiveRequestWrapper& operator=(PFEventsSetDataConnectionActiveRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1302,7 +1302,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsSetDataConnectionActiveResponseWrapper& operator=(PFEventsSetDataConnectionActiveResponseWrapper src) 
+    PFEventsSetDataConnectionActiveResponseWrapper& operator=(PFEventsSetDataConnectionActiveResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1384,7 +1384,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsEventContentsWrapper& operator=(PFEventsEventContentsWrapper src) 
+    PFEventsEventContentsWrapper& operator=(PFEventsEventContentsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1549,7 +1549,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsWriteEventsRequestWrapper& operator=(PFEventsWriteEventsRequestWrapper src) 
+    PFEventsWriteEventsRequestWrapper& operator=(PFEventsWriteEventsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1630,7 +1630,7 @@ public:
         swap(*this, src);
     }
 
-    PFEventsWriteEventsResponseWrapper& operator=(PFEventsWriteEventsResponseWrapper src) 
+    PFEventsWriteEventsResponseWrapper& operator=(PFEventsWriteEventsResponseWrapper src)
     {
         swap(*this, src);
         return *this;

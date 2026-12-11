@@ -33,6 +33,7 @@ void DownloadStep::Reset()
     m_currentUncompressedSizeBytes = 0;
     m_totalCompressedSizeBytes = 0;
     m_currentCompressedSizeBytes = 0;
+    m_requiredDownloadBytes = 0;
     m_linkRefreshVersion = 0;
     m_lastFailureExpiredLink = false;
     m_linkRefreshInFlight = false;
@@ -160,13 +161,43 @@ bool IsDiskFullError(HRESULT hr) noexcept
     return hr == kDiskFull || hr == kHandleDiskFull || hr == E_PF_GAMESAVE_DISK_FULL;
 }
 
-// Every zip is staged in the cloudsync folder before any of them is extracted, and each is deleted
-// only after its own extraction, so at the peak the disk holds all the compressed bytes alongside
-// the extracted ones. Checking the uncompressed size alone let the pre-flight pass on a disk that
-// was guaranteed to fill during extraction.
-uint64_t ComputeRequiredDownloadBytes(uint64_t totalUncompressedSizeBytes, uint64_t totalCompressedSizeBytes) noexcept
+// Every bundle is staged in the cloudsync folder before any is extracted, and each zip is deleted right
+// after its own extraction. So the disk peaks while one bundle is being extracted beside the zips that
+// are still staged: all the staged bytes plus the bundles extracted so far, less the zips already
+// deleted. Bundles hold at most 64 MB of input, so for an incompressible save the peak is about the
+// save size plus one bundle. Requiring the uncompressed + compressed sum asked twice that and showed
+// the out-of-storage prompt on a device with room for the download. A single bundle still needs both.
+// A "none" or "gzip" entry is the file itself (gzip is decoded by the HTTP layer, so it lands at its
+// uncompressed size), and is moved into place rather than extracted.
+uint64_t ComputeRequiredDownloadBytes(_In_ const SharedPtr<FileFolderSet>& remoteFileFolderSet) noexcept
 {
-    return totalUncompressedSizeBytes + totalCompressedSizeBytes;
+    const Vector<size_t>& remoteFileIndexToDownload = remoteFileFolderSet->GetCompressedFilesToDownload();
+    const Vector<CompressedFile>& compressedFiles = remoteFileFolderSet->GetCompressedFiles();
+
+    uint64_t level = 0;
+    for (size_t index : remoteFileIndexToDownload)
+    {
+        const CompressedFile& file = compressedFiles[index];
+        if (!file.hasDownloadedLocally)
+        {
+            level += file.compression == CompressionType::Zip ?
+                file.compressedSizeBytes :
+                (std::max)(file.compressedSizeBytes, file.uncompressedSizeBytes);
+        }
+    }
+
+    uint64_t peak = level;
+    for (size_t index : remoteFileIndexToDownload)
+    {
+        const CompressedFile& file = compressedFiles[index];
+        if (!file.hasDownloadedLocally && file.compression == CompressionType::Zip)
+        {
+            level += file.uncompressedSizeBytes;
+            peak = (std::max)(peak, level);
+            level -= file.compressedSizeBytes;
+        }
+    }
+    return peak;
 }
 
 } // anonymous namespace
@@ -279,7 +310,8 @@ HRESULT DownloadStep::Download(
             Result<uint64_t> availableStorageResult = FilePAL::GetAvailableStorageSize(saveFolder);
             RETURN_IF_FAILED(availableStorageResult.hr);
 
-            const uint64_t requiredBytes = ComputeRequiredDownloadBytes(m_totalUncompressedSizeBytes, m_totalCompressedSizeBytes);
+            const uint64_t requiredBytes = ComputeRequiredDownloadBytes(remoteFileFolderSet);
+            m_requiredDownloadBytes = requiredBytes;
             if (GetForceOutOfStorageError() ||
                 availableStorageResult.Payload() < requiredBytes)
             {
@@ -361,7 +393,7 @@ HRESULT DownloadStep::Download(
                                 // condition, not a sync failure: SyncFailed offers Retry/UseOffline,
                                 // neither of which helps a player who needs to free space.
                                 TRACE_WARNING("[GAME SAVE] DownloadStep: disk full while downloading %s (hr=0x%08X)", remoteCompressedFile.fileName.c_str(), result.hr);
-                                EnterOutOfStorage(task, uiCallbackManager, ComputeRequiredDownloadBytes(m_totalUncompressedSizeBytes, m_totalCompressedSizeBytes));
+                                EnterOutOfStorage(task, uiCallbackManager, m_requiredDownloadBytes);
                                 return;
                             }
                             m_lastFailureExpiredLink = result.hr == HttpStatusToHR(403);
@@ -499,7 +531,7 @@ HRESULT DownloadStep::Download(
                             // Retry re-enters QueryStorage, which re-checks space and re-downloads
                             // (this zip was already deleted by UncompressFile).
                             TRACE_WARNING("[GAME SAVE] DownloadStep: disk full while extracting %s (hr=0x%08X)", remoteCompressedFile.fileName.c_str(), hr);
-                            EnterOutOfStorage(task, uiCallbackManager, ComputeRequiredDownloadBytes(m_totalUncompressedSizeBytes, m_totalCompressedSizeBytes));
+                            EnterOutOfStorage(task, uiCallbackManager, m_requiredDownloadBytes);
                             return S_OK;
                         }
                         this->m_failureHR = hr;

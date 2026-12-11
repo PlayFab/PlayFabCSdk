@@ -74,7 +74,7 @@ PF_API PFServicesInitialize(
 /// <param name="async">XAsyncBlock for the async operation.</param>
 /// <returns>Result code for this API operation.</returns>
 /// <remarks>
-/// This will internally call PFUninitializeAsync() if PFServicesInitialize() needed 
+/// This will internally call PFUninitializeAsync() if PFServicesInitialize() needed
 /// to call PFInitialize() interally.
 /// Asynchronous result returned via XAsyncGetStatus.</remarks>
 PF_API PFServicesUninitializeAsync(

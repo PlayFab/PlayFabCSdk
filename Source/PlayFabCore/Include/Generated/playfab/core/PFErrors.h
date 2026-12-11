@@ -633,6 +633,7 @@ extern "C"
 #define E_PF_IP_ADDRESS_NOT_FOUND                                               MAKE_E_HC(0x57dfL) // 0x892357df
 #define E_PF_PSN_NEXT_GEN_NOT_CONFIGURED_FOR_TITLE                              MAKE_E_HC(0x57e0L) // 0x892357e0
 #define E_PF_INVALID_NINTENDO_ISSUER                                            MAKE_E_HC(0x57e1L) // 0x892357e1
+#define E_PF_NAMESPACE_HAS_AUTOMATION                                           MAKE_E_HC(0x57ecL) // 0x892357ec
 #define E_PF_MATCHMAKING_ENTITY_INVALID                                         MAKE_E_HC(0x5646L) // 0x89235646
 #define E_PF_MATCHMAKING_PLAYER_ATTRIBUTES_INVALID                              MAKE_E_HC(0x5647L) // 0x89235647
 #define E_PF_MATCHMAKING_QUEUE_NOT_FOUND                                        MAKE_E_HC(0x5648L) // 0x89235648
@@ -953,6 +954,8 @@ extern "C"
 #define E_PF_GAME_SAVE_ALREADY_AUTO_ROLLED_BACK                                 MAKE_E_HC(0x57e8L) // 0x892357e8
 #define E_PF_GAME_SAVE_MANIFEST_NOT_ELIGIBLE_FOR_RESTORE                        MAKE_E_HC(0x57e9L) // 0x892357e9
 #define E_PF_GAME_SAVE_MANIFEST_ARCHIVED                                        MAKE_E_HC(0x57eaL) // 0x892357ea
+#define E_PF_GAME_SAVE_FILE_NOT_IN_MANIFEST                                     MAKE_E_HC(0x57edL) // 0x892357ed
+#define E_PF_GAME_SAVE_MULTIPLE_WORKSPACES_CANNOT_BE_DISABLED                   MAKE_E_HC(0x57eeL) // 0x892357ee
 #define E_PF_STATE_SHARE_FORBIDDEN                                              MAKE_E_HC(0x5769L) // 0x89235769
 #define E_PF_STATE_SHARE_TITLE_NOT_IN_FLIGHT                                    MAKE_E_HC(0x576aL) // 0x8923576a
 #define E_PF_STATE_SHARE_STATE_NOT_FOUND                                        MAKE_E_HC(0x5723L) // 0x89235723

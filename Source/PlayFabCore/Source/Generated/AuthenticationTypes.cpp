@@ -649,6 +649,21 @@ JsonValue ServerLoginWithIOSDeviceIDRequest::ToJson(const PFAuthenticationServer
     return output;
 }
 
+JsonValue ServerLoginWithNintendoServiceAccountRequest::ToJson() const
+{
+    return ServerLoginWithNintendoServiceAccountRequest::ToJson(this->Model());
+}
+
+JsonValue ServerLoginWithNintendoServiceAccountRequest::ToJson(const PFAuthenticationServerLoginWithNintendoServiceAccountRequest& input)
+{
+    JsonValue output = JsonValue::object();
+    JsonUtils::ObjectAddMember(output, "CreateAccount", input.createAccount);
+    JsonUtils::ObjectAddMemberDictionary(output, "CustomTags", input.customTags, input.customTagsCount);
+    JsonUtils::ObjectAddMember(output, "IdentityToken", input.identityToken);
+    JsonUtils::ObjectAddMember<GetPlayerCombinedInfoRequestParams>(output, "InfoRequestParameters", input.infoRequestParameters);
+    return output;
+}
+
 JsonValue ServerLoginWithPSNRequest::ToJson() const
 {
     return ServerLoginWithPSNRequest::ToJson(this->Model());

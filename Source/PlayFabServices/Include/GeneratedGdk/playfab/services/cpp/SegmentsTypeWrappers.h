@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetSegmentResultWrapper& operator=(PFSegmentsGetSegmentResultWrapper src) 
+    PFSegmentsGetSegmentResultWrapper& operator=(PFSegmentsGetSegmentResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -138,7 +138,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetPlayerSegmentsResultWrapper& operator=(PFSegmentsGetPlayerSegmentsResultWrapper src) 
+    PFSegmentsGetPlayerSegmentsResultWrapper& operator=(PFSegmentsGetPlayerSegmentsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -206,7 +206,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetPlayerTagsRequestWrapper& operator=(PFSegmentsGetPlayerTagsRequestWrapper src) 
+    PFSegmentsGetPlayerTagsRequestWrapper& operator=(PFSegmentsGetPlayerTagsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -301,7 +301,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetPlayerTagsResultWrapper& operator=(PFSegmentsGetPlayerTagsResultWrapper src) 
+    PFSegmentsGetPlayerTagsResultWrapper& operator=(PFSegmentsGetPlayerTagsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -383,7 +383,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsAddPlayerTagRequestWrapper& operator=(PFSegmentsAddPlayerTagRequestWrapper src) 
+    PFSegmentsAddPlayerTagRequestWrapper& operator=(PFSegmentsAddPlayerTagRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -477,7 +477,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetAllSegmentsResultWrapper& operator=(PFSegmentsGetAllSegmentsResultWrapper src) 
+    PFSegmentsGetAllSegmentsResultWrapper& operator=(PFSegmentsGetAllSegmentsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -544,7 +544,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsGetPlayersSegmentsRequestWrapper& operator=(PFSegmentsGetPlayersSegmentsRequestWrapper src) 
+    PFSegmentsGetPlayersSegmentsRequestWrapper& operator=(PFSegmentsGetPlayersSegmentsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -626,7 +626,7 @@ public:
         swap(*this, src);
     }
 
-    PFSegmentsRemovePlayerTagRequestWrapper& operator=(PFSegmentsRemovePlayerTagRequestWrapper src) 
+    PFSegmentsRemovePlayerTagRequestWrapper& operator=(PFSegmentsRemovePlayerTagRequestWrapper src)
     {
         swap(*this, src);
         return *this;

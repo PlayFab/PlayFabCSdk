@@ -49,7 +49,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithAndroidDeviceIDRequestWrapper& operator=(PFAuthenticationLoginWithAndroidDeviceIDRequestWrapper src) 
+    PFAuthenticationLoginWithAndroidDeviceIDRequestWrapper& operator=(PFAuthenticationLoginWithAndroidDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -242,7 +242,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginResultWrapper& operator=(PFAuthenticationLoginResultWrapper src) 
+    PFAuthenticationLoginResultWrapper& operator=(PFAuthenticationLoginResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -376,7 +376,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithAppleRequestWrapper& operator=(PFAuthenticationLoginWithAppleRequestWrapper src) 
+    PFAuthenticationLoginWithAppleRequestWrapper& operator=(PFAuthenticationLoginWithAppleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -497,7 +497,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithBattleNetRequestWrapper& operator=(PFAuthenticationLoginWithBattleNetRequestWrapper src) 
+    PFAuthenticationLoginWithBattleNetRequestWrapper& operator=(PFAuthenticationLoginWithBattleNetRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -618,7 +618,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithCustomIDRequestWrapper& operator=(PFAuthenticationLoginWithCustomIDRequestWrapper src) 
+    PFAuthenticationLoginWithCustomIDRequestWrapper& operator=(PFAuthenticationLoginWithCustomIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -739,7 +739,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithEmailAddressRequestWrapper& operator=(PFAuthenticationLoginWithEmailAddressRequestWrapper src) 
+    PFAuthenticationLoginWithEmailAddressRequestWrapper& operator=(PFAuthenticationLoginWithEmailAddressRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -851,7 +851,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithFacebookRequestWrapper& operator=(PFAuthenticationLoginWithFacebookRequestWrapper src) 
+    PFAuthenticationLoginWithFacebookRequestWrapper& operator=(PFAuthenticationLoginWithFacebookRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -986,7 +986,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithFacebookInstantGamesIdRequestWrapper& operator=(PFAuthenticationLoginWithFacebookInstantGamesIdRequestWrapper src) 
+    PFAuthenticationLoginWithFacebookInstantGamesIdRequestWrapper& operator=(PFAuthenticationLoginWithFacebookInstantGamesIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1111,7 +1111,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithGameCenterRequestWrapper& operator=(PFAuthenticationLoginWithGameCenterRequestWrapper src) 
+    PFAuthenticationLoginWithGameCenterRequestWrapper& operator=(PFAuthenticationLoginWithGameCenterRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1289,7 +1289,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithGoogleAccountRequestWrapper& operator=(PFAuthenticationLoginWithGoogleAccountRequestWrapper src) 
+    PFAuthenticationLoginWithGoogleAccountRequestWrapper& operator=(PFAuthenticationLoginWithGoogleAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1424,7 +1424,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithGooglePlayGamesServicesRequestWrapper& operator=(PFAuthenticationLoginWithGooglePlayGamesServicesRequestWrapper src) 
+    PFAuthenticationLoginWithGooglePlayGamesServicesRequestWrapper& operator=(PFAuthenticationLoginWithGooglePlayGamesServicesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1547,7 +1547,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithIOSDeviceIDRequestWrapper& operator=(PFAuthenticationLoginWithIOSDeviceIDRequestWrapper src) 
+    PFAuthenticationLoginWithIOSDeviceIDRequestWrapper& operator=(PFAuthenticationLoginWithIOSDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1697,7 +1697,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithKongregateRequestWrapper& operator=(PFAuthenticationLoginWithKongregateRequestWrapper src) 
+    PFAuthenticationLoginWithKongregateRequestWrapper& operator=(PFAuthenticationLoginWithKongregateRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1832,7 +1832,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithNintendoServiceAccountRequestWrapper& operator=(PFAuthenticationLoginWithNintendoServiceAccountRequestWrapper src) 
+    PFAuthenticationLoginWithNintendoServiceAccountRequestWrapper& operator=(PFAuthenticationLoginWithNintendoServiceAccountRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1953,7 +1953,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithNintendoSwitchDeviceIdRequestWrapper& operator=(PFAuthenticationLoginWithNintendoSwitchDeviceIdRequestWrapper src) 
+    PFAuthenticationLoginWithNintendoSwitchDeviceIdRequestWrapper& operator=(PFAuthenticationLoginWithNintendoSwitchDeviceIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2075,7 +2075,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithOpenIdConnectRequestWrapper& operator=(PFAuthenticationLoginWithOpenIdConnectRequestWrapper src) 
+    PFAuthenticationLoginWithOpenIdConnectRequestWrapper& operator=(PFAuthenticationLoginWithOpenIdConnectRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2210,7 +2210,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithPlayFabRequestWrapper& operator=(PFAuthenticationLoginWithPlayFabRequestWrapper src) 
+    PFAuthenticationLoginWithPlayFabRequestWrapper& operator=(PFAuthenticationLoginWithPlayFabRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2324,7 +2324,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithPSNRequestWrapper& operator=(PFAuthenticationLoginWithPSNRequestWrapper src) 
+    PFAuthenticationLoginWithPSNRequestWrapper& operator=(PFAuthenticationLoginWithPSNRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2488,7 +2488,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithSteamRequestWrapper& operator=(PFAuthenticationLoginWithSteamRequestWrapper src) 
+    PFAuthenticationLoginWithSteamRequestWrapper& operator=(PFAuthenticationLoginWithSteamRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2623,7 +2623,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithTwitchRequestWrapper& operator=(PFAuthenticationLoginWithTwitchRequestWrapper src) 
+    PFAuthenticationLoginWithTwitchRequestWrapper& operator=(PFAuthenticationLoginWithTwitchRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2744,7 +2744,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithXboxRequestWrapper& operator=(PFAuthenticationLoginWithXboxRequestWrapper src) 
+    PFAuthenticationLoginWithXboxRequestWrapper& operator=(PFAuthenticationLoginWithXboxRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2871,7 +2871,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationRegisterPlayFabUserRequestWrapper& operator=(PFAuthenticationRegisterPlayFabUserRequestWrapper src) 
+    PFAuthenticationRegisterPlayFabUserRequestWrapper& operator=(PFAuthenticationRegisterPlayFabUserRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3065,7 +3065,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationRegisterPlayFabUserResultWrapper& operator=(PFAuthenticationRegisterPlayFabUserResultWrapper src) 
+    PFAuthenticationRegisterPlayFabUserResultWrapper& operator=(PFAuthenticationRegisterPlayFabUserResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3162,7 +3162,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithAndroidDeviceIDRequestWrapper& operator=(PFAuthenticationServerLoginWithAndroidDeviceIDRequestWrapper src) 
+    PFAuthenticationServerLoginWithAndroidDeviceIDRequestWrapper& operator=(PFAuthenticationServerLoginWithAndroidDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3296,7 +3296,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithBattleNetRequestWrapper& operator=(PFAuthenticationServerLoginWithBattleNetRequestWrapper src) 
+    PFAuthenticationServerLoginWithBattleNetRequestWrapper& operator=(PFAuthenticationServerLoginWithBattleNetRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3402,7 +3402,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithCustomIDRequestWrapper& operator=(PFAuthenticationServerLoginWithCustomIDRequestWrapper src) 
+    PFAuthenticationServerLoginWithCustomIDRequestWrapper& operator=(PFAuthenticationServerLoginWithCustomIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3510,7 +3510,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithIOSDeviceIDRequestWrapper& operator=(PFAuthenticationServerLoginWithIOSDeviceIDRequestWrapper src) 
+    PFAuthenticationServerLoginWithIOSDeviceIDRequestWrapper& operator=(PFAuthenticationServerLoginWithIOSDeviceIDRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3615,6 +3615,112 @@ private:
 };
 
 template<template<typename AllocT> class Alloc = std::allocator>
+class PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper : public ModelWrapper<PFAuthenticationServerLoginWithNintendoServiceAccountRequest, Alloc>
+{
+public:
+    using ModelType = PFAuthenticationServerLoginWithNintendoServiceAccountRequest;
+    using String = typename std::basic_string<char, std::char_traits<char>, Alloc<char>>;
+    template<typename T> using Vector = typename std::vector<T, Alloc<T>>;
+
+    PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper() = default;
+
+    PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper(const PFAuthenticationServerLoginWithNintendoServiceAccountRequest& model) :
+        ModelWrapper<PFAuthenticationServerLoginWithNintendoServiceAccountRequest, Alloc>{ model },
+        m_customTags{ model.customTags, model.customTags + model.customTagsCount },
+        m_identityToken{ SafeString(model.identityToken) },
+        m_infoRequestParameters{ model.infoRequestParameters ? std::optional<PFGetPlayerCombinedInfoRequestParamsWrapper<Alloc>>{ *model.infoRequestParameters } : std::nullopt }
+    {
+        SetModelPointers();
+    }
+
+    PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper(const PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper& src) :
+        PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper{ src.Model() }
+    {
+    }
+
+    PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper(PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper&& src) :
+        PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper{}
+    {
+        swap(*this, src);
+    }
+
+    PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper& operator=(PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper src)
+    {
+        swap(*this, src);
+        return *this;
+    }
+
+    virtual ~PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper() = default;
+
+    friend void swap(PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper& lhs, PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper& rhs)
+    {
+        using std::swap;
+        swap(lhs.m_model, rhs.m_model);
+        swap(lhs.m_customTags, rhs.m_customTags);
+        swap(lhs.m_identityToken, rhs.m_identityToken);
+        swap(lhs.m_infoRequestParameters, rhs.m_infoRequestParameters);
+        lhs.SetModelPointers();
+        rhs.SetModelPointers();
+    }
+
+    bool GetCreateAccount() const
+    {
+        return this->m_model.createAccount;
+    }
+
+    void SetCreateAccount(bool value)
+    {
+        this->m_model.createAccount = value;
+    }
+
+    StringDictionaryEntryVector<Alloc> const& GetCustomTags() const
+    {
+        return m_customTags;
+    }
+
+    void SetCustomTags(StringDictionaryEntryVector<Alloc> value)
+    {
+        m_customTags = std::move(value);
+        this->m_model.customTags =  m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.customTagsCount =  static_cast<uint32_t>(m_customTags.size());
+    }
+
+    String const& GetIdentityToken() const
+    {
+        return m_identityToken;
+    }
+
+    void SetIdentityToken(String value)
+    {
+        m_identityToken = std::move(value);
+        this->m_model.identityToken =  m_identityToken.empty() ? nullptr : m_identityToken.data();
+    }
+
+    std::optional<PFGetPlayerCombinedInfoRequestParamsWrapper<Alloc>> const& GetInfoRequestParameters() const
+    {
+        return m_infoRequestParameters;
+    }
+
+    void SetInfoRequestParameters(std::optional<PFGetPlayerCombinedInfoRequestParamsWrapper<Alloc>> value)
+    {
+        m_infoRequestParameters = std::move(value);
+        this->m_model.infoRequestParameters = m_infoRequestParameters ? &m_infoRequestParameters->Model() : nullptr;
+    }
+
+private:
+    void SetModelPointers()
+    {
+        this->m_model.customTags = m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.identityToken = m_identityToken.empty() ? nullptr : m_identityToken.data();
+        this->m_model.infoRequestParameters = m_infoRequestParameters ?  &m_infoRequestParameters->Model() : nullptr;
+    }
+
+    StringDictionaryEntryVector<Alloc> m_customTags;
+    String m_identityToken;
+    std::optional<PFGetPlayerCombinedInfoRequestParamsWrapper<Alloc>> m_infoRequestParameters;
+};
+
+template<template<typename AllocT> class Alloc = std::allocator>
 class PFAuthenticationServerLoginWithPSNRequestWrapper : public ModelWrapper<PFAuthenticationServerLoginWithPSNRequest, Alloc>
 {
 public:
@@ -3647,7 +3753,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithPSNRequestWrapper& operator=(PFAuthenticationServerLoginWithPSNRequestWrapper src) 
+    PFAuthenticationServerLoginWithPSNRequestWrapper& operator=(PFAuthenticationServerLoginWithPSNRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3796,7 +3902,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithServerCustomIdRequestWrapper& operator=(PFAuthenticationLoginWithServerCustomIdRequestWrapper src) 
+    PFAuthenticationLoginWithServerCustomIdRequestWrapper& operator=(PFAuthenticationLoginWithServerCustomIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3916,7 +4022,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithSteamIdRequestWrapper& operator=(PFAuthenticationLoginWithSteamIdRequestWrapper src) 
+    PFAuthenticationLoginWithSteamIdRequestWrapper& operator=(PFAuthenticationLoginWithSteamIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4024,7 +4130,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithTwitchRequestWrapper& operator=(PFAuthenticationServerLoginWithTwitchRequestWrapper src) 
+    PFAuthenticationServerLoginWithTwitchRequestWrapper& operator=(PFAuthenticationServerLoginWithTwitchRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4158,7 +4264,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationServerLoginWithXboxRequestWrapper& operator=(PFAuthenticationServerLoginWithXboxRequestWrapper src) 
+    PFAuthenticationServerLoginWithXboxRequestWrapper& operator=(PFAuthenticationServerLoginWithXboxRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4265,7 +4371,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationLoginWithXboxIdRequestWrapper& operator=(PFAuthenticationLoginWithXboxIdRequestWrapper src) 
+    PFAuthenticationLoginWithXboxIdRequestWrapper& operator=(PFAuthenticationLoginWithXboxIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4384,7 +4490,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationAuthenticateCustomIdRequestWrapper& operator=(PFAuthenticationAuthenticateCustomIdRequestWrapper src) 
+    PFAuthenticationAuthenticateCustomIdRequestWrapper& operator=(PFAuthenticationAuthenticateCustomIdRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4466,7 +4572,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationEntityTokenResponseWrapper& operator=(PFAuthenticationEntityTokenResponseWrapper src) 
+    PFAuthenticationEntityTokenResponseWrapper& operator=(PFAuthenticationEntityTokenResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4559,7 +4665,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationAuthenticateCustomIdResultWrapper& operator=(PFAuthenticationAuthenticateCustomIdResultWrapper src) 
+    PFAuthenticationAuthenticateCustomIdResultWrapper& operator=(PFAuthenticationAuthenticateCustomIdResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4635,7 +4741,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationDeleteRequestWrapper& operator=(PFAuthenticationDeleteRequestWrapper src) 
+    PFAuthenticationDeleteRequestWrapper& operator=(PFAuthenticationDeleteRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4715,7 +4821,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationGetEntityRequestWrapper& operator=(PFAuthenticationGetEntityRequestWrapper src) 
+    PFAuthenticationGetEntityRequestWrapper& operator=(PFAuthenticationGetEntityRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4782,7 +4888,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationValidateEntityTokenRequestWrapper& operator=(PFAuthenticationValidateEntityTokenRequestWrapper src) 
+    PFAuthenticationValidateEntityTokenRequestWrapper& operator=(PFAuthenticationValidateEntityTokenRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4866,7 +4972,7 @@ public:
         swap(*this, src);
     }
 
-    PFAuthenticationValidateEntityTokenResponseWrapper& operator=(PFAuthenticationValidateEntityTokenResponseWrapper src) 
+    PFAuthenticationValidateEntityTokenResponseWrapper& operator=(PFAuthenticationValidateEntityTokenResponseWrapper src)
     {
         swap(*this, src);
         return *this;

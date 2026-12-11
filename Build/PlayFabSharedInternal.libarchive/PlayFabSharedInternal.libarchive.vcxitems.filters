@@ -381,7 +381,7 @@
     <ClCompile Include="$(PlayFabVCPKGInstalledDir)\libarchive\archive_write_set_format_xar.c">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="$(PlayFabVCPKGInstalledDir)\libarchive\archive_write_set_format_zip.c">
+    <ClCompile Include="$(libarchiveConfigInclude)\archive_write_set_format_zip_utc.c">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="$(PlayFabVCPKGInstalledDir)\libarchive\archive_write_set_options.c">

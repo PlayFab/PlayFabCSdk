@@ -467,17 +467,28 @@ const FileDetail* FileFolderSet::GetThumbnail() const
 
 const CompressedFile* FileFolderSet::GetThumbnailFromCompressedList(const String& version) const
 {
-    String thumbnailName = FormatString("pfthumbnail_%s.png", version.c_str());
+    // The thumbnail is uploaded as its own "none" entry. PlayFab.C in-proc names it
+    // "pfthumbnail_<version>.png"; the Gaming Runtime (GRTS) engine names it
+    // "pfthumbnail-<version>.png". An unchanged thumbnail is carried forward under the name of the
+    // version that uploaded it, so fall back to any thumbnail entry when the exact name is absent.
+    String inprocName = FormatString("pfthumbnail_%s.png", version.c_str());
+    String grtsName = FormatString("pfthumbnail-%s.png", version.c_str());
+    const CompressedFile* anyThumbnail = nullptr;
 
     for (const CompressedFile& file : m_compressedFiles)
     {
-        if (file.fileName == thumbnailName)
+        if (file.fileName == inprocName || file.fileName == grtsName)
         {
             return &file;
         }
+        if (anyThumbnail == nullptr &&
+            (file.fileName.rfind("pfthumbnail_", 0) == 0 || file.fileName.rfind("pfthumbnail-", 0) == 0))
+        {
+            anyThumbnail = &file;
+        }
     }
 
-    return nullptr;
+    return anyThumbnail;
 }
 
 uint64_t FileFolderSet::GetTotalUncompressedSize() const

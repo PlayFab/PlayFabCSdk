@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientDeletePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementClientDeletePlayerCustomPropertiesRequestWrapper src) 
+    PFPlayerDataManagementClientDeletePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementClientDeletePlayerCustomPropertiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -140,7 +140,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementDeletedPropertyDetailsWrapper& operator=(PFPlayerDataManagementDeletedPropertyDetailsWrapper src) 
+    PFPlayerDataManagementDeletedPropertyDetailsWrapper& operator=(PFPlayerDataManagementDeletedPropertyDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -215,7 +215,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientDeletePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementClientDeletePlayerCustomPropertiesResultWrapper src) 
+    PFPlayerDataManagementClientDeletePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementClientDeletePlayerCustomPropertiesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -291,7 +291,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientGetPlayerCustomPropertyRequestWrapper& operator=(PFPlayerDataManagementClientGetPlayerCustomPropertyRequestWrapper src) 
+    PFPlayerDataManagementClientGetPlayerCustomPropertyRequestWrapper& operator=(PFPlayerDataManagementClientGetPlayerCustomPropertyRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -357,7 +357,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementCustomPropertyDetailsWrapper& operator=(PFPlayerDataManagementCustomPropertyDetailsWrapper src) 
+    PFPlayerDataManagementCustomPropertyDetailsWrapper& operator=(PFPlayerDataManagementCustomPropertyDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -436,7 +436,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientGetPlayerCustomPropertyResultWrapper& operator=(PFPlayerDataManagementClientGetPlayerCustomPropertyResultWrapper src) 
+    PFPlayerDataManagementClientGetPlayerCustomPropertyResultWrapper& operator=(PFPlayerDataManagementClientGetPlayerCustomPropertyResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -513,7 +513,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementGetUserDataRequestWrapper& operator=(PFPlayerDataManagementGetUserDataRequestWrapper src) 
+    PFPlayerDataManagementGetUserDataRequestWrapper& operator=(PFPlayerDataManagementGetUserDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -607,7 +607,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientGetUserDataResultWrapper& operator=(PFPlayerDataManagementClientGetUserDataResultWrapper src) 
+    PFPlayerDataManagementClientGetUserDataResultWrapper& operator=(PFPlayerDataManagementClientGetUserDataResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -683,7 +683,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientListPlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementClientListPlayerCustomPropertiesResultWrapper src) 
+    PFPlayerDataManagementClientListPlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementClientListPlayerCustomPropertiesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -760,7 +760,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementUpdatePropertyWrapper& operator=(PFPlayerDataManagementUpdatePropertyWrapper src) 
+    PFPlayerDataManagementUpdatePropertyWrapper& operator=(PFPlayerDataManagementUpdatePropertyWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -841,7 +841,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientUpdatePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementClientUpdatePlayerCustomPropertiesRequestWrapper src) 
+    PFPlayerDataManagementClientUpdatePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementClientUpdatePlayerCustomPropertiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -962,7 +962,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementClientUpdateUserDataRequestWrapper& operator=(PFPlayerDataManagementClientUpdateUserDataRequestWrapper src) 
+    PFPlayerDataManagementClientUpdateUserDataRequestWrapper& operator=(PFPlayerDataManagementClientUpdateUserDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1098,7 +1098,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerDeletePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementServerDeletePlayerCustomPropertiesRequestWrapper src) 
+    PFPlayerDataManagementServerDeletePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementServerDeletePlayerCustomPropertiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1208,7 +1208,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerDeletePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerDeletePlayerCustomPropertiesResultWrapper src) 
+    PFPlayerDataManagementServerDeletePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerDeletePlayerCustomPropertiesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1299,7 +1299,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerGetPlayerCustomPropertyRequestWrapper& operator=(PFPlayerDataManagementServerGetPlayerCustomPropertyRequestWrapper src) 
+    PFPlayerDataManagementServerGetPlayerCustomPropertyRequestWrapper& operator=(PFPlayerDataManagementServerGetPlayerCustomPropertyRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1379,7 +1379,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerGetPlayerCustomPropertyResultWrapper& operator=(PFPlayerDataManagementServerGetPlayerCustomPropertyResultWrapper src) 
+    PFPlayerDataManagementServerGetPlayerCustomPropertyResultWrapper& operator=(PFPlayerDataManagementServerGetPlayerCustomPropertyResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1469,7 +1469,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerGetUserDataResultWrapper& operator=(PFPlayerDataManagementServerGetUserDataResultWrapper src) 
+    PFPlayerDataManagementServerGetUserDataResultWrapper& operator=(PFPlayerDataManagementServerGetUserDataResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1559,7 +1559,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementListPlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementListPlayerCustomPropertiesRequestWrapper src) 
+    PFPlayerDataManagementListPlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementListPlayerCustomPropertiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1625,7 +1625,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerListPlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerListPlayerCustomPropertiesResultWrapper src) 
+    PFPlayerDataManagementServerListPlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerListPlayerCustomPropertiesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1718,7 +1718,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerUpdatePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementServerUpdatePlayerCustomPropertiesRequestWrapper src) 
+    PFPlayerDataManagementServerUpdatePlayerCustomPropertiesRequestWrapper& operator=(PFPlayerDataManagementServerUpdatePlayerCustomPropertiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1827,7 +1827,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerUpdatePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerUpdatePlayerCustomPropertiesResultWrapper src) 
+    PFPlayerDataManagementServerUpdatePlayerCustomPropertiesResultWrapper& operator=(PFPlayerDataManagementServerUpdatePlayerCustomPropertiesResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1906,7 +1906,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementServerUpdateUserDataRequestWrapper& operator=(PFPlayerDataManagementServerUpdateUserDataRequestWrapper src) 
+    PFPlayerDataManagementServerUpdateUserDataRequestWrapper& operator=(PFPlayerDataManagementServerUpdateUserDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2033,7 +2033,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerDataManagementUpdateUserInternalDataRequestWrapper& operator=(PFPlayerDataManagementUpdateUserInternalDataRequestWrapper src) 
+    PFPlayerDataManagementUpdateUserInternalDataRequestWrapper& operator=(PFPlayerDataManagementUpdateUserInternalDataRequestWrapper src)
     {
         swap(*this, src);
         return *this;

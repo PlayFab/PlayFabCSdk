@@ -61,12 +61,14 @@ public:
             it->second.holding = false;
         }
     }
-    // PauseOnce: true while the one call it caught is held (until resumed or cleared).
+    // True while a call held at `point` must stay held: Pause, or PauseOnce holding the one call it caught
+    // (until resumed, cleared or re-armed). Counts no hit and consumes no one-shot action.
     bool IsDebugFaultHolding(const String& point)
     {
         std::lock_guard<std::recursive_mutex> lock(m_managersMutex);
         auto it = m_debugFaults.find(point);
-        return it != m_debugFaults.end() && it->second.action == PFGameSaveFaultAction::PauseOnce && it->second.holding;
+        return it != m_debugFaults.end() &&
+            (it->second.action == PFGameSaveFaultAction::Pause || (it->second.action == PFGameSaveFaultAction::PauseOnce && it->second.holding));
     }
     uint32_t GetDebugFaultHitCount(const String& point)
     {

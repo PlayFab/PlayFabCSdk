@@ -24,6 +24,7 @@ PF Core,Authentication,PFAuthenticationServerLoginWithAndroidDeviceIDAsync,Secre
 PF Core,Authentication,PFAuthenticationServerLoginWithBattleNetAsync,SecretKey,Authentication,ServerLoginWithBattleNet,false,Yes,No,No,No,No,No,No
 PF Core,Authentication,PFAuthenticationServerLoginWithCustomIDAsync,SecretKey,Authentication,ServerLoginWithCustomID,false,Yes,No,No,No,No,No,No
 PF Core,Authentication,PFAuthenticationServerLoginWithIOSDeviceIDAsync,SecretKey,Authentication,ServerLoginWithIOSDeviceID,false,Yes,No,No,No,No,No,No
+PF Core,Authentication,PFAuthenticationServerLoginWithNintendoServiceAccountAsync,SecretKey,Authentication,ServerLoginWithNintendoServiceAccount,false,No,No,No,No,No,No,No
 PF Core,Authentication,PFAuthenticationServerLoginWithPSNAsync,SecretKey,Authentication,ServerLoginWithPSN,false,Yes,No,No,No,No,No,No
 PF Core,Authentication,PFAuthenticationServerLoginWithServerCustomIdAsync,SecretKey,Authentication,ServerLoginWithServerCustomId,false,Yes,No,No,Yes,No,No,Yes
 PF Core,Authentication,PFAuthenticationServerLoginWithSteamIdAsync,SecretKey,Authentication,ServerLoginWithSteamId,false,Yes,No,No,Yes,No,No,Yes

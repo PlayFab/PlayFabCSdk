@@ -335,9 +335,9 @@ PF_API PFStatisticsIncrementStatisticVersionAsync(
 /// <param name="result">PFStatisticsIncrementStatisticVersionResponse object that will be populated with the result.</param>
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_EXTERNAL_ENTITY_NOT_ALLOWED_FOR_TIER,
-/// E_PF_STATISTIC_NOT_FOUND, E_PF_STATISTIC_UPDATE_IN_PROGRESS, E_PF_STATISTIC_VERSION_INCREMENT_RATE_EXCEEDED,
-/// E_PF_VERSION_INCREMENT_RATE_EXCEEDED or any of the global PlayFab Service errors. See doc page "Handling
-/// PlayFab Errors" for more details on error handling.
+/// E_PF_STATISTIC_NOT_FOUND, E_PF_STATISTIC_UPDATE_IN_PROGRESS, E_PF_STATISTIC_VERSION_INCREMENT_NOT_ALLOWED_WHILE_LINKED,
+/// E_PF_STATISTIC_VERSION_INCREMENT_RATE_EXCEEDED, E_PF_VERSION_INCREMENT_RATE_EXCEEDED or any of the
+/// global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error handling.
 /// </returns>
 PF_API PFStatisticsIncrementStatisticVersionGetResult(
     _Inout_ XAsyncBlock* async,

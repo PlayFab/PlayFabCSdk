@@ -870,8 +870,9 @@ PF_API PFAuthenticationServerLoginWithSteamIdAsync(
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED,
 /// E_PF_INVALID_SIGNATURE, E_PF_INVALID_SIGNATURE_TIME, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED,
-/// E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any of the global PlayFab Service errors.
-/// See doc page "Handling PlayFab Errors" for more details on error handling.
+/// E_PF_STEAM_APPLICATION_NOT_OWNED, E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any
+/// of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error
+/// handling.
 /// </returns>
 PF_API PFAuthenticationServerLoginWithSteamIdGetResultSize(
     _Inout_ XAsyncBlock* async,
@@ -891,8 +892,9 @@ PF_API PFAuthenticationServerLoginWithSteamIdGetResultSize(
 /// <returns>
 /// Result code for this API operation. If the service call is unsuccessful, the result will be E_PF_EVALUATION_MODE_PLAYER_COUNT_EXCEEDED,
 /// E_PF_INVALID_SIGNATURE, E_PF_INVALID_SIGNATURE_TIME, E_PF_REQUEST_VIEW_CONSTRAINT_PARAMS_NOT_ALLOWED,
-/// E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any of the global PlayFab Service errors.
-/// See doc page "Handling PlayFab Errors" for more details on error handling.
+/// E_PF_STEAM_APPLICATION_NOT_OWNED, E_PF_STEAM_NOT_ENABLED_FOR_TITLE, E_PF_STEAM_USER_NOT_FOUND or any
+/// of the global PlayFab Service errors. See doc page "Handling PlayFab Errors" for more details on error
+/// handling.
 /// </returns>
 /// <remarks>
 /// If the PFAuthenticationServerLoginWithSteamIdAsync call fails, entityHandle with be null. Otherwise, the handle must be closed with PFEntityCloseHandle

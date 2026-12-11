@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsLinkedStatisticColumnWrapper& operator=(PFLeaderboardsLinkedStatisticColumnWrapper src) 
+    PFLeaderboardsLinkedStatisticColumnWrapper& operator=(PFLeaderboardsLinkedStatisticColumnWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -124,7 +124,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsLeaderboardColumnWrapper& operator=(PFLeaderboardsLeaderboardColumnWrapper src) 
+    PFLeaderboardsLeaderboardColumnWrapper& operator=(PFLeaderboardsLeaderboardColumnWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -270,7 +270,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsLeaderboardEventEmissionConfigWrapper& operator=(PFLeaderboardsLeaderboardEventEmissionConfigWrapper src) 
+    PFLeaderboardsLeaderboardEventEmissionConfigWrapper& operator=(PFLeaderboardsLeaderboardEventEmissionConfigWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -354,7 +354,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsCreateLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsCreateLeaderboardDefinitionRequestWrapper src) 
+    PFLeaderboardsCreateLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsCreateLeaderboardDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -502,7 +502,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsDeleteLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsDeleteLeaderboardDefinitionRequestWrapper src) 
+    PFLeaderboardsDeleteLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsDeleteLeaderboardDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -584,7 +584,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsDeleteLeaderboardEntriesRequestWrapper& operator=(PFLeaderboardsDeleteLeaderboardEntriesRequestWrapper src) 
+    PFLeaderboardsDeleteLeaderboardEntriesRequestWrapper& operator=(PFLeaderboardsDeleteLeaderboardEntriesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -684,7 +684,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetFriendLeaderboardForEntityRequestWrapper& operator=(PFLeaderboardsGetFriendLeaderboardForEntityRequestWrapper src) 
+    PFLeaderboardsGetFriendLeaderboardForEntityRequestWrapper& operator=(PFLeaderboardsGetFriendLeaderboardForEntityRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -823,7 +823,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsEntityLeaderboardEntryWrapper& operator=(PFLeaderboardsEntityLeaderboardEntryWrapper src) 
+    PFLeaderboardsEntityLeaderboardEntryWrapper& operator=(PFLeaderboardsEntityLeaderboardEntryWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -953,7 +953,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetEntityLeaderboardResponseWrapper& operator=(PFLeaderboardsGetEntityLeaderboardResponseWrapper src) 
+    PFLeaderboardsGetEntityLeaderboardResponseWrapper& operator=(PFLeaderboardsGetEntityLeaderboardResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1071,7 +1071,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetEntityLeaderboardRequestWrapper& operator=(PFLeaderboardsGetEntityLeaderboardRequestWrapper src) 
+    PFLeaderboardsGetEntityLeaderboardRequestWrapper& operator=(PFLeaderboardsGetEntityLeaderboardRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1192,7 +1192,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetLeaderboardAroundEntityRequestWrapper& operator=(PFLeaderboardsGetLeaderboardAroundEntityRequestWrapper src) 
+    PFLeaderboardsGetLeaderboardAroundEntityRequestWrapper& operator=(PFLeaderboardsGetLeaderboardAroundEntityRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1311,7 +1311,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsGetLeaderboardDefinitionRequestWrapper src) 
+    PFLeaderboardsGetLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsGetLeaderboardDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1396,7 +1396,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetLeaderboardDefinitionResponseWrapper& operator=(PFLeaderboardsGetLeaderboardDefinitionResponseWrapper src) 
+    PFLeaderboardsGetLeaderboardDefinitionResponseWrapper& operator=(PFLeaderboardsGetLeaderboardDefinitionResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1565,7 +1565,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsGetLeaderboardForEntitiesRequestWrapper& operator=(PFLeaderboardsGetLeaderboardForEntitiesRequestWrapper src) 
+    PFLeaderboardsGetLeaderboardForEntitiesRequestWrapper& operator=(PFLeaderboardsGetLeaderboardForEntitiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1675,7 +1675,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsIncrementLeaderboardVersionRequestWrapper& operator=(PFLeaderboardsIncrementLeaderboardVersionRequestWrapper src) 
+    PFLeaderboardsIncrementLeaderboardVersionRequestWrapper& operator=(PFLeaderboardsIncrementLeaderboardVersionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1780,7 +1780,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsListLeaderboardDefinitionsRequestWrapper& operator=(PFLeaderboardsListLeaderboardDefinitionsRequestWrapper src) 
+    PFLeaderboardsListLeaderboardDefinitionsRequestWrapper& operator=(PFLeaderboardsListLeaderboardDefinitionsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1879,7 +1879,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsLeaderboardDefinitionWrapper& operator=(PFLeaderboardsLeaderboardDefinitionWrapper src) 
+    PFLeaderboardsLeaderboardDefinitionWrapper& operator=(PFLeaderboardsLeaderboardDefinitionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2046,7 +2046,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsListLeaderboardDefinitionsResponseWrapper& operator=(PFLeaderboardsListLeaderboardDefinitionsResponseWrapper src) 
+    PFLeaderboardsListLeaderboardDefinitionsResponseWrapper& operator=(PFLeaderboardsListLeaderboardDefinitionsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2138,7 +2138,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsUnlinkLeaderboardFromStatisticRequestWrapper& operator=(PFLeaderboardsUnlinkLeaderboardFromStatisticRequestWrapper src) 
+    PFLeaderboardsUnlinkLeaderboardFromStatisticRequestWrapper& operator=(PFLeaderboardsUnlinkLeaderboardFromStatisticRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2236,7 +2236,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsUpdateLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsUpdateLeaderboardDefinitionRequestWrapper src) 
+    PFLeaderboardsUpdateLeaderboardDefinitionRequestWrapper& operator=(PFLeaderboardsUpdateLeaderboardDefinitionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2360,7 +2360,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsLeaderboardEntryUpdateWrapper& operator=(PFLeaderboardsLeaderboardEntryUpdateWrapper src) 
+    PFLeaderboardsLeaderboardEntryUpdateWrapper& operator=(PFLeaderboardsLeaderboardEntryUpdateWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2456,7 +2456,7 @@ public:
         swap(*this, src);
     }
 
-    PFLeaderboardsUpdateLeaderboardEntriesRequestWrapper& operator=(PFLeaderboardsUpdateLeaderboardEntriesRequestWrapper src) 
+    PFLeaderboardsUpdateLeaderboardEntriesRequestWrapper& operator=(PFLeaderboardsUpdateLeaderboardEntriesRequestWrapper src)
     {
         swap(*this, src);
         return *this;

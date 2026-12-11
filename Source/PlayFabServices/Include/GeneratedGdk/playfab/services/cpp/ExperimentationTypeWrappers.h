@@ -44,7 +44,7 @@ public:
         swap(*this, src);
     }
 
-    PFExperimentationGetTreatmentAssignmentRequestWrapper& operator=(PFExperimentationGetTreatmentAssignmentRequestWrapper src) 
+    PFExperimentationGetTreatmentAssignmentRequestWrapper& operator=(PFExperimentationGetTreatmentAssignmentRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -124,7 +124,7 @@ public:
         swap(*this, src);
     }
 
-    PFExperimentationGetTreatmentAssignmentResultWrapper& operator=(PFExperimentationGetTreatmentAssignmentResultWrapper src) 
+    PFExperimentationGetTreatmentAssignmentResultWrapper& operator=(PFExperimentationGetTreatmentAssignmentResultWrapper src)
     {
         swap(*this, src);
         return *this;

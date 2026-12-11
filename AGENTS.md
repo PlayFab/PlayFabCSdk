@@ -20,6 +20,8 @@ This is **not** a web service or a standalone application. It is a set of static
 | `specs/admin-config-apis.md` | How to read/write title config (API access policy, title data, etc.) via `POST /Admin/*` REST endpoints — for agentic investigation/repair of a title behind failing SDK calls |
 | `Test/AGENTS.md` | Test framework details, tags, scenario reference |
 | `specs/playfab-gamesave/ai-summary.md` | Deep dive on game save architecture and API |
+| `specs/grts/README.md` | GRTS (Gaming Services / `xgameruntime.dll`) and Xbox console development: building, packaging and deploying private GRTS on PC (Hyper-V test VM), flashing devkits (green/red, XbLibrarian lab kits) and overlaying console OS binaries, plus the DevTools BvtAutomation scripts |
+| `specs/playfab-gamesave/xbox-testing/` | PFGameSaves in GRTS: how it works and interface versioning (`pfgamesave-grts.md`), test inventory and plans, GRTS vs in-proc investigations, quality and execution plans, plus the Xbox test audit |
 | `README.md` | Repo overview, platform setup, and clone instructions |
 
 ## Critical Rules

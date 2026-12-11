@@ -25,7 +25,8 @@ public:
 
 private:
     static void WriteCompressedFileJson(JsonValue& jsonObj, const ExtendedManifestCompressedFileDetail& compressedFile, Set<String>& folderIdsInFiles);
-    static void WriteCompressedFileIndexJson(JsonValue& jsonObj, size_t compressedFileIndex, const SharedPtr<FileFolderSet>& localFileFolderSet, const SharedPtr<FileFolderSet>& remoteFileFolderSet, Set<String>& folderIdsInFiles);
+    // supersededTime: when this upload superseded the kept bundle's SkipFile entries.
+    static void WriteCompressedFileIndexJson(JsonValue& jsonObj, size_t compressedFileIndex, const SharedPtr<FileFolderSet>& localFileFolderSet, const SharedPtr<FileFolderSet>& remoteFileFolderSet, time_t supersededTime, Set<String>& folderIdsInFiles);
     static JsonValue CreateNestedFolderJson(const SharedPtr<FileFolderSet>& localFileFolderSet, const SharedPtr<FileFolderSet>& remoteFileFolderSet, const String& parentPath, const String& folderName, ExtendedManifestNestedFolder& folder);
     static void CreateNestedStructure(const SharedPtr<FileFolderSet>& localFileFolderSet, ExtendedManifestNestedFolder& nestedStructure, const String& saveFolder);
     static void AddPath(ExtendedManifestNestedFolder& root, const String& path);

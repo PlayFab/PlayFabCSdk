@@ -57,7 +57,7 @@ public:
         swap(*this, src);
     }
 
-    PFItemInstanceWrapper& operator=(PFItemInstanceWrapper src) 
+    PFItemInstanceWrapper& operator=(PFItemInstanceWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -316,7 +316,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserAndroidDeviceInfoWrapper& operator=(PFUserAndroidDeviceInfoWrapper src) 
+    PFUserAndroidDeviceInfoWrapper& operator=(PFUserAndroidDeviceInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -381,7 +381,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserAppleIdInfoWrapper& operator=(PFUserAppleIdInfoWrapper src) 
+    PFUserAppleIdInfoWrapper& operator=(PFUserAppleIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -447,7 +447,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserBattleNetInfoWrapper& operator=(PFUserBattleNetInfoWrapper src) 
+    PFUserBattleNetInfoWrapper& operator=(PFUserBattleNetInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -526,7 +526,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserCustomIdInfoWrapper& operator=(PFUserCustomIdInfoWrapper src) 
+    PFUserCustomIdInfoWrapper& operator=(PFUserCustomIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -592,7 +592,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserFacebookInfoWrapper& operator=(PFUserFacebookInfoWrapper src) 
+    PFUserFacebookInfoWrapper& operator=(PFUserFacebookInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -671,7 +671,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserFacebookInstantGamesIdInfoWrapper& operator=(PFUserFacebookInstantGamesIdInfoWrapper src) 
+    PFUserFacebookInstantGamesIdInfoWrapper& operator=(PFUserFacebookInstantGamesIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -736,7 +736,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserGameCenterInfoWrapper& operator=(PFUserGameCenterInfoWrapper src) 
+    PFUserGameCenterInfoWrapper& operator=(PFUserGameCenterInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -805,7 +805,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserGoogleInfoWrapper& operator=(PFUserGoogleInfoWrapper src) 
+    PFUserGoogleInfoWrapper& operator=(PFUserGoogleInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -928,7 +928,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserGooglePlayGamesInfoWrapper& operator=(PFUserGooglePlayGamesInfoWrapper src) 
+    PFUserGooglePlayGamesInfoWrapper& operator=(PFUserGooglePlayGamesInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1021,7 +1021,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserIosDeviceInfoWrapper& operator=(PFUserIosDeviceInfoWrapper src) 
+    PFUserIosDeviceInfoWrapper& operator=(PFUserIosDeviceInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1087,7 +1087,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserKongregateInfoWrapper& operator=(PFUserKongregateInfoWrapper src) 
+    PFUserKongregateInfoWrapper& operator=(PFUserKongregateInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1166,7 +1166,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserNintendoSwitchAccountIdInfoWrapper& operator=(PFUserNintendoSwitchAccountIdInfoWrapper src) 
+    PFUserNintendoSwitchAccountIdInfoWrapper& operator=(PFUserNintendoSwitchAccountIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1231,7 +1231,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserNintendoSwitchDeviceIdInfoWrapper& operator=(PFUserNintendoSwitchDeviceIdInfoWrapper src) 
+    PFUserNintendoSwitchDeviceIdInfoWrapper& operator=(PFUserNintendoSwitchDeviceIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1298,7 +1298,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserOpenIdInfoWrapper& operator=(PFUserOpenIdInfoWrapper src) 
+    PFUserOpenIdInfoWrapper& operator=(PFUserOpenIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1391,7 +1391,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserPrivateAccountInfoWrapper& operator=(PFUserPrivateAccountInfoWrapper src) 
+    PFUserPrivateAccountInfoWrapper& operator=(PFUserPrivateAccountInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1459,7 +1459,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserPsnInfoWrapper& operator=(PFUserPsnInfoWrapper src) 
+    PFUserPsnInfoWrapper& operator=(PFUserPsnInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1566,7 +1566,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserServerCustomIdInfoWrapper& operator=(PFUserServerCustomIdInfoWrapper src) 
+    PFUserServerCustomIdInfoWrapper& operator=(PFUserServerCustomIdInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1635,7 +1635,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserSteamInfoWrapper& operator=(PFUserSteamInfoWrapper src) 
+    PFUserSteamInfoWrapper& operator=(PFUserSteamInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1758,7 +1758,7 @@ public:
         swap(*this, src);
     }
 
-    PFEntityKeyWrapper& operator=(PFEntityKeyWrapper src) 
+    PFEntityKeyWrapper& operator=(PFEntityKeyWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1843,7 +1843,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserTitleInfoWrapper& operator=(PFUserTitleInfoWrapper src) 
+    PFUserTitleInfoWrapper& operator=(PFUserTitleInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2003,7 +2003,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserTwitchInfoWrapper& operator=(PFUserTwitchInfoWrapper src) 
+    PFUserTwitchInfoWrapper& operator=(PFUserTwitchInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2083,7 +2083,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserXboxInfoWrapper& operator=(PFUserXboxInfoWrapper src) 
+    PFUserXboxInfoWrapper& operator=(PFUserXboxInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2184,7 +2184,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserAccountInfoWrapper& operator=(PFUserAccountInfoWrapper src) 
+    PFUserAccountInfoWrapper& operator=(PFUserAccountInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2570,7 +2570,7 @@ public:
         swap(*this, src);
     }
 
-    PFCharacterResultWrapper& operator=(PFCharacterResultWrapper src) 
+    PFCharacterResultWrapper& operator=(PFCharacterResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2665,7 +2665,7 @@ public:
         swap(*this, src);
     }
 
-    PFUserDataRecordWrapper& operator=(PFUserDataRecordWrapper src) 
+    PFUserDataRecordWrapper& operator=(PFUserDataRecordWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2982,7 +2982,7 @@ public:
         swap(*this, src);
     }
 
-    PFAdCampaignAttributionModelWrapper& operator=(PFAdCampaignAttributionModelWrapper src) 
+    PFAdCampaignAttributionModelWrapper& operator=(PFAdCampaignAttributionModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3073,7 +3073,7 @@ public:
         swap(*this, src);
     }
 
-    PFContactEmailInfoModelWrapper& operator=(PFContactEmailInfoModelWrapper src) 
+    PFContactEmailInfoModelWrapper& operator=(PFContactEmailInfoModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3169,7 +3169,7 @@ public:
         swap(*this, src);
     }
 
-    PFLinkedPlatformAccountModelWrapper& operator=(PFLinkedPlatformAccountModelWrapper src) 
+    PFLinkedPlatformAccountModelWrapper& operator=(PFLinkedPlatformAccountModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3280,7 +3280,7 @@ public:
         swap(*this, src);
     }
 
-    PFLocationModelWrapper& operator=(PFLocationModelWrapper src) 
+    PFLocationModelWrapper& operator=(PFLocationModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3404,7 +3404,7 @@ public:
         swap(*this, src);
     }
 
-    PFSubscriptionModelWrapper& operator=(PFSubscriptionModelWrapper src) 
+    PFSubscriptionModelWrapper& operator=(PFSubscriptionModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3543,7 +3543,7 @@ public:
         swap(*this, src);
     }
 
-    PFMembershipModelWrapper& operator=(PFMembershipModelWrapper src) 
+    PFMembershipModelWrapper& operator=(PFMembershipModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3658,7 +3658,7 @@ public:
         swap(*this, src);
     }
 
-    PFPushNotificationRegistrationModelWrapper& operator=(PFPushNotificationRegistrationModelWrapper src) 
+    PFPushNotificationRegistrationModelWrapper& operator=(PFPushNotificationRegistrationModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3737,7 +3737,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticModelWrapper& operator=(PFStatisticModelWrapper src) 
+    PFStatisticModelWrapper& operator=(PFStatisticModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3822,7 +3822,7 @@ public:
         swap(*this, src);
     }
 
-    PFTagModelWrapper& operator=(PFTagModelWrapper src) 
+    PFTagModelWrapper& operator=(PFTagModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3888,7 +3888,7 @@ public:
         swap(*this, src);
     }
 
-    PFValueToDateModelWrapper& operator=(PFValueToDateModelWrapper src) 
+    PFValueToDateModelWrapper& operator=(PFValueToDateModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3996,7 +3996,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayerProfileModelWrapper& operator=(PFPlayerProfileModelWrapper src) 
+    PFPlayerProfileModelWrapper& operator=(PFPlayerProfileModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4341,7 +4341,7 @@ public:
         swap(*this, src);
     }
 
-    PFGetPlayerCombinedInfoRequestParamsWrapper& operator=(PFGetPlayerCombinedInfoRequestParamsWrapper src) 
+    PFGetPlayerCombinedInfoRequestParamsWrapper& operator=(PFGetPlayerCombinedInfoRequestParamsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4567,7 +4567,7 @@ public:
         swap(*this, src);
     }
 
-    PFCharacterInventoryWrapper& operator=(PFCharacterInventoryWrapper src) 
+    PFCharacterInventoryWrapper& operator=(PFCharacterInventoryWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4647,7 +4647,7 @@ public:
         swap(*this, src);
     }
 
-    PFStatisticValueWrapper& operator=(PFStatisticValueWrapper src) 
+    PFStatisticValueWrapper& operator=(PFStatisticValueWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4742,7 +4742,7 @@ public:
         swap(*this, src);
     }
 
-    PFGetPlayerCombinedInfoResultPayloadWrapper& operator=(PFGetPlayerCombinedInfoResultPayloadWrapper src) 
+    PFGetPlayerCombinedInfoResultPayloadWrapper& operator=(PFGetPlayerCombinedInfoResultPayloadWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4977,7 +4977,7 @@ public:
         swap(*this, src);
     }
 
-    PFVariableWrapper& operator=(PFVariableWrapper src) 
+    PFVariableWrapper& operator=(PFVariableWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5057,7 +5057,7 @@ public:
         swap(*this, src);
     }
 
-    PFTreatmentAssignmentWrapper& operator=(PFTreatmentAssignmentWrapper src) 
+    PFTreatmentAssignmentWrapper& operator=(PFTreatmentAssignmentWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5144,7 +5144,7 @@ public:
         swap(*this, src);
     }
 
-    PFEntityLineageWrapper& operator=(PFEntityLineageWrapper src) 
+    PFEntityLineageWrapper& operator=(PFEntityLineageWrapper src)
     {
         swap(*this, src);
         return *this;

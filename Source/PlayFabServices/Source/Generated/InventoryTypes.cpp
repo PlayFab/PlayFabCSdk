@@ -1566,6 +1566,75 @@ HRESULT GetTransactionHistoryResponse::Copy(const PFInventoryGetTransactionHisto
     return S_OK;
 }
 
+JsonValue GetXsollaPaymentTokenRequest::ToJson() const
+{
+    return GetXsollaPaymentTokenRequest::ToJson(this->Model());
+}
+
+JsonValue GetXsollaPaymentTokenRequest::ToJson(const PFInventoryGetXsollaPaymentTokenRequest& input)
+{
+    JsonValue output = JsonValue::object();
+    JsonUtils::ObjectAddMember(output, "Amount", input.amount);
+    JsonUtils::ObjectAddMemberDictionary(output, "CustomTags", input.customTags, input.customTagsCount);
+    JsonUtils::ObjectAddMember<EntityKey>(output, "Entity", input.entity);
+    JsonUtils::ObjectAddMember<InventoryItemReference>(output, "Item", input.item);
+    JsonUtils::ObjectAddMember(output, "ReturnUrl", input.returnUrl);
+    return output;
+}
+
+HRESULT GetXsollaPaymentTokenResponse::FromJson(const JsonValue& input)
+{
+    String orderId{};
+    RETURN_IF_FAILED(JsonUtils::ObjectGetMember(input, "OrderId", orderId));
+    this->SetOrderId(std::move(orderId));
+
+    String providerToken{};
+    RETURN_IF_FAILED(JsonUtils::ObjectGetMember(input, "ProviderToken", providerToken));
+    this->SetProviderToken(std::move(providerToken));
+
+    return S_OK;
+}
+
+size_t GetXsollaPaymentTokenResponse::RequiredBufferSize() const
+{
+    return RequiredBufferSize(this->Model());
+}
+
+Result<PFInventoryGetXsollaPaymentTokenResponse const*> GetXsollaPaymentTokenResponse::Copy(ModelBuffer& buffer) const
+{
+    return buffer.CopyTo<GetXsollaPaymentTokenResponse>(&this->Model());
+}
+
+size_t GetXsollaPaymentTokenResponse::RequiredBufferSize(const PFInventoryGetXsollaPaymentTokenResponse& model)
+{
+    size_t requiredSize{ alignof(ModelType) + sizeof(ModelType) };
+    if (model.orderId)
+    {
+        requiredSize += (std::strlen(model.orderId) + 1);
+    }
+    if (model.providerToken)
+    {
+        requiredSize += (std::strlen(model.providerToken) + 1);
+    }
+    return requiredSize;
+}
+
+HRESULT GetXsollaPaymentTokenResponse::Copy(const PFInventoryGetXsollaPaymentTokenResponse& input, PFInventoryGetXsollaPaymentTokenResponse& output, ModelBuffer& buffer)
+{
+    output = input;
+    {
+        auto propCopyResult = buffer.CopyTo(input.orderId);
+        RETURN_IF_FAILED(propCopyResult.hr);
+        output.orderId = propCopyResult.ExtractPayload();
+    }
+    {
+        auto propCopyResult = buffer.CopyTo(input.providerToken);
+        RETURN_IF_FAILED(propCopyResult.hr);
+        output.providerToken = propCopyResult.ExtractPayload();
+    }
+    return S_OK;
+}
+
 JsonValue PurchaseInventoryItemsRequest::ToJson() const
 {
     return PurchaseInventoryItemsRequest::ToJson(this->Model());
@@ -2303,6 +2372,91 @@ size_t RedeemSteamInventoryItemsResponse::RequiredBufferSize(const PFInventoryRe
 }
 
 HRESULT RedeemSteamInventoryItemsResponse::Copy(const PFInventoryRedeemSteamInventoryItemsResponse& input, PFInventoryRedeemSteamInventoryItemsResponse& output, ModelBuffer& buffer)
+{
+    output = input;
+    {
+        auto propCopyResult = buffer.CopyToArray<RedemptionFailure>(input.failed, input.failedCount);
+        RETURN_IF_FAILED(propCopyResult.hr);
+        output.failed = propCopyResult.ExtractPayload();
+    }
+    {
+        auto propCopyResult = buffer.CopyToArray<RedemptionSuccess>(input.succeeded, input.succeededCount);
+        RETURN_IF_FAILED(propCopyResult.hr);
+        output.succeeded = propCopyResult.ExtractPayload();
+    }
+    {
+        auto propCopyResult = buffer.CopyToArray(input.transactionIds, input.transactionIdsCount);
+        RETURN_IF_FAILED(propCopyResult.hr);
+        output.transactionIds = propCopyResult.ExtractPayload();
+    }
+    return S_OK;
+}
+
+JsonValue RedeemXsollaInventoryItemsRequest::ToJson() const
+{
+    return RedeemXsollaInventoryItemsRequest::ToJson(this->Model());
+}
+
+JsonValue RedeemXsollaInventoryItemsRequest::ToJson(const PFInventoryRedeemXsollaInventoryItemsRequest& input)
+{
+    JsonValue output = JsonValue::object();
+    JsonUtils::ObjectAddMember(output, "CollectionId", input.collectionId);
+    JsonUtils::ObjectAddMemberDictionary(output, "CustomTags", input.customTags, input.customTagsCount);
+    JsonUtils::ObjectAddMember<EntityKey>(output, "Entity", input.entity);
+    JsonUtils::ObjectAddMember(output, "OrderId", input.orderId);
+    JsonUtils::ObjectAddMember(output, "XsollaToken", input.xsollaToken);
+    return output;
+}
+
+HRESULT RedeemXsollaInventoryItemsResponse::FromJson(const JsonValue& input)
+{
+    ModelVector<RedemptionFailure> failed{};
+    RETURN_IF_FAILED(JsonUtils::ObjectGetMember<RedemptionFailure>(input, "Failed", failed));
+    this->SetFailed(std::move(failed));
+
+    ModelVector<RedemptionSuccess> succeeded{};
+    RETURN_IF_FAILED(JsonUtils::ObjectGetMember<RedemptionSuccess>(input, "Succeeded", succeeded));
+    this->SetSucceeded(std::move(succeeded));
+
+    CStringVector transactionIds{};
+    RETURN_IF_FAILED(JsonUtils::ObjectGetMember(input, "TransactionIds", transactionIds));
+    this->SetTransactionIds(std::move(transactionIds));
+
+    return S_OK;
+}
+
+size_t RedeemXsollaInventoryItemsResponse::RequiredBufferSize() const
+{
+    return RequiredBufferSize(this->Model());
+}
+
+Result<PFInventoryRedeemXsollaInventoryItemsResponse const*> RedeemXsollaInventoryItemsResponse::Copy(ModelBuffer& buffer) const
+{
+    return buffer.CopyTo<RedeemXsollaInventoryItemsResponse>(&this->Model());
+}
+
+size_t RedeemXsollaInventoryItemsResponse::RequiredBufferSize(const PFInventoryRedeemXsollaInventoryItemsResponse& model)
+{
+    size_t requiredSize{ alignof(ModelType) + sizeof(ModelType) };
+    requiredSize += (alignof(PFInventoryRedemptionFailure*) + sizeof(PFInventoryRedemptionFailure*) * model.failedCount);
+    for (size_t i = 0; i < model.failedCount; ++i)
+    {
+        requiredSize += RedemptionFailure::RequiredBufferSize(*model.failed[i]);
+    }
+    requiredSize += (alignof(PFInventoryRedemptionSuccess*) + sizeof(PFInventoryRedemptionSuccess*) * model.succeededCount);
+    for (size_t i = 0; i < model.succeededCount; ++i)
+    {
+        requiredSize += RedemptionSuccess::RequiredBufferSize(*model.succeeded[i]);
+    }
+    requiredSize += (alignof(char*) + sizeof(char*) * model.transactionIdsCount);
+    for (size_t i = 0; i < model.transactionIdsCount; ++i)
+    {
+        requiredSize += (std::strlen(model.transactionIds[i]) + 1);
+    }
+    return requiredSize;
+}
+
+HRESULT RedeemXsollaInventoryItemsResponse::Copy(const PFInventoryRedeemXsollaInventoryItemsResponse& input, PFInventoryRedeemXsollaInventoryItemsResponse& output, ModelBuffer& buffer)
 {
     output = input;
     {

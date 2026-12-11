@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryAlternateIdWrapper& operator=(PFInventoryAlternateIdWrapper src) 
+    PFInventoryAlternateIdWrapper& operator=(PFInventoryAlternateIdWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -126,7 +126,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryInventoryItemReferenceWrapper& operator=(PFInventoryInventoryItemReferenceWrapper src) 
+    PFInventoryInventoryItemReferenceWrapper& operator=(PFInventoryInventoryItemReferenceWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -219,7 +219,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryInitialValuesWrapper& operator=(PFInventoryInitialValuesWrapper src) 
+    PFInventoryInitialValuesWrapper& operator=(PFInventoryInitialValuesWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -292,7 +292,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryAddInventoryItemsRequestWrapper& operator=(PFInventoryAddInventoryItemsRequestWrapper src) 
+    PFInventoryAddInventoryItemsRequestWrapper& operator=(PFInventoryAddInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -472,7 +472,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryAddInventoryItemsResponseWrapper& operator=(PFInventoryAddInventoryItemsResponseWrapper src) 
+    PFInventoryAddInventoryItemsResponseWrapper& operator=(PFInventoryAddInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -569,7 +569,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryDeleteInventoryCollectionRequestWrapper& operator=(PFInventoryDeleteInventoryCollectionRequestWrapper src) 
+    PFInventoryDeleteInventoryCollectionRequestWrapper& operator=(PFInventoryDeleteInventoryCollectionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -682,7 +682,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryDeleteInventoryItemsRequestWrapper& operator=(PFInventoryDeleteInventoryItemsRequestWrapper src) 
+    PFInventoryDeleteInventoryItemsRequestWrapper& operator=(PFInventoryDeleteInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -820,7 +820,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryDeleteInventoryItemsResponseWrapper& operator=(PFInventoryDeleteInventoryItemsResponseWrapper src) 
+    PFInventoryDeleteInventoryItemsResponseWrapper& operator=(PFInventoryDeleteInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -917,7 +917,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryAddInventoryItemsOperationWrapper& operator=(PFInventoryAddInventoryItemsOperationWrapper src) 
+    PFInventoryAddInventoryItemsOperationWrapper& operator=(PFInventoryAddInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1024,7 +1024,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryDeleteInventoryItemsOperationWrapper& operator=(PFInventoryDeleteInventoryItemsOperationWrapper src) 
+    PFInventoryDeleteInventoryItemsOperationWrapper& operator=(PFInventoryDeleteInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1090,7 +1090,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryPurchasePriceAmountWrapper& operator=(PFInventoryPurchasePriceAmountWrapper src) 
+    PFInventoryPurchasePriceAmountWrapper& operator=(PFInventoryPurchasePriceAmountWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1184,7 +1184,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryPurchaseInventoryItemsOperationWrapper& operator=(PFInventoryPurchaseInventoryItemsOperationWrapper src) 
+    PFInventoryPurchaseInventoryItemsOperationWrapper& operator=(PFInventoryPurchaseInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1332,7 +1332,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventorySubtractInventoryItemsOperationWrapper& operator=(PFInventorySubtractInventoryItemsOperationWrapper src) 
+    PFInventorySubtractInventoryItemsOperationWrapper& operator=(PFInventorySubtractInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1438,7 +1438,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransferInventoryItemsOperationWrapper& operator=(PFInventoryTransferInventoryItemsOperationWrapper src) 
+    PFInventoryTransferInventoryItemsOperationWrapper& operator=(PFInventoryTransferInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1561,7 +1561,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryInventoryItemWrapper& operator=(PFInventoryInventoryItemWrapper src) 
+    PFInventoryInventoryItemWrapper& operator=(PFInventoryInventoryItemWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1710,7 +1710,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryUpdateInventoryItemsOperationWrapper& operator=(PFInventoryUpdateInventoryItemsOperationWrapper src) 
+    PFInventoryUpdateInventoryItemsOperationWrapper& operator=(PFInventoryUpdateInventoryItemsOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1780,7 +1780,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryInventoryOperationWrapper& operator=(PFInventoryInventoryOperationWrapper src) 
+    PFInventoryInventoryOperationWrapper& operator=(PFInventoryInventoryOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1920,7 +1920,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryExecuteInventoryOperationsRequestWrapper& operator=(PFInventoryExecuteInventoryOperationsRequestWrapper src) 
+    PFInventoryExecuteInventoryOperationsRequestWrapper& operator=(PFInventoryExecuteInventoryOperationsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2059,7 +2059,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryExecuteInventoryOperationsResponseWrapper& operator=(PFInventoryExecuteInventoryOperationsResponseWrapper src) 
+    PFInventoryExecuteInventoryOperationsResponseWrapper& operator=(PFInventoryExecuteInventoryOperationsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2160,7 +2160,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryExecuteTransferOperationsRequestWrapper& operator=(PFInventoryExecuteTransferOperationsRequestWrapper src) 
+    PFInventoryExecuteTransferOperationsRequestWrapper& operator=(PFInventoryExecuteTransferOperationsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2331,7 +2331,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryExecuteTransferOperationsResponseWrapper& operator=(PFInventoryExecuteTransferOperationsResponseWrapper src) 
+    PFInventoryExecuteTransferOperationsResponseWrapper& operator=(PFInventoryExecuteTransferOperationsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2484,7 +2484,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryCollectionIdsRequestWrapper& operator=(PFInventoryGetInventoryCollectionIdsRequestWrapper src) 
+    PFInventoryGetInventoryCollectionIdsRequestWrapper& operator=(PFInventoryGetInventoryCollectionIdsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2589,7 +2589,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryCollectionIdsResponseWrapper& operator=(PFInventoryGetInventoryCollectionIdsResponseWrapper src) 
+    PFInventoryGetInventoryCollectionIdsResponseWrapper& operator=(PFInventoryGetInventoryCollectionIdsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2673,7 +2673,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryItemsRequestWrapper& operator=(PFInventoryGetInventoryItemsRequestWrapper src) 
+    PFInventoryGetInventoryItemsRequestWrapper& operator=(PFInventoryGetInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2807,7 +2807,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryItemsResponseWrapper& operator=(PFInventoryGetInventoryItemsResponseWrapper src) 
+    PFInventoryGetInventoryItemsResponseWrapper& operator=(PFInventoryGetInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2904,7 +2904,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryOperationStatusRequestWrapper& operator=(PFInventoryGetInventoryOperationStatusRequestWrapper src) 
+    PFInventoryGetInventoryOperationStatusRequestWrapper& operator=(PFInventoryGetInventoryOperationStatusRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3012,7 +3012,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetInventoryOperationStatusResponseWrapper& operator=(PFInventoryGetInventoryOperationStatusResponseWrapper src) 
+    PFInventoryGetInventoryOperationStatusResponseWrapper& operator=(PFInventoryGetInventoryOperationStatusResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3082,7 +3082,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetTransactionHistoryRequestWrapper& operator=(PFInventoryGetTransactionHistoryRequestWrapper src) 
+    PFInventoryGetTransactionHistoryRequestWrapper& operator=(PFInventoryGetTransactionHistoryRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3228,7 +3228,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionClawbackDetailsWrapper& operator=(PFInventoryTransactionClawbackDetailsWrapper src) 
+    PFInventoryTransactionClawbackDetailsWrapper& operator=(PFInventoryTransactionClawbackDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3299,7 +3299,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionOperationWrapper& operator=(PFInventoryTransactionOperationWrapper src) 
+    PFInventoryTransactionOperationWrapper& operator=(PFInventoryTransactionOperationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3451,7 +3451,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionPurchaseDetailsWrapper& operator=(PFInventoryTransactionPurchaseDetailsWrapper src) 
+    PFInventoryTransactionPurchaseDetailsWrapper& operator=(PFInventoryTransactionPurchaseDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3560,7 +3560,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionRedeemDetailsWrapper& operator=(PFInventoryTransactionRedeemDetailsWrapper src) 
+    PFInventoryTransactionRedeemDetailsWrapper& operator=(PFInventoryTransactionRedeemDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3657,7 +3657,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionTransferDetailsWrapper& operator=(PFInventoryTransactionTransferDetailsWrapper src) 
+    PFInventoryTransactionTransferDetailsWrapper& operator=(PFInventoryTransactionTransferDetailsWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3787,7 +3787,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransactionWrapper& operator=(PFInventoryTransactionWrapper src) 
+    PFInventoryTransactionWrapper& operator=(PFInventoryTransactionWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3991,7 +3991,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGetTransactionHistoryResponseWrapper& operator=(PFInventoryGetTransactionHistoryResponseWrapper src) 
+    PFInventoryGetTransactionHistoryResponseWrapper& operator=(PFInventoryGetTransactionHistoryResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4044,6 +4044,212 @@ private:
 };
 
 template<template<typename AllocT> class Alloc = std::allocator>
+class PFInventoryGetXsollaPaymentTokenRequestWrapper : public ModelWrapper<PFInventoryGetXsollaPaymentTokenRequest, Alloc>
+{
+public:
+    using ModelType = PFInventoryGetXsollaPaymentTokenRequest;
+    using String = typename std::basic_string<char, std::char_traits<char>, Alloc<char>>;
+    template<typename T> using Vector = typename std::vector<T, Alloc<T>>;
+
+    PFInventoryGetXsollaPaymentTokenRequestWrapper() = default;
+
+    PFInventoryGetXsollaPaymentTokenRequestWrapper(const PFInventoryGetXsollaPaymentTokenRequest& model) :
+        ModelWrapper<PFInventoryGetXsollaPaymentTokenRequest, Alloc>{ model },
+        m_amount{ model.amount ? std::optional<int32_t>{ *model.amount } : std::nullopt },
+        m_customTags{ model.customTags, model.customTags + model.customTagsCount },
+        m_entity{ model.entity ? std::optional<PFEntityKeyWrapper<Alloc>>{ *model.entity } : std::nullopt },
+        m_item{ model.item ? *model.item : decltype(*model.item){} },
+        m_returnUrl{ SafeString(model.returnUrl) }
+    {
+        SetModelPointers();
+    }
+
+    PFInventoryGetXsollaPaymentTokenRequestWrapper(const PFInventoryGetXsollaPaymentTokenRequestWrapper& src) :
+        PFInventoryGetXsollaPaymentTokenRequestWrapper{ src.Model() }
+    {
+    }
+
+    PFInventoryGetXsollaPaymentTokenRequestWrapper(PFInventoryGetXsollaPaymentTokenRequestWrapper&& src) :
+        PFInventoryGetXsollaPaymentTokenRequestWrapper{}
+    {
+        swap(*this, src);
+    }
+
+    PFInventoryGetXsollaPaymentTokenRequestWrapper& operator=(PFInventoryGetXsollaPaymentTokenRequestWrapper src)
+    {
+        swap(*this, src);
+        return *this;
+    }
+
+    virtual ~PFInventoryGetXsollaPaymentTokenRequestWrapper() = default;
+
+    friend void swap(PFInventoryGetXsollaPaymentTokenRequestWrapper& lhs, PFInventoryGetXsollaPaymentTokenRequestWrapper& rhs)
+    {
+        using std::swap;
+        swap(lhs.m_model, rhs.m_model);
+        swap(lhs.m_amount, rhs.m_amount);
+        swap(lhs.m_customTags, rhs.m_customTags);
+        swap(lhs.m_entity, rhs.m_entity);
+        swap(lhs.m_item, rhs.m_item);
+        swap(lhs.m_returnUrl, rhs.m_returnUrl);
+        lhs.SetModelPointers();
+        rhs.SetModelPointers();
+    }
+
+    std::optional<int32_t> const& GetAmount() const
+    {
+        return m_amount;
+    }
+
+    void SetAmount(std::optional<int32_t> value)
+    {
+        m_amount = std::move(value);
+        this->m_model.amount = m_amount ? m_amount.operator->() : nullptr;
+    }
+
+    StringDictionaryEntryVector<Alloc> const& GetCustomTags() const
+    {
+        return m_customTags;
+    }
+
+    void SetCustomTags(StringDictionaryEntryVector<Alloc> value)
+    {
+        m_customTags = std::move(value);
+        this->m_model.customTags =  m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.customTagsCount =  static_cast<uint32_t>(m_customTags.size());
+    }
+
+    std::optional<PFEntityKeyWrapper<Alloc>> const& GetEntity() const
+    {
+        return m_entity;
+    }
+
+    void SetEntity(std::optional<PFEntityKeyWrapper<Alloc>> value)
+    {
+        m_entity = std::move(value);
+        this->m_model.entity = m_entity ? &m_entity->Model() : nullptr;
+    }
+
+    PFInventoryInventoryItemReferenceWrapper<Alloc> const& GetItem() const
+    {
+        return m_item;
+    }
+
+    void SetItem(PFInventoryInventoryItemReferenceWrapper<Alloc> value)
+    {
+        m_item = std::move(value);
+        this->m_model.item = &m_item.Model();
+    }
+
+    String const& GetReturnUrl() const
+    {
+        return m_returnUrl;
+    }
+
+    void SetReturnUrl(String value)
+    {
+        m_returnUrl = std::move(value);
+        this->m_model.returnUrl =  m_returnUrl.empty() ? nullptr : m_returnUrl.data();
+    }
+
+private:
+    void SetModelPointers()
+    {
+        this->m_model.amount = m_amount ? m_amount.operator->() : nullptr;
+        this->m_model.customTags = m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.entity = m_entity ?  &m_entity->Model() : nullptr;
+        this->m_model.item = &m_item.Model();
+        this->m_model.returnUrl = m_returnUrl.empty() ? nullptr : m_returnUrl.data();
+    }
+
+    std::optional<int32_t> m_amount;
+    StringDictionaryEntryVector<Alloc> m_customTags;
+    std::optional<PFEntityKeyWrapper<Alloc>> m_entity;
+    PFInventoryInventoryItemReferenceWrapper<Alloc> m_item;
+    String m_returnUrl;
+};
+
+template<template<typename AllocT> class Alloc = std::allocator>
+class PFInventoryGetXsollaPaymentTokenResponseWrapper : public ModelWrapper<PFInventoryGetXsollaPaymentTokenResponse, Alloc>
+{
+public:
+    using ModelType = PFInventoryGetXsollaPaymentTokenResponse;
+    using String = typename std::basic_string<char, std::char_traits<char>, Alloc<char>>;
+    template<typename T> using Vector = typename std::vector<T, Alloc<T>>;
+
+    PFInventoryGetXsollaPaymentTokenResponseWrapper() = default;
+
+    PFInventoryGetXsollaPaymentTokenResponseWrapper(const PFInventoryGetXsollaPaymentTokenResponse& model) :
+        ModelWrapper<PFInventoryGetXsollaPaymentTokenResponse, Alloc>{ model },
+        m_orderId{ SafeString(model.orderId) },
+        m_providerToken{ SafeString(model.providerToken) }
+    {
+        SetModelPointers();
+    }
+
+    PFInventoryGetXsollaPaymentTokenResponseWrapper(const PFInventoryGetXsollaPaymentTokenResponseWrapper& src) :
+        PFInventoryGetXsollaPaymentTokenResponseWrapper{ src.Model() }
+    {
+    }
+
+    PFInventoryGetXsollaPaymentTokenResponseWrapper(PFInventoryGetXsollaPaymentTokenResponseWrapper&& src) :
+        PFInventoryGetXsollaPaymentTokenResponseWrapper{}
+    {
+        swap(*this, src);
+    }
+
+    PFInventoryGetXsollaPaymentTokenResponseWrapper& operator=(PFInventoryGetXsollaPaymentTokenResponseWrapper src)
+    {
+        swap(*this, src);
+        return *this;
+    }
+
+    virtual ~PFInventoryGetXsollaPaymentTokenResponseWrapper() = default;
+
+    friend void swap(PFInventoryGetXsollaPaymentTokenResponseWrapper& lhs, PFInventoryGetXsollaPaymentTokenResponseWrapper& rhs)
+    {
+        using std::swap;
+        swap(lhs.m_model, rhs.m_model);
+        swap(lhs.m_orderId, rhs.m_orderId);
+        swap(lhs.m_providerToken, rhs.m_providerToken);
+        lhs.SetModelPointers();
+        rhs.SetModelPointers();
+    }
+
+    String const& GetOrderId() const
+    {
+        return m_orderId;
+    }
+
+    void SetOrderId(String value)
+    {
+        m_orderId = std::move(value);
+        this->m_model.orderId =  m_orderId.empty() ? nullptr : m_orderId.data();
+    }
+
+    String const& GetProviderToken() const
+    {
+        return m_providerToken;
+    }
+
+    void SetProviderToken(String value)
+    {
+        m_providerToken = std::move(value);
+        this->m_model.providerToken =  m_providerToken.empty() ? nullptr : m_providerToken.data();
+    }
+
+private:
+    void SetModelPointers()
+    {
+        this->m_model.orderId = m_orderId.empty() ? nullptr : m_orderId.data();
+        this->m_model.providerToken = m_providerToken.empty() ? nullptr : m_providerToken.data();
+    }
+
+    String m_orderId;
+    String m_providerToken;
+};
+
+template<template<typename AllocT> class Alloc = std::allocator>
 class PFInventoryPurchaseInventoryItemsRequestWrapper : public ModelWrapper<PFInventoryPurchaseInventoryItemsRequest, Alloc>
 {
 public:
@@ -4081,7 +4287,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryPurchaseInventoryItemsRequestWrapper& operator=(PFInventoryPurchaseInventoryItemsRequestWrapper src) 
+    PFInventoryPurchaseInventoryItemsRequestWrapper& operator=(PFInventoryPurchaseInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4300,7 +4506,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryPurchaseInventoryItemsResponseWrapper& operator=(PFInventoryPurchaseInventoryItemsResponseWrapper src) 
+    PFInventoryPurchaseInventoryItemsResponseWrapper& operator=(PFInventoryPurchaseInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4397,7 +4603,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemAppleAppStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemAppleAppStoreInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemAppleAppStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemAppleAppStoreInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4508,7 +4714,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedemptionFailureWrapper& operator=(PFInventoryRedemptionFailureWrapper src) 
+    PFInventoryRedemptionFailureWrapper& operator=(PFInventoryRedemptionFailureWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4617,7 +4823,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedemptionSuccessWrapper& operator=(PFInventoryRedemptionSuccessWrapper src) 
+    PFInventoryRedemptionSuccessWrapper& operator=(PFInventoryRedemptionSuccessWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4722,7 +4928,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemAppleAppStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemAppleAppStoreInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemAppleAppStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemAppleAppStoreInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4819,7 +5025,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryGooglePlayProductPurchaseWrapper& operator=(PFInventoryGooglePlayProductPurchaseWrapper src) 
+    PFInventoryGooglePlayProductPurchaseWrapper& operator=(PFInventoryGooglePlayProductPurchaseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4901,7 +5107,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemGooglePlayInventoryItemsRequestWrapper& operator=(PFInventoryRedeemGooglePlayInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemGooglePlayInventoryItemsRequestWrapper& operator=(PFInventoryRedeemGooglePlayInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5012,7 +5218,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemGooglePlayInventoryItemsResponseWrapper& operator=(PFInventoryRedeemGooglePlayInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemGooglePlayInventoryItemsResponseWrapper& operator=(PFInventoryRedeemGooglePlayInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5127,7 +5333,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemMicrosoftStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemMicrosoftStoreInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemMicrosoftStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemMicrosoftStoreInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5255,7 +5461,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemMicrosoftStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemMicrosoftStoreInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemMicrosoftStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemMicrosoftStoreInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5354,7 +5560,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemNintendoEShopInventoryItemsRequestWrapper& operator=(PFInventoryRedeemNintendoEShopInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemNintendoEShopInventoryItemsRequestWrapper& operator=(PFInventoryRedeemNintendoEShopInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5464,7 +5670,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemNintendoEShopInventoryItemsResponseWrapper& operator=(PFInventoryRedeemNintendoEShopInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemNintendoEShopInventoryItemsResponseWrapper& operator=(PFInventoryRedeemNintendoEShopInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5565,7 +5771,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemPlayStationStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemPlayStationStoreInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemPlayStationStoreInventoryItemsRequestWrapper& operator=(PFInventoryRedeemPlayStationStoreInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5703,7 +5909,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemPlayStationStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemPlayStationStoreInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemPlayStationStoreInventoryItemsResponseWrapper& operator=(PFInventoryRedeemPlayStationStoreInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5801,7 +6007,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemSteamInventoryItemsRequestWrapper& operator=(PFInventoryRedeemSteamInventoryItemsRequestWrapper src) 
+    PFInventoryRedeemSteamInventoryItemsRequestWrapper& operator=(PFInventoryRedeemSteamInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5897,7 +6103,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryRedeemSteamInventoryItemsResponseWrapper& operator=(PFInventoryRedeemSteamInventoryItemsResponseWrapper src) 
+    PFInventoryRedeemSteamInventoryItemsResponseWrapper& operator=(PFInventoryRedeemSteamInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -5906,6 +6112,230 @@ public:
     virtual ~PFInventoryRedeemSteamInventoryItemsResponseWrapper() = default;
 
     friend void swap(PFInventoryRedeemSteamInventoryItemsResponseWrapper& lhs, PFInventoryRedeemSteamInventoryItemsResponseWrapper& rhs)
+    {
+        using std::swap;
+        swap(lhs.m_model, rhs.m_model);
+        swap(lhs.m_failed, rhs.m_failed);
+        swap(lhs.m_succeeded, rhs.m_succeeded);
+        swap(lhs.m_transactionIds, rhs.m_transactionIds);
+        lhs.SetModelPointers();
+        rhs.SetModelPointers();
+    }
+
+    ModelVector<PFInventoryRedemptionFailureWrapper<Alloc>, Alloc> const& GetFailed() const
+    {
+        return m_failed;
+    }
+
+    void SetFailed(ModelVector<PFInventoryRedemptionFailureWrapper<Alloc>, Alloc> value)
+    {
+        m_failed = std::move(value);
+        this->m_model.failed =  m_failed.empty() ? nullptr : m_failed.data();
+        this->m_model.failedCount =  static_cast<uint32_t>(m_failed.size());
+    }
+
+    ModelVector<PFInventoryRedemptionSuccessWrapper<Alloc>, Alloc> const& GetSucceeded() const
+    {
+        return m_succeeded;
+    }
+
+    void SetSucceeded(ModelVector<PFInventoryRedemptionSuccessWrapper<Alloc>, Alloc> value)
+    {
+        m_succeeded = std::move(value);
+        this->m_model.succeeded =  m_succeeded.empty() ? nullptr : m_succeeded.data();
+        this->m_model.succeededCount =  static_cast<uint32_t>(m_succeeded.size());
+    }
+
+    CStringVector<Alloc> const& GetTransactionIds() const
+    {
+        return m_transactionIds;
+    }
+
+    void SetTransactionIds(CStringVector<Alloc> value)
+    {
+        m_transactionIds = std::move(value);
+        this->m_model.transactionIds =  m_transactionIds.empty() ? nullptr : m_transactionIds.data();
+        this->m_model.transactionIdsCount =  static_cast<uint32_t>(m_transactionIds.size());
+    }
+
+private:
+    void SetModelPointers()
+    {
+        this->m_model.failed = m_failed.empty() ? nullptr : m_failed.data();
+        this->m_model.succeeded = m_succeeded.empty() ? nullptr : m_succeeded.data();
+        this->m_model.transactionIds = m_transactionIds.empty() ? nullptr : m_transactionIds.data();
+    }
+
+    ModelVector<PFInventoryRedemptionFailureWrapper<Alloc>, Alloc> m_failed;
+    ModelVector<PFInventoryRedemptionSuccessWrapper<Alloc>, Alloc> m_succeeded;
+    CStringVector<Alloc> m_transactionIds;
+};
+
+template<template<typename AllocT> class Alloc = std::allocator>
+class PFInventoryRedeemXsollaInventoryItemsRequestWrapper : public ModelWrapper<PFInventoryRedeemXsollaInventoryItemsRequest, Alloc>
+{
+public:
+    using ModelType = PFInventoryRedeemXsollaInventoryItemsRequest;
+    using String = typename std::basic_string<char, std::char_traits<char>, Alloc<char>>;
+    template<typename T> using Vector = typename std::vector<T, Alloc<T>>;
+
+    PFInventoryRedeemXsollaInventoryItemsRequestWrapper() = default;
+
+    PFInventoryRedeemXsollaInventoryItemsRequestWrapper(const PFInventoryRedeemXsollaInventoryItemsRequest& model) :
+        ModelWrapper<PFInventoryRedeemXsollaInventoryItemsRequest, Alloc>{ model },
+        m_collectionId{ SafeString(model.collectionId) },
+        m_customTags{ model.customTags, model.customTags + model.customTagsCount },
+        m_entity{ model.entity ? std::optional<PFEntityKeyWrapper<Alloc>>{ *model.entity } : std::nullopt },
+        m_orderId{ SafeString(model.orderId) },
+        m_xsollaToken{ SafeString(model.xsollaToken) }
+    {
+        SetModelPointers();
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsRequestWrapper(const PFInventoryRedeemXsollaInventoryItemsRequestWrapper& src) :
+        PFInventoryRedeemXsollaInventoryItemsRequestWrapper{ src.Model() }
+    {
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsRequestWrapper(PFInventoryRedeemXsollaInventoryItemsRequestWrapper&& src) :
+        PFInventoryRedeemXsollaInventoryItemsRequestWrapper{}
+    {
+        swap(*this, src);
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsRequestWrapper& operator=(PFInventoryRedeemXsollaInventoryItemsRequestWrapper src)
+    {
+        swap(*this, src);
+        return *this;
+    }
+
+    virtual ~PFInventoryRedeemXsollaInventoryItemsRequestWrapper() = default;
+
+    friend void swap(PFInventoryRedeemXsollaInventoryItemsRequestWrapper& lhs, PFInventoryRedeemXsollaInventoryItemsRequestWrapper& rhs)
+    {
+        using std::swap;
+        swap(lhs.m_model, rhs.m_model);
+        swap(lhs.m_collectionId, rhs.m_collectionId);
+        swap(lhs.m_customTags, rhs.m_customTags);
+        swap(lhs.m_entity, rhs.m_entity);
+        swap(lhs.m_orderId, rhs.m_orderId);
+        swap(lhs.m_xsollaToken, rhs.m_xsollaToken);
+        lhs.SetModelPointers();
+        rhs.SetModelPointers();
+    }
+
+    String const& GetCollectionId() const
+    {
+        return m_collectionId;
+    }
+
+    void SetCollectionId(String value)
+    {
+        m_collectionId = std::move(value);
+        this->m_model.collectionId =  m_collectionId.empty() ? nullptr : m_collectionId.data();
+    }
+
+    StringDictionaryEntryVector<Alloc> const& GetCustomTags() const
+    {
+        return m_customTags;
+    }
+
+    void SetCustomTags(StringDictionaryEntryVector<Alloc> value)
+    {
+        m_customTags = std::move(value);
+        this->m_model.customTags =  m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.customTagsCount =  static_cast<uint32_t>(m_customTags.size());
+    }
+
+    std::optional<PFEntityKeyWrapper<Alloc>> const& GetEntity() const
+    {
+        return m_entity;
+    }
+
+    void SetEntity(std::optional<PFEntityKeyWrapper<Alloc>> value)
+    {
+        m_entity = std::move(value);
+        this->m_model.entity = m_entity ? &m_entity->Model() : nullptr;
+    }
+
+    String const& GetOrderId() const
+    {
+        return m_orderId;
+    }
+
+    void SetOrderId(String value)
+    {
+        m_orderId = std::move(value);
+        this->m_model.orderId =  m_orderId.empty() ? nullptr : m_orderId.data();
+    }
+
+    String const& GetXsollaToken() const
+    {
+        return m_xsollaToken;
+    }
+
+    void SetXsollaToken(String value)
+    {
+        m_xsollaToken = std::move(value);
+        this->m_model.xsollaToken =  m_xsollaToken.empty() ? nullptr : m_xsollaToken.data();
+    }
+
+private:
+    void SetModelPointers()
+    {
+        this->m_model.collectionId = m_collectionId.empty() ? nullptr : m_collectionId.data();
+        this->m_model.customTags = m_customTags.empty() ? nullptr : m_customTags.data();
+        this->m_model.entity = m_entity ?  &m_entity->Model() : nullptr;
+        this->m_model.orderId = m_orderId.empty() ? nullptr : m_orderId.data();
+        this->m_model.xsollaToken = m_xsollaToken.empty() ? nullptr : m_xsollaToken.data();
+    }
+
+    String m_collectionId;
+    StringDictionaryEntryVector<Alloc> m_customTags;
+    std::optional<PFEntityKeyWrapper<Alloc>> m_entity;
+    String m_orderId;
+    String m_xsollaToken;
+};
+
+template<template<typename AllocT> class Alloc = std::allocator>
+class PFInventoryRedeemXsollaInventoryItemsResponseWrapper : public ModelWrapper<PFInventoryRedeemXsollaInventoryItemsResponse, Alloc>
+{
+public:
+    using ModelType = PFInventoryRedeemXsollaInventoryItemsResponse;
+    using String = typename std::basic_string<char, std::char_traits<char>, Alloc<char>>;
+    template<typename T> using Vector = typename std::vector<T, Alloc<T>>;
+
+    PFInventoryRedeemXsollaInventoryItemsResponseWrapper() = default;
+
+    PFInventoryRedeemXsollaInventoryItemsResponseWrapper(const PFInventoryRedeemXsollaInventoryItemsResponse& model) :
+        ModelWrapper<PFInventoryRedeemXsollaInventoryItemsResponse, Alloc>{ model },
+        m_failed{ model.failed, model.failed + model.failedCount },
+        m_succeeded{ model.succeeded, model.succeeded + model.succeededCount },
+        m_transactionIds{ model.transactionIds, model.transactionIds + model.transactionIdsCount }
+    {
+        SetModelPointers();
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsResponseWrapper(const PFInventoryRedeemXsollaInventoryItemsResponseWrapper& src) :
+        PFInventoryRedeemXsollaInventoryItemsResponseWrapper{ src.Model() }
+    {
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsResponseWrapper(PFInventoryRedeemXsollaInventoryItemsResponseWrapper&& src) :
+        PFInventoryRedeemXsollaInventoryItemsResponseWrapper{}
+    {
+        swap(*this, src);
+    }
+
+    PFInventoryRedeemXsollaInventoryItemsResponseWrapper& operator=(PFInventoryRedeemXsollaInventoryItemsResponseWrapper src)
+    {
+        swap(*this, src);
+        return *this;
+    }
+
+    virtual ~PFInventoryRedeemXsollaInventoryItemsResponseWrapper() = default;
+
+    friend void swap(PFInventoryRedeemXsollaInventoryItemsResponseWrapper& lhs, PFInventoryRedeemXsollaInventoryItemsResponseWrapper& rhs)
     {
         using std::swap;
         swap(lhs.m_model, rhs.m_model);
@@ -6000,7 +6430,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventorySubtractInventoryItemsRequestWrapper& operator=(PFInventorySubtractInventoryItemsRequestWrapper src) 
+    PFInventorySubtractInventoryItemsRequestWrapper& operator=(PFInventorySubtractInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6176,7 +6606,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventorySubtractInventoryItemsResponseWrapper& operator=(PFInventorySubtractInventoryItemsResponseWrapper src) 
+    PFInventorySubtractInventoryItemsResponseWrapper& operator=(PFInventorySubtractInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6280,7 +6710,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransferInventoryItemsRequestWrapper& operator=(PFInventoryTransferInventoryItemsRequestWrapper src) 
+    PFInventoryTransferInventoryItemsRequestWrapper& operator=(PFInventoryTransferInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6501,7 +6931,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryTransferInventoryItemsResponseWrapper& operator=(PFInventoryTransferInventoryItemsResponseWrapper src) 
+    PFInventoryTransferInventoryItemsResponseWrapper& operator=(PFInventoryTransferInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6643,7 +7073,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryUpdateInventoryItemsRequestWrapper& operator=(PFInventoryUpdateInventoryItemsRequestWrapper src) 
+    PFInventoryUpdateInventoryItemsRequestWrapper& operator=(PFInventoryUpdateInventoryItemsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -6781,7 +7211,7 @@ public:
         swap(*this, src);
     }
 
-    PFInventoryUpdateInventoryItemsResponseWrapper& operator=(PFInventoryUpdateInventoryItemsResponseWrapper src) 
+    PFInventoryUpdateInventoryItemsResponseWrapper& operator=(PFInventoryUpdateInventoryItemsResponseWrapper src)
     {
         swap(*this, src);
         return *this;

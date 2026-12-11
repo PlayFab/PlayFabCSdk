@@ -28,7 +28,7 @@ HRESULT FileResetCloudAsyncProvider::DoWork(RunContext runContext)
                 hr = E_ABORT; // a held reset ends when cancelled (XAsyncCancel, uninitialize)
                 break;
             }
-            Schedule(20);
+            ParkAtFaultPointForDebug("ResetCloud.Start", *this);
             return E_PENDING;
         case PFGameSaveFaultAction::Fail:
             hr = faultHr;

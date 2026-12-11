@@ -32,6 +32,7 @@ Each provider wraps a `FolderSyncManager` workflow step into an `XAsyncBlock`-co
 
 | File | Class/Functions | Role |
 |------|-----------------|------|
+| `GameSaveAsyncProvider.h` | `GameSaveAsyncProvider<CallT>` | `XAsyncProviderBase` template that the async providers derive from; `Begin` schedules the first `DoWork`. |
 | `GameSaveGlobalState.h/cpp` | `GameSaveGlobalState` | Singleton owning all state. Creates/finds `FolderSyncManager` per user. Holds debug overrides, device ID, run context. Implements `ITerminationListener` for cleanup. |
 | `UICallbackManager.h/cpp` | `UICallbackManager` | Fires UI callbacks on the caller's thread via task queue, blocks state machine until user responds via `SetUi*Response`. Each callback type has its own wait/signal pair. |
 | `GameSaveHttpClient.h/cpp` | `GameSaveHttpClient` (static) | Makes HTTP calls to PlayFab GameSave service endpoints. Handles auth token injection, JSON parsing, error mapping. |
@@ -51,11 +52,15 @@ The core sync logic. `FolderSyncManager` orchestrates these steps in sequence.
 
 | File | Class | State Enum | Role |
 |------|-------|------------|------|
-| `FolderSyncManager.h/cpp` | `FolderSyncManager` | N/A (orchestrator) | Per-user sync orchestrator. Owns all step objects, manifests, file/folder sets. Routes `DoWorkFolderDownload`/`DoWorkFolderUpload` through the step sequence. |
+| `FolderSyncManager.h/cpp` | `FolderSyncManager` | N/A (orchestrator) | Per-user sync orchestrator. Owns all step objects (including `RelockStep`), manifests, file/folder sets, and the per-user sync mutex. Admits operations (`TryReserveDownload`/`TryReserveUpload`/`TryReserveResetCloud`) and routes `DoWorkFolderDownload`/`DoWorkFolderUpload` through the step sequence. |
 | `LockStep.h/cpp` | `LockStep` | `LockStage` (Login, ListManifests, SelectBaselineAndCheckContention, CreatePendingManifest, WaitForActiveDeviceContentionUI, ..., LockDone) | First step in download. Logs in, lists manifests, selects baseline (with rollback support), detects active device contention, creates pending manifest. |
+| `LockStepRules.cpp` | `LockStep` (pure rules) | N/A | Manifest-selection rules split out of `LockStep.cpp`: `TryGetLatestFinalizedManifest`, `TryGetLatestPendingManifest`, `SelectBaselineManifest` (rollback target selection), `CreateInitManifestRequest`. |
+| `RelockStep.h/cpp` | `RelockStep` | `RelockStage` (CreatePendingManifest, RefreshManifests, WaitForFailedUI_*, RelockStepFailure, RelockDone) | Re-acquires a pending manifest (the active-device lock) after a previous upload's TakeLock failed or was cancelled. Refreshes manifests on `BaseVersionNotAvailable` and retries a capped number of times on version collisions. |
 | `CompareStep.h/cpp` | `CompareStep` | `CompareStage` (GetManifestDownloadDetails, GetExtendedManifest, ReadLocalManifest, WaitForConflictUI, ..., CompareDone) | Fetches extended manifest, scans local files, marks files for upload/download/delete, detects conflicts at root-subfolder level, triggers conflict UI. |
+| `CompareStepRules.cpp` | `CompareStep` (pure rules) | N/A | Diff and conflict rules split out of `CompareStep.cpp`: `MarkFilesToSync`, `MarkFilesToTransferUpon*`, `MarkFilesToDeleteUpon*`, `MarkFoldersToCreateUpon*`, `MarkFoldersToDeleteUpon*`, `CollectConflictingUnitKeys`, `ScanForConflicts`, `HasLocalFileChanged`, `HasRemoteFileChanged`, `MarkCompressedFilesToKeep`. |
 | `DownloadStep.h/cpp` | `DownloadStep` | `DownloadStage` (DownloadStart, QueryStorage, Download, UncompressFiles, UpdateLocalManifest, ..., DownloadDone) | Downloads compressed files from Azure, checks disk space, uncompresses into save folder, updates local state manifest. |
 | `UploadStep.h/cpp` | `UploadStep` | `UploadStage` (UploadStart, CompressFiles, InitiateUpload, UploadFile, FinalizeManifest, ListManifestsAfterUpload, PromoteIfNeeded, TakeLock, ..., UploadDone) | Compresses changed files into ZIP bundles, uploads via Azure URLs, finalizes manifest, handles known-good promotion and re-lock after upload. |
+| `UploadStepRules.cpp` | `UploadStep` (pure rules) | N/A | ZIP batching rules split out of `UploadStep.cpp`: `PopFileDetailBelowSize`, `SplitUploadsIntoZipBatches`. |
 | `ResetCloudStep.h/cpp` | `ResetCloudStep` | `ResetCloudStage` (Login, ListManifests, DeleteManifests, ..., ResetCloudDone) | Dev/test utility. Logs in, lists all manifests, deletes them all. |
 | `SetSaveDescriptionStep.h/cpp` | `SetSaveDescriptionStep` | `SetSaveDescriptionStage` (Start, ..., Done) | Updates pending manifest with short save description via service call. |
 | `ActiveDevicePollWorker.h/cpp` | `ActiveDevicePollWorker` | N/A (timer-based) | Background timer that polls service to detect if another device took active status. Fires `PFGameSaveFilesActiveDeviceChangedCallback` if detected. |

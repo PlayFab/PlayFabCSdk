@@ -120,56 +120,155 @@ private:
     SharedPtr<ArchiveContext> m_archiveContext;
 };
 
-// Debug: a mock service call held in flight like a slow HTTP request.
-// Completes S_OK once its fault point is no longer paused (the call then runs normally), or E_ABORT
-// once its cancellation token is cancelled (XAsyncCancel of the SDK call, uninitialize), which is how
-// a cancelled libHttpClient request completes.
+// Debug: a mock service call held in flight like a slow HTTP request, until its fault point no longer
+// holds it (resumed, cleared or re-armed) - then it completes S_OK and the call runs - or until its
+// cancellation token is cancelled (XAsyncCancel of the SDK call, uninitialize) - then it completes
+// E_ABORT, which is how a cancelled libHttpClient request completes.
+// Nothing is scheduled while it's held: it's released from the thread that changes the fault point
+// (WakeHeldServiceCallsForDebug) or cancels it. Polling with delayed task queue callbacks made a test
+// hang whenever one of them didn't fire, and a poll could consume a one-shot Fail armed for the next call.
+class HeldServiceCallMockProvider;
+
+struct HeldServiceCall : public ICancellationListener, public std::enable_shared_from_this<HeldServiceCall>
+{
+    explicit HeldServiceCall(const char* point) : point{ point } {}
+
+    // Releases the held call if it's cancelled or its point no longer holds it.
+    void Evaluate(bool cancelled) noexcept;
+    void OnCancellation() override { Evaluate(true); }
+
+    const String point;
+    // Guards provider. Never held while releasing the call: completing it can destroy the provider on
+    // this thread, and its destructor takes the cancellation token's lock, which Cancel holds while
+    // calling OnCancellation.
+    std::mutex mutex;
+    HeldServiceCallMockProvider* provider{ nullptr };
+
+    // Links in the list of held calls (guarded by HeldServiceCallsMutex)
+    HeldServiceCall* prev{ nullptr };
+    HeldServiceCall* next{ nullptr };
+};
+
+static std::mutex& HeldServiceCallsMutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+// Every held call, linked through the calls themselves: a static container would be freed at process
+// exit through this DLL's operator delete, after the memory hooks it routes to are gone.
+static HeldServiceCall* s_heldServiceCalls{ nullptr }; // guarded by HeldServiceCallsMutex
+
+static void AddHeldServiceCall(HeldServiceCall& call)
+{
+    std::lock_guard<std::mutex> lock(HeldServiceCallsMutex());
+    call.next = s_heldServiceCalls;
+    if (call.next != nullptr)
+    {
+        call.next->prev = &call;
+    }
+    s_heldServiceCalls = &call;
+}
+
+static void RemoveHeldServiceCall(HeldServiceCall& call)
+{
+    std::lock_guard<std::mutex> lock(HeldServiceCallsMutex());
+    if (call.prev == nullptr && s_heldServiceCalls != &call)
+    {
+        return; // not in the list
+    }
+    (call.prev != nullptr ? call.prev->next : s_heldServiceCalls) = call.next;
+    if (call.next != nullptr)
+    {
+        call.next->prev = call.prev;
+    }
+    call.prev = nullptr;
+    call.next = nullptr;
+}
+
 class HeldServiceCallMockProvider : public XAsyncProviderBase
 {
 public:
     template<size_t n>
-    HeldServiceCallMockProvider(RunContext&& rc, XAsyncBlock* async, const char(&identityName)[n], const char* point, bool once) :
+    HeldServiceCallMockProvider(RunContext&& rc, XAsyncBlock* async, const char(&identityName)[n], const char* point) :
         XAsyncProviderBase{ std::move(rc), async, identityName },
-        m_point{ point },
-        m_once{ once }
+        m_held{ MakeShared<HeldServiceCall>(point) }
     {
+    }
+
+    ~HeldServiceCallMockProvider() noexcept
+    {
+        if (m_token.has_value())
+        {
+            m_token->UnregisterForNotificationAndCheck(*m_held);
+        }
+        {
+            std::lock_guard<std::mutex> lock(m_held->mutex);
+            m_held->provider = nullptr;
+        }
+        RemoveHeldServiceCall(*m_held);
+    }
+
+    // Called once, by the HeldServiceCall::Evaluate that took the provider (without its mutex held)
+    void Release(bool cancelled) noexcept
+    {
+        if (cancelled)
+        {
+            TRACE_WARNING("[GAME SAVE] GameSaveServiceMock: held call '%s' cancelled", m_held->point.c_str());
+            Fail(E_ABORT);
+        }
+        else
+        {
+            TRACE_WARNING("[GAME SAVE] GameSaveServiceMock: held call '%s' released", m_held->point.c_str());
+            Complete(0);
+        }
     }
 
 protected:
     HRESULT DoWork(RunContext runContext) override
     {
-        if (runContext.CancellationToken().IsCancelled())
         {
-            TRACE_WARNING("[GAME SAVE] GameSaveServiceMock: held call '%s' cancelled", m_point.c_str());
-            Fail(E_ABORT);
-            return E_ABORT;
+            std::lock_guard<std::mutex> lock(m_held->mutex);
+            m_held->provider = this;
         }
-        HRESULT hr = S_OK;
-        // PauseOnce holds this call alone (later calls pass the point); Pause holds every call.
-        const bool held = m_once ? IsFaultPointHoldingForDebug(m_point.c_str()) : CheckFaultPointForDebug(m_point.c_str(), hr) == PFGameSaveFaultAction::Pause;
-        if (held)
-        {
-            RETURN_IF_FAILED(Schedule(kHeldCallPollMs));
-            return E_PENDING;
-        }
-        TRACE_WARNING("[GAME SAVE] GameSaveServiceMock: held call '%s' released", m_point.c_str());
-        Complete(0);
+        AddHeldServiceCall(*m_held);
+        // Registered before the checks below, so a change made meanwhile still releases it.
+        m_token.emplace(runContext.CancellationToken());
+        const bool cancelled = m_token->RegisterForNotificationAndCheck(*m_held);
+        m_held->Evaluate(cancelled);
         return E_PENDING;
     }
 
 private:
-    static constexpr uint32_t kHeldCallPollMs = 20;
-    const String m_point;
-    const bool m_once;
+    SharedPtr<HeldServiceCall> m_held;
+    std::optional<PlayFab::CancellationToken> m_token;
 };
+
+void HeldServiceCall::Evaluate(bool cancelled) noexcept
+{
+    // Completing the call can destroy the provider, and with it the provider's reference to this.
+    SharedPtr<HeldServiceCall> self = shared_from_this();
+    HeldServiceCallMockProvider* released{ nullptr };
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (provider == nullptr || (!cancelled && IsFaultPointHoldingForDebug(point.c_str())))
+        {
+            return;
+        }
+        // Taking the provider makes this the only caller that releases it, and nothing else completes or
+        // destroys it until Release does, so it's released after unlocking.
+        released = provider;
+        provider = nullptr;
+    }
+    released->Release(cancelled);
+}
 
 class HeldServiceCallMockOp : public XAsyncOperation<void>
 {
 public:
-    HeldServiceCallMockOp(const char* point, bool once, PlayFab::RunContext runContext) noexcept :
+    HeldServiceCallMockOp(const char* point, PlayFab::RunContext runContext) noexcept :
         XAsyncOperation<void>{ std::move(runContext) },
-        m_point{ point },
-        m_once{ once }
+        m_point{ point }
     {
     }
 
@@ -179,12 +278,11 @@ public:
 private:
     HRESULT OnStarted(XAsyncBlock* async) noexcept override
     {
-        auto provider = MakeUnique<HeldServiceCallMockProvider>(RunContext().DeriveOnQueue(async->queue), async, XASYNC_IDENTITY(HeldServiceCallMockOp), m_point, m_once);
+        auto provider = MakeUnique<HeldServiceCallMockProvider>(RunContext().DeriveOnQueue(async->queue), async, XASYNC_IDENTITY(HeldServiceCallMockOp), m_point);
         return XAsyncProviderBase::Run(std::move(provider));
     }
 
     const char* m_point;
-    const bool m_once;
 };
 
 // Debug fault point at the start of a mock service call ("Service.<Name>", see
@@ -200,8 +298,9 @@ static HRESULT CheckServiceCallFault(_In_z_ const char* point, RunContext& rc, s
         case PFGameSaveFaultAction::Abandon:
             return FAILED(hr) ? hr : E_FAIL;
         case PFGameSaveFaultAction::Pause:
-            // PauseOnce reports Pause for the one call it holds (IsFaultPointHoldingForDebug).
-            held.emplace(RunOperation(MakeUnique<HeldServiceCallMockOp>(point, IsFaultPointHoldingForDebug(point), rc.Derive())));
+            // PauseOnce reports Pause for the one call it holds. The held call stays held while the point
+            // holds it (IsFaultPointHoldingForDebug).
+            held.emplace(RunOperation(MakeUnique<HeldServiceCallMockOp>(point, rc.Derive())));
             return S_OK;
         default:
             return S_OK;
@@ -1330,6 +1429,31 @@ void GameSaveServiceMock::ResumeUpload()
 void GameSaveServiceMock::SetForcedOffline(GameSaveServiceMockForcedOffline forcedOffline)
 {
     m_forcedOffline = forcedOffline;
+}
+
+} // namespace GameSave
+} // namespace PlayFab
+
+namespace PlayFab
+{
+namespace GameSave
+{
+
+void WakeHeldServiceCallsForDebug() noexcept
+{
+    // Evaluate outside the list's lock: releasing a call can destroy its provider, which unlinks it.
+    Vector<SharedPtr<GameSaveWrapper::HeldServiceCall>> calls;
+    {
+        std::lock_guard<std::mutex> lock(GameSaveWrapper::HeldServiceCallsMutex());
+        for (auto call = GameSaveWrapper::s_heldServiceCalls; call != nullptr; call = call->next)
+        {
+            calls.push_back(call->shared_from_this()); // linked calls are owned by a live provider
+        }
+    }
+    for (auto& call : calls)
+    {
+        call->Evaluate(false);
+    }
 }
 
 } // namespace GameSave

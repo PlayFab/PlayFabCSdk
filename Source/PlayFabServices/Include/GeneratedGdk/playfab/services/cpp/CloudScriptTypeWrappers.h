@@ -48,7 +48,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteCloudScriptRequestWrapper& operator=(PFCloudScriptExecuteCloudScriptRequestWrapper src) 
+    PFCloudScriptExecuteCloudScriptRequestWrapper& operator=(PFCloudScriptExecuteCloudScriptRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -186,7 +186,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptScriptExecutionErrorWrapper& operator=(PFCloudScriptScriptExecutionErrorWrapper src) 
+    PFCloudScriptScriptExecutionErrorWrapper& operator=(PFCloudScriptScriptExecutionErrorWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -281,7 +281,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptLogStatementWrapper& operator=(PFCloudScriptLogStatementWrapper src) 
+    PFCloudScriptLogStatementWrapper& operator=(PFCloudScriptLogStatementWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -379,7 +379,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteCloudScriptResultWrapper& operator=(PFCloudScriptExecuteCloudScriptResultWrapper src) 
+    PFCloudScriptExecuteCloudScriptResultWrapper& operator=(PFCloudScriptExecuteCloudScriptResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -581,7 +581,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteCloudScriptServerRequestWrapper& operator=(PFCloudScriptExecuteCloudScriptServerRequestWrapper src) 
+    PFCloudScriptExecuteCloudScriptServerRequestWrapper& operator=(PFCloudScriptExecuteCloudScriptServerRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -737,7 +737,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteEntityCloudScriptRequestWrapper& operator=(PFCloudScriptExecuteEntityCloudScriptRequestWrapper src) 
+    PFCloudScriptExecuteEntityCloudScriptRequestWrapper& operator=(PFCloudScriptExecuteEntityCloudScriptRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -891,7 +891,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteFunctionRequestWrapper& operator=(PFCloudScriptExecuteFunctionRequestWrapper src) 
+    PFCloudScriptExecuteFunctionRequestWrapper& operator=(PFCloudScriptExecuteFunctionRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1015,7 +1015,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptFunctionExecutionErrorWrapper& operator=(PFCloudScriptFunctionExecutionErrorWrapper src) 
+    PFCloudScriptFunctionExecutionErrorWrapper& operator=(PFCloudScriptFunctionExecutionErrorWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1112,7 +1112,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptExecuteFunctionResultWrapper& operator=(PFCloudScriptExecuteFunctionResultWrapper src) 
+    PFCloudScriptExecuteFunctionResultWrapper& operator=(PFCloudScriptExecuteFunctionResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1243,7 +1243,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptListFunctionsRequestWrapper& operator=(PFCloudScriptListFunctionsRequestWrapper src) 
+    PFCloudScriptListFunctionsRequestWrapper& operator=(PFCloudScriptListFunctionsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1311,7 +1311,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptEventHubFunctionModelWrapper& operator=(PFCloudScriptEventHubFunctionModelWrapper src) 
+    PFCloudScriptEventHubFunctionModelWrapper& operator=(PFCloudScriptEventHubFunctionModelWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1404,7 +1404,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptListEventHubFunctionsResultWrapper& operator=(PFCloudScriptListEventHubFunctionsResultWrapper src) 
+    PFCloudScriptListEventHubFunctionsResultWrapper& operator=(PFCloudScriptListEventHubFunctionsResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1473,7 +1473,7 @@ public:
         swap(*this, src);
     }
 
-    PFCloudScriptRegisterEventHubFunctionRequestWrapper& operator=(PFCloudScriptRegisterEventHubFunctionRequestWrapper src) 
+    PFCloudScriptRegisterEventHubFunctionRequestWrapper& operator=(PFCloudScriptRegisterEventHubFunctionRequestWrapper src)
     {
         swap(*this, src);
         return *this;

@@ -46,7 +46,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataAbortFileUploadsRequestWrapper& operator=(PFDataAbortFileUploadsRequestWrapper src) 
+    PFDataAbortFileUploadsRequestWrapper& operator=(PFDataAbortFileUploadsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -155,7 +155,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataAbortFileUploadsResponseWrapper& operator=(PFDataAbortFileUploadsResponseWrapper src) 
+    PFDataAbortFileUploadsResponseWrapper& operator=(PFDataAbortFileUploadsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -233,7 +233,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataDeleteFilesRequestWrapper& operator=(PFDataDeleteFilesRequestWrapper src) 
+    PFDataDeleteFilesRequestWrapper& operator=(PFDataDeleteFilesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -342,7 +342,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataDeleteFilesResponseWrapper& operator=(PFDataDeleteFilesResponseWrapper src) 
+    PFDataDeleteFilesResponseWrapper& operator=(PFDataDeleteFilesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -419,7 +419,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataFinalizeFileUploadsRequestWrapper& operator=(PFDataFinalizeFileUploadsRequestWrapper src) 
+    PFDataFinalizeFileUploadsRequestWrapper& operator=(PFDataFinalizeFileUploadsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -527,7 +527,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataGetFileMetadataWrapper& operator=(PFDataGetFileMetadataWrapper src) 
+    PFDataGetFileMetadataWrapper& operator=(PFDataGetFileMetadataWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -641,7 +641,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataFinalizeFileUploadsResponseWrapper& operator=(PFDataFinalizeFileUploadsResponseWrapper src) 
+    PFDataFinalizeFileUploadsResponseWrapper& operator=(PFDataFinalizeFileUploadsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -732,7 +732,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataGetFilesRequestWrapper& operator=(PFDataGetFilesRequestWrapper src) 
+    PFDataGetFilesRequestWrapper& operator=(PFDataGetFilesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -813,7 +813,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataGetFilesResponseWrapper& operator=(PFDataGetFilesResponseWrapper src) 
+    PFDataGetFilesResponseWrapper& operator=(PFDataGetFilesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -905,7 +905,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataGetObjectsRequestWrapper& operator=(PFDataGetObjectsRequestWrapper src) 
+    PFDataGetObjectsRequestWrapper& operator=(PFDataGetObjectsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1002,7 +1002,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataObjectResultWrapper& operator=(PFDataObjectResultWrapper src) 
+    PFDataObjectResultWrapper& operator=(PFDataObjectResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1096,7 +1096,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataGetObjectsResponseWrapper& operator=(PFDataGetObjectsResponseWrapper src) 
+    PFDataGetObjectsResponseWrapper& operator=(PFDataGetObjectsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1189,7 +1189,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataInitiateFileUploadsRequestWrapper& operator=(PFDataInitiateFileUploadsRequestWrapper src) 
+    PFDataInitiateFileUploadsRequestWrapper& operator=(PFDataInitiateFileUploadsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1299,7 +1299,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataInitiateFileUploadMetadataWrapper& operator=(PFDataInitiateFileUploadMetadataWrapper src) 
+    PFDataInitiateFileUploadMetadataWrapper& operator=(PFDataInitiateFileUploadMetadataWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1379,7 +1379,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataInitiateFileUploadsResponseWrapper& operator=(PFDataInitiateFileUploadsResponseWrapper src) 
+    PFDataInitiateFileUploadsResponseWrapper& operator=(PFDataInitiateFileUploadsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1472,7 +1472,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataSetObjectWrapper& operator=(PFDataSetObjectWrapper src) 
+    PFDataSetObjectWrapper& operator=(PFDataSetObjectWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1582,7 +1582,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataSetObjectsRequestWrapper& operator=(PFDataSetObjectsRequestWrapper src) 
+    PFDataSetObjectsRequestWrapper& operator=(PFDataSetObjectsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1693,7 +1693,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataSetObjectInfoWrapper& operator=(PFDataSetObjectInfoWrapper src) 
+    PFDataSetObjectInfoWrapper& operator=(PFDataSetObjectInfoWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1786,7 +1786,7 @@ public:
         swap(*this, src);
     }
 
-    PFDataSetObjectsResponseWrapper& operator=(PFDataSetObjectsResponseWrapper src) 
+    PFDataSetObjectsResponseWrapper& operator=(PFDataSetObjectsResponseWrapper src)
     {
         swap(*this, src);
         return *this;

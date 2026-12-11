@@ -48,6 +48,7 @@ public:
         {
             m_cancellationToken->UnregisterForNotificationAndCheck(*this);
         }
+        ReleaseParkedTaskForDebug(*this);
 
         if (m_folderSync)
         {
@@ -80,6 +81,7 @@ public:
     // ICancellationListener. See DownloadAsyncProvider::OnCancellation.
     void OnCancellation() override
     {
+        WakeParkedTaskForDebug(*this);
         if (m_folderSync)
         {
             m_folderSync->GetUIManager().CancelUIWaitForTask(*this);
@@ -95,11 +97,6 @@ public:
     {
         TRACE_TASK("UploadAsyncProvider.ScheduleNow");
         Schedule(0);
-    }
-
-    void ScheduleAfter(uint32_t delayMs) override
-    {
-        Schedule(delayMs);
     }
 
 protected:

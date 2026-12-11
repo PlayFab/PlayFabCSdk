@@ -40,6 +40,7 @@ public:
         {
             m_cancellationToken->UnregisterForNotificationAndCheck(*this);
         }
+        ReleaseParkedTaskForDebug(*this);
 
         if (m_folderSync)
         {
@@ -85,11 +86,13 @@ public:
     }
 
     // ICancellationListener. XAsyncOp::Cancel only cancels the RunContext token; if the workflow is
-    // parked waiting for a UI response nothing would ever run DoWork again, so the operation would
-    // never complete and the reservation would never be released. Wake it so DoWork observes the
-    // cancellation and fails with E_ABORT. In-flight service calls observe the token themselves.
+    // parked waiting for a UI response, or at a paused debug fault point, nothing would ever run DoWork
+    // again, so the operation would never complete and the reservation would never be released. Wake it
+    // so DoWork observes the cancellation and fails with E_ABORT. In-flight service calls observe the
+    // token themselves.
     void OnCancellation() override
     {
+        WakeParkedTaskForDebug(*this);
         if (m_folderSync)
         {
             m_folderSync->GetUIManager().CancelUIWaitForTask(*this);
@@ -108,11 +111,6 @@ public:
         m_singleThreadProviderValidation.AssertUponSchedule();
 #endif
         Schedule(0);
-    }
-
-    void ScheduleAfter(uint32_t delayMs) override
-    {
-        Schedule(delayMs);
     }
 
 protected:

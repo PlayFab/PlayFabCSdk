@@ -81,7 +81,8 @@ public:
     // fails the first write after a passing space check. enable=false turns the simulation off.
     static void SetSimulatedDiskFullForDebug(bool enable, uint64_t bytesBeforeFull) noexcept;
     // Test-only: the volume is already nearly full. GetAvailableStorageSize reports freeBytes (less
-    // whatever has since been written) and writes beyond it fail as on a full disk.
+    // whatever has since been written, plus whatever DeleteLocalFile has freed) and writes beyond it fail
+    // as on a full disk.
     static void SetSimulatedDiskFreeSpaceForDebug(bool enable, uint64_t freeBytes) noexcept;
 
 private:

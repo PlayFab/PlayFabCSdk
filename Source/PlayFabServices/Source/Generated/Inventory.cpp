@@ -321,6 +321,41 @@ AsyncOp<GetTransactionHistoryResponse> InventoryAPI::GetTransactionHistory(
     });
 }
 
+AsyncOp<GetXsollaPaymentTokenResponse> InventoryAPI::GetXsollaPaymentToken(
+    Entity const& entity,
+    const GetXsollaPaymentTokenRequest& request,
+    RunContext rc
+)
+{
+    const char* path{ "/Inventory/GetXsollaPaymentToken" };
+    JsonValue requestBody = request.ToJson();
+
+    auto requestOp = ServicesHttpClient::MakeEntityRequest(
+        ServicesCacheId::InventoryGetXsollaPaymentToken,
+        entity,
+        path,
+        requestBody,
+        std::move(rc)
+    );
+
+    return requestOp.Then([](Result<ServiceResponse> result) -> Result<GetXsollaPaymentTokenResponse>
+    {
+        RETURN_IF_FAILED(result.hr);
+
+        auto serviceResponse = result.ExtractPayload();
+        if (serviceResponse.HttpCode >= 200 && serviceResponse.HttpCode < 300)
+        {
+            GetXsollaPaymentTokenResponse resultModel;
+            RETURN_IF_FAILED(resultModel.FromJson(serviceResponse.Data));
+            return resultModel;
+        }
+        else
+        {
+            return Result<GetXsollaPaymentTokenResponse>{ ServiceErrorToHR(serviceResponse.ErrorCode), std::move(serviceResponse.ErrorMessage) };
+        }
+    });
+}
+
 AsyncOp<PurchaseInventoryItemsResponse> InventoryAPI::PurchaseInventoryItems(
     Entity const& entity,
     const PurchaseInventoryItemsRequest& request,
@@ -564,6 +599,41 @@ AsyncOp<RedeemSteamInventoryItemsResponse> InventoryAPI::RedeemSteamInventoryIte
         else
         {
             return Result<RedeemSteamInventoryItemsResponse>{ ServiceErrorToHR(serviceResponse.ErrorCode), std::move(serviceResponse.ErrorMessage) };
+        }
+    });
+}
+
+AsyncOp<RedeemXsollaInventoryItemsResponse> InventoryAPI::RedeemXsollaInventoryItems(
+    Entity const& entity,
+    const RedeemXsollaInventoryItemsRequest& request,
+    RunContext rc
+)
+{
+    const char* path{ "/Inventory/RedeemXsollaInventoryItems" };
+    JsonValue requestBody = request.ToJson();
+
+    auto requestOp = ServicesHttpClient::MakeEntityRequest(
+        ServicesCacheId::InventoryRedeemXsollaInventoryItems,
+        entity,
+        path,
+        requestBody,
+        std::move(rc)
+    );
+
+    return requestOp.Then([](Result<ServiceResponse> result) -> Result<RedeemXsollaInventoryItemsResponse>
+    {
+        RETURN_IF_FAILED(result.hr);
+
+        auto serviceResponse = result.ExtractPayload();
+        if (serviceResponse.HttpCode >= 200 && serviceResponse.HttpCode < 300)
+        {
+            RedeemXsollaInventoryItemsResponse resultModel;
+            RETURN_IF_FAILED(resultModel.FromJson(serviceResponse.Data));
+            return resultModel;
+        }
+        else
+        {
+            return Result<RedeemXsollaInventoryItemsResponse>{ ServiceErrorToHR(serviceResponse.ErrorCode), std::move(serviceResponse.ErrorMessage) };
         }
     });
 }

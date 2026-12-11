@@ -52,6 +52,8 @@ The team-wide C/C++ source rules (flat C `PF` prefix public API, XAsync pattern 
 - External dependencies → `specs/DEPENDENCIES.md`
 - Test framework → `Test/AGENTS.md`
 - Game save deep dive → `specs/playfab-gamesave/ai-summary.md`
+- Private GRTS builds (PC) / Xbox devkit flashing and OS overlays → `specs/grts/README.md`
+- GameSave in GRTS (design, tests, investigations) → `specs/playfab-gamesave/xbox-testing/pfgamesave-grts.md`
 - Full AI bootstrap → `AGENTS.md`
 
 ## Solutions

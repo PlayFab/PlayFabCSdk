@@ -43,7 +43,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayStreamExportPlayersInSegmentRequestWrapper& operator=(PFPlayStreamExportPlayersInSegmentRequestWrapper src) 
+    PFPlayStreamExportPlayersInSegmentRequestWrapper& operator=(PFPlayStreamExportPlayersInSegmentRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -109,7 +109,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayStreamExportPlayersInSegmentResultWrapper& operator=(PFPlayStreamExportPlayersInSegmentResultWrapper src) 
+    PFPlayStreamExportPlayersInSegmentResultWrapper& operator=(PFPlayStreamExportPlayersInSegmentResultWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -188,7 +188,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayStreamGetPlayersInSegmentExportRequestWrapper& operator=(PFPlayStreamGetPlayersInSegmentExportRequestWrapper src) 
+    PFPlayStreamGetPlayersInSegmentExportRequestWrapper& operator=(PFPlayStreamGetPlayersInSegmentExportRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -254,7 +254,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayStreamGetPlayersInSegmentExportResponseWrapper& operator=(PFPlayStreamGetPlayersInSegmentExportResponseWrapper src) 
+    PFPlayStreamGetPlayersInSegmentExportResponseWrapper& operator=(PFPlayStreamGetPlayersInSegmentExportResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -333,7 +333,7 @@ public:
         swap(*this, src);
     }
 
-    PFPlayStreamGetSegmentPlayerCountRequestWrapper& operator=(PFPlayStreamGetSegmentPlayerCountRequestWrapper src) 
+    PFPlayStreamGetSegmentPlayerCountRequestWrapper& operator=(PFPlayStreamGetSegmentPlayerCountRequestWrapper src)
     {
         swap(*this, src);
         return *this;

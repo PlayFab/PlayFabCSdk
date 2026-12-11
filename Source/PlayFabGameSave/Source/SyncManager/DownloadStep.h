@@ -97,6 +97,8 @@ private:
     uint64_t m_totalUncompressedSizeBytes{};
     uint64_t m_currentUncompressedSizeBytes{};
     uint64_t m_totalCompressedSizeBytes{};
+    // Peak disk use of the download, from QueryStorage; the out-of-storage prompt reports it.
+    uint64_t m_requiredDownloadBytes{};
     // Cumulative compressed bytes successfully downloaded so far. Used for accurate dynamic progress.
     uint64_t m_currentCompressedSizeBytes{};
     LocalUser m_localUser;

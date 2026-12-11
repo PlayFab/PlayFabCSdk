@@ -455,6 +455,7 @@ PF Services,Inventory,PFInventoryGetInventoryCollectionIdsAsync,EntityToken,Inve
 PF Services,Inventory,PFInventoryGetInventoryItemsAsync,EntityToken,Inventory,GetInventoryItems,false,Yes,Yes,Yes,Yes,Yes,Yes,Yes
 PF Services,Inventory,PFInventoryGetInventoryOperationStatusAsync,EntityToken,Inventory,GetInventoryOperationStatus,false,Yes,No,No,No,No,No,No
 PF Services,Inventory,PFInventoryGetTransactionHistoryAsync,EntityToken,Inventory,GetTransactionHistory,false,Yes,No,No,Yes,No,No,Yes
+PF Services,Inventory,PFInventoryGetXsollaPaymentTokenAsync,EntityToken,Inventory,GetXsollaPaymentToken,false,No,No,No,No,No,No,No
 PF Services,Inventory,PFInventoryPurchaseInventoryItemsAsync,EntityToken,Inventory,PurchaseInventoryItems,false,Yes,Yes,Yes,Yes,Yes,Yes,Yes
 PF Services,Inventory,PFInventoryRedeemAppleAppStoreInventoryItemsAsync,EntityToken,Inventory,RedeemAppleAppStoreInventoryItems,false,Yes,No,No,No,No,Yes,No
 PF Services,Inventory,PFInventoryRedeemAppleAppStoreWithJwsInventoryItemsAsync,EntityToken,Inventory,RedeemAppleAppStoreWithJwsInventoryItems,false,No,No,No,No,No,No,No
@@ -463,6 +464,7 @@ PF Services,Inventory,PFInventoryRedeemMicrosoftStoreInventoryItemsAsync,EntityT
 PF Services,Inventory,PFInventoryRedeemNintendoEShopInventoryItemsAsync,EntityToken,Inventory,RedeemNintendoEShopInventoryItems,false,Yes,Yes,No,Yes,No,No,Yes
 PF Services,Inventory,PFInventoryRedeemPlayStationStoreInventoryItemsAsync,EntityToken,Inventory,RedeemPlayStationStoreInventoryItems,false,Yes,No,Yes,Yes,No,No,Yes
 PF Services,Inventory,PFInventoryRedeemSteamInventoryItemsAsync,EntityToken,Inventory,RedeemSteamInventoryItems,false,Yes,No,No,Yes,No,No,Yes
+PF Services,Inventory,PFInventoryRedeemXsollaInventoryItemsAsync,EntityToken,Inventory,RedeemXsollaInventoryItems,false,No,No,No,No,No,No,No
 PF Services,Inventory,PFInventorySubtractInventoryItemsAsync,EntityToken,Inventory,SubtractInventoryItems,false,Yes,Yes,Yes,Yes,Yes,Yes,Yes
 PF Services,Inventory,PFInventoryTransferInventoryItemsAsync,EntityToken,Inventory,TransferInventoryItems,false,Yes,Yes,Yes,Yes,Yes,Yes,Yes
 PF Services,Inventory,PFInventoryUpdateInventoryItemsAsync,EntityToken,Inventory,UpdateInventoryItems,false,Yes,Yes,Yes,Yes,Yes,Yes,Yes

@@ -800,11 +800,10 @@ HRESULT ArchiveContext::CompressBytes() noexcept
         archive_entry_set_mode(internalEntry, S_IFREG);
         archive_entry_set_size(internalEntry, file.uncompressedSize);
         
-        // Convert local time to UTC for archive mtime.
-        // GRTS extracts ZIP files treating mtime as UTC, so we must offset by timezone.
-        struct tm utcTm{};
+        // GRTS extracts ZIP files treating DOS timestamps as UTC.
         time_t adjustedTime{};
 #if HC_PLATFORM_IS_PLAYSTATION
+        struct tm utcTm{};
         if (gmtime_s(&file.timeLastModified, &utcTm) == 0)
         {
             time_t localTime = mktime(&utcTm);
@@ -818,15 +817,11 @@ HRESULT ArchiveContext::CompressBytes() noexcept
             TRACE_WARNING("Failed to convert time to UTC using gmtime_s");
         }
 #elif defined(_WIN32)
-        if (gmtime_s(&utcTm, &file.timeLastModified) == 0)
-        {
-            adjustedTime = _mkgmtime(&utcTm);
-        }
-        else
-        {
-            TRACE_WARNING("Failed to convert time to UTC using gmtime_s");
-        }
+        // The Windows libarchive ZIP writer uses gmtime_s for DOS fields, so no epoch offset
+        // is needed (or safe during a DST gap). Extended timestamps retain the original epoch.
+        adjustedTime = file.timeLastModified;
 #else
+        struct tm utcTm{};
         if (gmtime_r(&file.timeLastModified, &utcTm) != nullptr)
         {
             time_t localTime = mktime(&utcTm);

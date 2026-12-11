@@ -446,6 +446,59 @@ PF_API PFInventoryGetTransactionHistoryGetResult(
 }
 #endif
 
+#if 0
+PF_API PFInventoryGetXsollaPaymentTokenAsync(
+    _In_ PFEntityHandle contextHandle,
+    _In_ const PFInventoryGetXsollaPaymentTokenRequest* request,
+    _In_ XAsyncBlock* async
+) noexcept
+{
+    RETURN_HR_INVALIDARG_IF_NULL(request);
+
+    return AsyncApiImpl(async, XASYNC_IDENTITY(PFInventoryGetXsollaPaymentTokenAsync), [&](SharedPtr<GlobalState> state)
+    {
+        auto provider = MakeProvider(
+            state->RunContext().DeriveOnQueue(async->queue),
+            async,
+            XASYNC_IDENTITY(PFInventoryGetXsollaPaymentTokenAsync),
+            std::bind(&InventoryAPI::GetXsollaPaymentToken, Entity::Duplicate(contextHandle), *request, std::placeholders::_1)
+        );
+        return XAsyncProviderBase::Run(std::move(provider));
+    });
+}
+
+PF_API PFInventoryGetXsollaPaymentTokenGetResultSize(
+    _In_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFInventoryGetXsollaPaymentTokenGetResultSize), [&]()
+    {
+        return XAsyncGetResultSize(async, bufferSize);
+    });
+}
+
+PF_API PFInventoryGetXsollaPaymentTokenGetResult(
+    _In_ XAsyncBlock* async,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_ PFInventoryGetXsollaPaymentTokenResponse** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFInventoryGetXsollaPaymentTokenGetResult), [&]()
+    {
+        RETURN_HR_INVALIDARG_IF_NULL(result);
+        *result = nullptr;
+
+        RETURN_IF_FAILED(XAsyncGetResult(async, nullptr, bufferSize, buffer, bufferUsed));
+        *result = static_cast<PFInventoryGetXsollaPaymentTokenResponse*>(buffer);
+
+        return S_OK;
+    });
+}
+#endif
+
 PF_API PFInventoryPurchaseInventoryItemsAsync(
     _In_ PFEntityHandle contextHandle,
     _In_ const PFInventoryPurchaseInventoryItemsRequest* request,
@@ -809,6 +862,59 @@ PF_API PFInventoryRedeemSteamInventoryItemsGetResult(
 
         RETURN_IF_FAILED(XAsyncGetResult(async, nullptr, bufferSize, buffer, bufferUsed));
         *result = static_cast<PFInventoryRedeemSteamInventoryItemsResponse*>(buffer);
+
+        return S_OK;
+    });
+}
+#endif
+
+#if 0
+PF_API PFInventoryRedeemXsollaInventoryItemsAsync(
+    _In_ PFEntityHandle contextHandle,
+    _In_ const PFInventoryRedeemXsollaInventoryItemsRequest* request,
+    _In_ XAsyncBlock* async
+) noexcept
+{
+    RETURN_HR_INVALIDARG_IF_NULL(request);
+
+    return AsyncApiImpl(async, XASYNC_IDENTITY(PFInventoryRedeemXsollaInventoryItemsAsync), [&](SharedPtr<GlobalState> state)
+    {
+        auto provider = MakeProvider(
+            state->RunContext().DeriveOnQueue(async->queue),
+            async,
+            XASYNC_IDENTITY(PFInventoryRedeemXsollaInventoryItemsAsync),
+            std::bind(&InventoryAPI::RedeemXsollaInventoryItems, Entity::Duplicate(contextHandle), *request, std::placeholders::_1)
+        );
+        return XAsyncProviderBase::Run(std::move(provider));
+    });
+}
+
+PF_API PFInventoryRedeemXsollaInventoryItemsGetResultSize(
+    _In_ XAsyncBlock* async,
+    _Out_ size_t* bufferSize
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFInventoryRedeemXsollaInventoryItemsGetResultSize), [&]()
+    {
+        return XAsyncGetResultSize(async, bufferSize);
+    });
+}
+
+PF_API PFInventoryRedeemXsollaInventoryItemsGetResult(
+    _In_ XAsyncBlock* async,
+    _In_ size_t bufferSize,
+    _Out_writes_bytes_to_(bufferSize, *bufferUsed) void* buffer,
+    _Outptr_ PFInventoryRedeemXsollaInventoryItemsResponse** result,
+    _Out_opt_ size_t* bufferUsed
+) noexcept
+{
+    return ResultApiImpl(XASYNC_IDENTITY(PFInventoryRedeemXsollaInventoryItemsGetResult), [&]()
+    {
+        RETURN_HR_INVALIDARG_IF_NULL(result);
+        *result = nullptr;
+
+        RETURN_IF_FAILED(XAsyncGetResult(async, nullptr, bufferSize, buffer, bufferUsed));
+        *result = static_cast<PFInventoryRedeemXsollaInventoryItemsResponse*>(buffer);
 
         return S_OK;
     });

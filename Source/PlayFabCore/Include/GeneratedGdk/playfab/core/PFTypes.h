@@ -578,7 +578,7 @@ enum class PFPushNotificationPlatform : uint32_t
 };
 
 /// <summary>
-/// A token returned when registering a callback to identify the registration. This token is later used 
+/// A token returned when registering a callback to identify the registration. This token is later used
 /// to unregister the callback.
 /// </summary>
 typedef uint64_t PFRegistrationToken;

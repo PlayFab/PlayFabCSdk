@@ -45,7 +45,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsAcceptGroupApplicationRequestWrapper& operator=(PFGroupsAcceptGroupApplicationRequestWrapper src) 
+    PFGroupsAcceptGroupApplicationRequestWrapper& operator=(PFGroupsAcceptGroupApplicationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -141,7 +141,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsAcceptGroupInvitationRequestWrapper& operator=(PFGroupsAcceptGroupInvitationRequestWrapper src) 
+    PFGroupsAcceptGroupInvitationRequestWrapper& operator=(PFGroupsAcceptGroupInvitationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -238,7 +238,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsAddMembersRequestWrapper& operator=(PFGroupsAddMembersRequestWrapper src) 
+    PFGroupsAddMembersRequestWrapper& operator=(PFGroupsAddMembersRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -350,7 +350,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsApplyToGroupRequestWrapper& operator=(PFGroupsApplyToGroupRequestWrapper src) 
+    PFGroupsApplyToGroupRequestWrapper& operator=(PFGroupsApplyToGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -459,7 +459,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsEntityWithLineageWrapper& operator=(PFGroupsEntityWithLineageWrapper src) 
+    PFGroupsEntityWithLineageWrapper& operator=(PFGroupsEntityWithLineageWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -540,7 +540,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsApplyToGroupResponseWrapper& operator=(PFGroupsApplyToGroupResponseWrapper src) 
+    PFGroupsApplyToGroupResponseWrapper& operator=(PFGroupsApplyToGroupResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -631,7 +631,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsBlockEntityRequestWrapper& operator=(PFGroupsBlockEntityRequestWrapper src) 
+    PFGroupsBlockEntityRequestWrapper& operator=(PFGroupsBlockEntityRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -729,7 +729,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsChangeMemberRoleRequestWrapper& operator=(PFGroupsChangeMemberRoleRequestWrapper src) 
+    PFGroupsChangeMemberRoleRequestWrapper& operator=(PFGroupsChangeMemberRoleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -854,7 +854,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsCreateGroupRequestWrapper& operator=(PFGroupsCreateGroupRequestWrapper src) 
+    PFGroupsCreateGroupRequestWrapper& operator=(PFGroupsCreateGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -952,7 +952,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsCreateGroupResponseWrapper& operator=(PFGroupsCreateGroupResponseWrapper src) 
+    PFGroupsCreateGroupResponseWrapper& operator=(PFGroupsCreateGroupResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1097,7 +1097,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsCreateGroupRoleRequestWrapper& operator=(PFGroupsCreateGroupRoleRequestWrapper src) 
+    PFGroupsCreateGroupRoleRequestWrapper& operator=(PFGroupsCreateGroupRoleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1206,7 +1206,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsCreateGroupRoleResponseWrapper& operator=(PFGroupsCreateGroupRoleResponseWrapper src) 
+    PFGroupsCreateGroupRoleResponseWrapper& operator=(PFGroupsCreateGroupRoleResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1296,7 +1296,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsDeleteGroupRequestWrapper& operator=(PFGroupsDeleteGroupRequestWrapper src) 
+    PFGroupsDeleteGroupRequestWrapper& operator=(PFGroupsDeleteGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1378,7 +1378,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsDeleteRoleRequestWrapper& operator=(PFGroupsDeleteRoleRequestWrapper src) 
+    PFGroupsDeleteRoleRequestWrapper& operator=(PFGroupsDeleteRoleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1474,7 +1474,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGetGroupRequestWrapper& operator=(PFGroupsGetGroupRequestWrapper src) 
+    PFGroupsGetGroupRequestWrapper& operator=(PFGroupsGetGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1572,7 +1572,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGetGroupResponseWrapper& operator=(PFGroupsGetGroupResponseWrapper src) 
+    PFGroupsGetGroupResponseWrapper& operator=(PFGroupsGetGroupResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1718,7 +1718,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsInviteToGroupRequestWrapper& operator=(PFGroupsInviteToGroupRequestWrapper src) 
+    PFGroupsInviteToGroupRequestWrapper& operator=(PFGroupsInviteToGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1843,7 +1843,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsInviteToGroupResponseWrapper& operator=(PFGroupsInviteToGroupResponseWrapper src) 
+    PFGroupsInviteToGroupResponseWrapper& operator=(PFGroupsInviteToGroupResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -1963,7 +1963,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsIsMemberRequestWrapper& operator=(PFGroupsIsMemberRequestWrapper src) 
+    PFGroupsIsMemberRequestWrapper& operator=(PFGroupsIsMemberRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2095,7 +2095,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupApplicationsRequestWrapper& operator=(PFGroupsListGroupApplicationsRequestWrapper src) 
+    PFGroupsListGroupApplicationsRequestWrapper& operator=(PFGroupsListGroupApplicationsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2176,7 +2176,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGroupApplicationWrapper& operator=(PFGroupsGroupApplicationWrapper src) 
+    PFGroupsGroupApplicationWrapper& operator=(PFGroupsGroupApplicationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2265,7 +2265,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupApplicationsResponseWrapper& operator=(PFGroupsListGroupApplicationsResponseWrapper src) 
+    PFGroupsListGroupApplicationsResponseWrapper& operator=(PFGroupsListGroupApplicationsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2332,7 +2332,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupBlocksRequestWrapper& operator=(PFGroupsListGroupBlocksRequestWrapper src) 
+    PFGroupsListGroupBlocksRequestWrapper& operator=(PFGroupsListGroupBlocksRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2413,7 +2413,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGroupBlockWrapper& operator=(PFGroupsGroupBlockWrapper src) 
+    PFGroupsGroupBlockWrapper& operator=(PFGroupsGroupBlockWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2492,7 +2492,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupBlocksResponseWrapper& operator=(PFGroupsListGroupBlocksResponseWrapper src) 
+    PFGroupsListGroupBlocksResponseWrapper& operator=(PFGroupsListGroupBlocksResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2559,7 +2559,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupInvitationsRequestWrapper& operator=(PFGroupsListGroupInvitationsRequestWrapper src) 
+    PFGroupsListGroupInvitationsRequestWrapper& operator=(PFGroupsListGroupInvitationsRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2642,7 +2642,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGroupInvitationWrapper& operator=(PFGroupsGroupInvitationWrapper src) 
+    PFGroupsGroupInvitationWrapper& operator=(PFGroupsGroupInvitationWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2759,7 +2759,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupInvitationsResponseWrapper& operator=(PFGroupsListGroupInvitationsResponseWrapper src) 
+    PFGroupsListGroupInvitationsResponseWrapper& operator=(PFGroupsListGroupInvitationsResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2826,7 +2826,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupMembersRequestWrapper& operator=(PFGroupsListGroupMembersRequestWrapper src) 
+    PFGroupsListGroupMembersRequestWrapper& operator=(PFGroupsListGroupMembersRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -2908,7 +2908,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsEntityMemberRoleWrapper& operator=(PFGroupsEntityMemberRoleWrapper src) 
+    PFGroupsEntityMemberRoleWrapper& operator=(PFGroupsEntityMemberRoleWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3002,7 +3002,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListGroupMembersResponseWrapper& operator=(PFGroupsListGroupMembersResponseWrapper src) 
+    PFGroupsListGroupMembersResponseWrapper& operator=(PFGroupsListGroupMembersResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3069,7 +3069,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListMembershipRequestWrapper& operator=(PFGroupsListMembershipRequestWrapper src) 
+    PFGroupsListMembershipRequestWrapper& operator=(PFGroupsListMembershipRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3150,7 +3150,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGroupRoleWrapper& operator=(PFGroupsGroupRoleWrapper src) 
+    PFGroupsGroupRoleWrapper& operator=(PFGroupsGroupRoleWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3231,7 +3231,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsGroupWithRolesWrapper& operator=(PFGroupsGroupWithRolesWrapper src) 
+    PFGroupsGroupWithRolesWrapper& operator=(PFGroupsGroupWithRolesWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3335,7 +3335,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListMembershipResponseWrapper& operator=(PFGroupsListMembershipResponseWrapper src) 
+    PFGroupsListMembershipResponseWrapper& operator=(PFGroupsListMembershipResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3402,7 +3402,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListMembershipOpportunitiesRequestWrapper& operator=(PFGroupsListMembershipOpportunitiesRequestWrapper src) 
+    PFGroupsListMembershipOpportunitiesRequestWrapper& operator=(PFGroupsListMembershipOpportunitiesRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3483,7 +3483,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsListMembershipOpportunitiesResponseWrapper& operator=(PFGroupsListMembershipOpportunitiesResponseWrapper src) 
+    PFGroupsListMembershipOpportunitiesResponseWrapper& operator=(PFGroupsListMembershipOpportunitiesResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3566,7 +3566,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsRemoveGroupApplicationRequestWrapper& operator=(PFGroupsRemoveGroupApplicationRequestWrapper src) 
+    PFGroupsRemoveGroupApplicationRequestWrapper& operator=(PFGroupsRemoveGroupApplicationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3662,7 +3662,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsRemoveGroupInvitationRequestWrapper& operator=(PFGroupsRemoveGroupInvitationRequestWrapper src) 
+    PFGroupsRemoveGroupInvitationRequestWrapper& operator=(PFGroupsRemoveGroupInvitationRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3759,7 +3759,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsRemoveMembersRequestWrapper& operator=(PFGroupsRemoveMembersRequestWrapper src) 
+    PFGroupsRemoveMembersRequestWrapper& operator=(PFGroupsRemoveMembersRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3870,7 +3870,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsUnblockEntityRequestWrapper& operator=(PFGroupsUnblockEntityRequestWrapper src) 
+    PFGroupsUnblockEntityRequestWrapper& operator=(PFGroupsUnblockEntityRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -3969,7 +3969,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsUpdateGroupRequestWrapper& operator=(PFGroupsUpdateGroupRequestWrapper src) 
+    PFGroupsUpdateGroupRequestWrapper& operator=(PFGroupsUpdateGroupRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4106,7 +4106,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsUpdateGroupResponseWrapper& operator=(PFGroupsUpdateGroupResponseWrapper src) 
+    PFGroupsUpdateGroupResponseWrapper& operator=(PFGroupsUpdateGroupResponseWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4199,7 +4199,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsUpdateGroupRoleRequestWrapper& operator=(PFGroupsUpdateGroupRoleRequestWrapper src) 
+    PFGroupsUpdateGroupRoleRequestWrapper& operator=(PFGroupsUpdateGroupRoleRequestWrapper src)
     {
         swap(*this, src);
         return *this;
@@ -4322,7 +4322,7 @@ public:
         swap(*this, src);
     }
 
-    PFGroupsUpdateGroupRoleResponseWrapper& operator=(PFGroupsUpdateGroupRoleResponseWrapper src) 
+    PFGroupsUpdateGroupRoleResponseWrapper& operator=(PFGroupsUpdateGroupRoleResponseWrapper src)
     {
         swap(*this, src);
         return *this;

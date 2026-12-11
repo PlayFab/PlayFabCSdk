@@ -36,11 +36,13 @@ struct PFXPALGameSaveUserState
 
 struct PFXPALGameSaveContext
 {
-    PFGameSaveFilesUiProgressCallback* progressCallback;
-    PFGameSaveFilesUiSyncFailedCallback* syncFailedCallback;
-    PFGameSaveFilesUiActiveDeviceContentionCallback* activeDeviceContentionCallback;
-    PFGameSaveFilesUiConflictCallback* conflictCallback;
-    PFGameSaveFilesUiOutOfStorageCallback* outOfStorageCallback;
+    // Atomic: UninitializeAsync clears these while GRTS may be invoking a UI trampoline on another
+    // thread, so each trampoline loads its callback once and calls that copy.
+    std::atomic<PFGameSaveFilesUiProgressCallback*> progressCallback{ nullptr };
+    std::atomic<PFGameSaveFilesUiSyncFailedCallback*> syncFailedCallback{ nullptr };
+    std::atomic<PFGameSaveFilesUiActiveDeviceContentionCallback*> activeDeviceContentionCallback{ nullptr };
+    std::atomic<PFGameSaveFilesUiConflictCallback*> conflictCallback{ nullptr };
+    std::atomic<PFGameSaveFilesUiOutOfStorageCallback*> outOfStorageCallback{ nullptr };
     // Active device changed callback registration (atomic for thread-safety)
     std::atomic<PFGameSaveFilesActiveDeviceChangedCallback*> activeDeviceChangedCallback{ nullptr };
     std::atomic<void*> activeDeviceChangedContext{ nullptr };

@@ -432,6 +432,20 @@ public:
     static JsonValue ToJson(const PFAuthenticationServerLoginWithIOSDeviceIDRequest& input);
 };
 
+class ServerLoginWithNintendoServiceAccountRequest : public Wrappers::PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper<Allocator>, public InputModel
+{
+public:
+    using ModelWrapperType = typename Wrappers::PFAuthenticationServerLoginWithNintendoServiceAccountRequestWrapper<Allocator>;
+    using ModelWrapperType::ModelType;
+
+    // Constructors
+    using ModelWrapperType::ModelWrapperType;
+
+    // InputModel
+    JsonValue ToJson() const override;
+    static JsonValue ToJson(const PFAuthenticationServerLoginWithNintendoServiceAccountRequest& input);
+};
+
 class ServerLoginWithPSNRequest : public Wrappers::PFAuthenticationServerLoginWithPSNRequestWrapper<Allocator>, public InputModel
 {
 public:

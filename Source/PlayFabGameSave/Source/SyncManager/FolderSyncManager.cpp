@@ -155,7 +155,7 @@ HRESULT FolderSyncManager::DoWorkFolderDownload(_In_ const RunContext& runContex
         switch (CheckFaultPointForDebug("AddUser.Start", faultHr))
         {
             case PFGameSaveFaultAction::Pause:
-                task.ScheduleAfter(20);
+                ParkAtFaultPointForDebug("AddUser.Start", task);
                 return E_PENDING;
             case PFGameSaveFaultAction::Fail:
                 FireActivationFailedTelemetry(faultHr, false);

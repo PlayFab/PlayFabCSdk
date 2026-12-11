@@ -15,6 +15,9 @@ extern "C"
 /// This callback fires once per state transition (e.g., once for PreparingForUpload, once for
 /// Uploading) -- it is NOT fired repeatedly as progress advances within a state.
 ///
+/// The progress snapshot for the new state is published before this callback is invoked. Calling
+/// PFGameSaveFilesUiProgressGetProgress from the callback reads that transition snapshot.
+///
 /// To get granular progress within a state, call PFGameSaveFilesUiProgressGetProgress to poll
 /// the current and total byte counts.
 ///
@@ -173,6 +176,13 @@ typedef struct PFGameSaveUICallbacks
 /// 
 /// On Xbox and Windows platforms, file sync is done in out of process and stock UI is provided by the platform
 /// however the title can set these callbacks to render custom UI dialogs as desired.
+/// Calling this function on Xbox and Windows opts out of the stock UI for every UI event, not just
+/// the ones the title supplies a callback for. If a sync failed, active device contention, conflict,
+/// or out of storage callback is nullptr, the SDK answers that request with Cancel on the title's
+/// behalf and no dialog is shown. For example, a title that registers only conflictCallback goes
+/// offline on a sync failure (PFGameSaveFilesAddUserWithUiAsync completes with
+/// PFGameSaveFilesIsConnectedToCloud returning false). To keep the stock UI, don't call this
+/// function; to customize any event, register a callback for every event the title needs to handle.
 /// </summary>
 /// <param name="callbacks">The callbacks to set.</param>
 PF_API PFGameSaveFilesSetUiCallbacks(_In_ PFGameSaveUICallbacks* callbacks) noexcept;
@@ -188,6 +198,8 @@ PF_API PFGameSaveFilesSetUiCallbacks(_In_ PFGameSaveUICallbacks* callbacks) noex
 ///
 /// If total is 0, the total size is not yet known -- titles should treat this as indeterminate
 /// progress (e.g., show a spinner) rather than dividing by zero or displaying 0%.
+/// Polling returns a snapshot, not an event stream, so callers may not observe every intermediate
+/// value or the exact start or end of a phase. SyncComplete resets current and total to 0.
 /// </summary>
 /// <param name="localUserHandle">Local user handle.</param>
 /// <param name="syncState">Sync state of the operation.</param>

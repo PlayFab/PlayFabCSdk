@@ -2351,7 +2351,8 @@ typedef struct PFAccountManagementBanRequest
     _Maybenull_ uint32_t const* durationInHours;
 
     /// <summary>
-    /// (Optional) IP address to be banned. May affect multiple players.
+    /// (Optional) Deprecated. IP address to associate with this player ban. Use CreateIPBan to create
+    /// a title-level IP ban.
     /// </summary>
     _Maybenull_ _Null_terminated_ const char* IPAddress;
 
@@ -2374,9 +2375,9 @@ typedef struct PFAccountManagementBanRequest
 } PFAccountManagementBanRequest;
 
 /// <summary>
-/// PFAccountManagementBanUsersRequest data model. The existence of each user will not be verified. When
-/// banning by IP, multiple players may be affected, so use this feature with caution. Returns information
-/// about the new bans.
+/// PFAccountManagementBanUsersRequest data model. The existence of each user will not be verified. Creating
+/// player-bound IP bans is deprecated; use the Admin CreateIPBan API to create a title-level IP ban.
+/// Returns information about the new bans.
 /// </summary>
 typedef struct PFAccountManagementBanUsersRequest
 {
@@ -2430,7 +2431,8 @@ typedef struct PFAccountManagementBanInfo
     _Maybenull_ time_t const* expires;
 
     /// <summary>
-    /// (Optional) The IP address on which the ban was applied. May affect multiple players.
+    /// (Optional) Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle
+    /// to read title-level IP bans.
     /// </summary>
     _Maybenull_ _Null_terminated_ const char* IPAddress;
 
@@ -3512,7 +3514,8 @@ typedef struct PFAccountManagementUpdateBanRequest
     _Maybenull_ time_t const* expires;
 
     /// <summary>
-    /// (Optional) The updated IP address for the ban. Null for no change.
+    /// (Optional) Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan
+    /// to update a title-level IP ban. Null for no change.
     /// </summary>
     _Maybenull_ _Null_terminated_ const char* IPAddress;
 
@@ -3538,8 +3541,9 @@ typedef struct PFAccountManagementUpdateBanRequest
 
 /// <summary>
 /// PFAccountManagementUpdateBansRequest data model. For each ban, only updates the values that are set.
-/// Leave any value to null for no change. If a ban could not be found, the rest are still applied. Returns
-/// information about applied updates only.
+/// Leave any value null for no change. An IP address can only be changed on a legacy player ban that
+/// already has one; use the Admin UpdateIPBan API for title-level IP bans. If a ban could not be found,
+/// the rest are still applied. Returns information about applied updates only.
 /// </summary>
 typedef struct PFAccountManagementUpdateBansRequest
 {
